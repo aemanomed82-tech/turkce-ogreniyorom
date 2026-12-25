@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Türkçe Öğreniyorum</title>
+<style>
+:root{--ink:#202746;--purple:#6c55d9;--pink:#ff719b;--cream:#fffaf2;--blue:#eaf3ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7eaff,#e8f5ff);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{padding:26px 18px;text-align:center;background:linear-gradient(120deg,#6c55d9,#a46ce8);color:white;border-radius:0 0 28px 28px}
+header h1{margin:0 0 6px;font-size:27px}header p{margin:0}
+main{max-width:760px;margin:18px auto;padding:0 14px}
+.panel{background:white;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 25px #3331}
+h2{font-size:21px;margin:0 0 12px}.muted{color:#68708a;font-size:14px}
+button{border:0;border-radius:14px;padding:12px 17px;background:var(--purple);color:white;font-size:16px;font-weight:650;cursor:pointer;margin:4px}
+button.secondary{background:#edf0ff;color:#443b87}button.pink{background:var(--pink)}
+.storycard{width:100%;text-align:right;background:#fff1f6;color:#53334b;padding:17px;border:2px solid #ffd2e1}
+#reader{display:none}.slide{background:var(--cream);border:1px solid #f0dfc6;border-radius:18px;padding:22px;min-height:210px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tr{direction:ltr;text-align:center;font-size:22px;font-weight:750;line-height:1.6;color:#342b72}.ku{text-align:center;font-size:18px;line-height:1.9}
+.counter{text-align:center;color:#72758b;margin:10px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;min-width:90px}
+.item{padding:13px;border-radius:14px;background:#f5f7ff;margin:9px 0}
+.word{direction:ltr;text-align:left;font-size:19px;font-weight:750;color:#463b9c}
+.pron{color:#a04e80;text-align:right}.meaning{text-align:right}
+.dialogue{border-right:4px solid #9b83ee;padding:10px 13px;margin:10px 0;background:#f8f6ff;border-radius:10px}
+input{max-width:100%}
+footer{text-align:center;padding:22px;color:#6b6e83;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>📚 Türkçe Öğreniyorum</h1><p>فێربوونی زمانی تورکی بە شێوەیەکی ئاسان</p></header>
+<main>
+<section id="home" class="panel">
+<h2>📖 کتێبخانەی چیرۆکەکان</h2>
+<p class="muted">چیرۆکێک هەڵبژێرە بۆ خوێندنەوە و گوێگرتن.</p>
+<button class="storycard" onclick="openStory()">🦁 Aslan ve Fare — شێرەکە و مشکەکە <span class="muted">١١ سلاید</span></button>
+</section>
+<section id="reader" class="panel">
+<div class="tabs">
+<button id="tabSlides" onclick="showTab('slides')">سلایدەکان</button>
+<button class="secondary" onclick="showTab('dialogue')">گفتوگۆ</button>
+<button class="secondary" onclick="showTab('words')">وشەکان</button>
+</div>
+<div id="slides">
+<h2 id="slideTitle">Aslan ve Fare</h2>
+<div class="slide"><div class="tr" id="turkish"></div><div class="ku" id="kurdish"></div></div>
+<div class="counter" id="counter"></div>
+<div class="controls">
+<button class="secondary" onclick="prevSlide()">پێشوو</button>
+<button onclick="speak()">🔊 گوێگرتن</button>
+<button class="secondary" onclick="stopSpeak()">وەستاندن</button>
+<button onclick="nextSlide()">دواتر</button>
+</div>
+<div class="controls"><button class="pink" onclick="showHome()">گەڕانەوە بۆ کتێبخانە</button></div>
+</div>
+<div id="dialogue" style="display:none">
+<h2>گفتوگۆی هاردی و سومەیە</h2>
+<div id="dialogueList"></div>
+<button class="pink" onclick="showHome()">گەڕانەوە بۆ کتێبخانە</button>
+</div>
+<div id="words" style="display:none">
+<h2>وشە نوێیەکان</h2>
+<div id="wordList"></div>
+<button class="pink" onclick="showHome()">گەڕانەوە بۆ کتێبخانە</button>
+</div>
+</section>
+<section class="panel">
+<h2>➕ زیادکردنی چیرۆکی نوێ</h2>
+<p class="muted">بۆ زیادکردنی چیرۆکی داهاتوو، فایلەکەی PDF یان وێنەی سلایدەکان لێرە هەڵبژێرە. ئەم وەشانە فایلەکە تەنها لە مۆبایلەکەت هەڵدەگرێت؛ هێشتا ناتوانێت ناوەڕۆکی PowerPoint بە خۆکار بخوێنێتەوە.</p>
+<input type="file" id="storyFile" accept=".pdf,.png,.jpg,.jpeg" multiple>
+<p id="fileStatus" class="muted">هیچ فایلێک هەڵنەبژێردراوە.</p>
+</section>
+</main>
+<footer>Türkçe Öğreniyorum · فێربوونی تورکی</footer>
+<script>
+const slides=[
+["Aslan ve Fare","شێرەکە و مشکەکە"],
+["Günlerden bir gün, büyük bir aslan bir ağacın altında uyuyordu.","ڕۆژێک لە ڕۆژان، شێرێکی گەورە لە ژێر دارێکدا خەوتبوو."],
+["Küçük fare aslanın yakınında oynuyordu.","مشکە بچووکەکە لە نزیک شێرەکە یاریی دەکرد."],
+["Küçük fare aslanın üzerine koştu, onu uyandırdı ve aslan çok kızdı.","مشکەکە بە سەر شێرەکەدا ڕایکرد، لە خەوی هەستاند و شێرەکە زۆر تووڕە بوو."],
+["Aslan fareyi büyük pençeleriyle yakaladı ve dedi ki: “Nasıl uykumu bölersin, şimdi seni yiyeceğim!”","شێرەکە بە پەنجە گەورەکانی مشکەکەی گرت و پێی وت: «چۆن وێرأت خەوم لێ تێک دەیت، ئێستا دەتخۆم!»"],
+["Küçük fare çok korkmuştu ve dedi ki: “Lütfen beni bağışla, eğer beni serbest bırakırsan ben de bir gün sana yardım edeceğim!” Aslan güldü ve dedi ki: “Hahaha, sen bana yardım edeceksin? Ama sen çok küçüksün!” Ama aslan küçük fareye acıdı ve onu serbest bıraktı.","مشکە بچووکەکە زۆر ترسابوو و پێی وت: «تکایە لێم خۆش بە، ئەگەر ئازادم بکەی منیش ڕۆژێک یارمەتیت دەدەم!» شێرەکە پێکەنی و پێی وت: «هاهاها، تۆ یارمەتیی من دەدەیت؟ بەڵام تۆ زۆر بچووکی!» بەڵام شێرەکە زگی بە مشکە بچووکەکەدا سووتا و ئازادی کرد."],
+["Birkaç gün sonra aslan avcıların tuzağına düştü, ne kadar uğraştıysa da kendini kurtaramadı.","چەند ڕۆژێک دواتر شێرەکە کەوتە ناو تەڵەی ڕاوچییەکانەوە، هەرچی هەوڵی دا نەیتوانی خۆی ڕزگار بکات."],
+["Aslan kükremeye başladı. Fare aslanın sesini duydu ve hızla yanına gitti. Aslanın ağda sıkıştığını görünce ona şöyle dedi: “Korkma, ben sana yardım edeceğim!”","دەستی کرد بە هاوارکردن. مشکەکە دەنگی شێرەکەی بیست و بە خێرایی چوو بۆ لای؛ کاتێک بینی شێرەکە لە ناو تۆڕەکەدا گیری کردووە، پێی وت: «مەترسە، من یارمەتیت دەدەم!»"],
+["Küçük fare keskin dişleriyle ağı kemirmeye başladı: kemirdi, kemirdi, kemirdi... Sonunda aslan kendini kurtarabildi.","مشکەکە بە ددانە بچووکەکانی دەستی کرد بە ڕنین و بڕینی تۆڕەکە: بڕی، بڕی، بڕی... تا وای لێ هات شێرەکە توانی خۆی ڕزگار بکات."],
+["Aslan çok mutlu oldu ve dedi ki: “Teşekkür ederim küçük arkadaşım, şimdi anladım ki küçük olmak zayıf olmak demek değildir.”","شێرەکە زۆر دڵخۆش بوو و پێی وت: «سوپاس هاوڕێ بچووکەکەم، ئێستا زانیم کە بچووکبوون واتای لاوازی نییە.»"],
+["O günden sonra aslan ve fare çok iyi iki arkadaş oldular.","لەو ڕۆژەوە شێر و مشک بوون بە دوو هاوڕێی باش."]
+];
+const dialogue=[
+["Hardi","Merhaba Sumiye! Aslan nerede?","سڵاو سومەیە! شێرەکە لە کوێیە؟"],
+["Sumiye","Ağacın altında uyuyor.","لە ژێر دارەکەدا خەوتووە."],
+["Hardi","Küçük fare ne yapıyor?","مشکە بچووکەکە چی دەکات؟"],
+["Sumiye","Aslanın yakınında oynuyor.","لە نزیک شێرەکە یاری دەکات."],
+["Hardi","Aslan neden kızdı?","بۆچی شێرەکە تووڕە بوو؟"],
+["Sumiye","Fare onu uyandırdı.","چونکە مشکەکە لە خەوی هەستاند."],
+["Hardi","Sonra fare ona yardım etti mi?","دواتر مشکەکە یارمەتی شێری دا؟"],
+["Sumiye","Evet, onu ağdan kurtardı.","بەڵێ، لە تۆڕەکە ڕزگاری کرد."]
+];
+const words=[
+["aslan","ئاسلان","شێر"],["fare","فارە","مشک"],["ağaç","ئاچ","دار"],["uyumak","ئویومەک","خەوتن"],["yakınında","یاکینێندا","لە نزیکی"],["oynamak","ئۆیناماک","یاری کردن"],["kızmak","قیزماک","تووڕە بوون"],["pençe","پەنچە","پەنجە"],["korkmak","قۆرکماک","ترسان"],["yardım etmek","یاردم ئەت مەک","یارمەتی دان"],["avcı","ئاڤجی","ڕاوچی"],["tuzak","توزاک","تەڵە"],["ağ","ئاغ","تۆڕ"],["mutlu","موتلو","دڵخۆش"],["arkadaş","ئارکاداش","هاوڕێ"]
+];
+let current=0;
+function openStory(){document.getElementById('home').style.display='none';document.getElementById('reader').style.display='block';showTab('slides');render()}
+function showHome(){stopSpeak();document.getElementById('reader').style.display='none';document.getElementById('home').style.display='block'}
+function showTab(tab){['slides','dialogue','words'].forEach(x=>document.getElementById(x).style.display=x===tab?'block':'none');}
+function render(){document.getElementById('turkish').textContent=slides[current][0];document.getElementById('kurdish').textContent=slides[current][1];document.getElementById('counter').textContent=`سلاید ${current+1} لە ${slides.length}`;document.getElementById('slideTitle').textContent=current===0?'Aslan ve Fare':'خوێندنەوەی چیرۆک'}
+function nextSlide(){if(current<slides.length-1)current++;render()}
+function prevSlide(){if(current>0)current--;render()}
+function speak(){if(!('speechSynthesis'in window)){alert('ئەم وێبگەڕە دەنگ پشتگیری ناکات.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(slides[current][0]);u.lang='tr-TR';u.rate=.8;speechSynthesis.speak(u)}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+document.getElementById('dialogueList').innerHTML=dialogue.map(d=>`<div class="dialogue"><b>${d[0]}</b><div class="tr">${d[1]}</div><div class="ku">${d[2]}</div></div>`).join('');
+document.getElementById('wordList').innerHTML=words.map(w=>`<div class="item"><div class="word">${w[0]}</div><div class="pron">خوێندنەوە: ${w[1]}</div><div class="meaning">واتا: ${w[2]}</div></div>`).join('');
+document.getElementById('storyFile').addEventListener('change',e=>{let f=[...e.target.files];document.getElementById('fileStatus').textContent=f.length?`هەڵبژێردرا: ${f.map(x=>x.name).join('، ')} — ئەم فایلانە لەم وەشانەدا تەنها هەڵبژێردراون، هێشتا زیاد نەکراون.`:'هیچ فایلێک هەڵنەبژێردراوە.'});
+let startX=0;document.querySelector('.slide').addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});document.querySelector('.slide').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>55){if(dx<0)nextSlide();else prevSlide()}},{passive:true});
+render();
+</script>
+</body>
+</html>
