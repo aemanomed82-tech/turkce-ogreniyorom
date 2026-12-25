@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b4bd8">
+<title>Türkçe Öğreniyorum</title>
+<style>
+:root{--ink:#202746;--muted:#707894;--purple:#5b4bd8;--pink:#f17ca8;--blue:#eaf0ff;--paper:#fff;--bg:#f4f5fc;--line:#e8eaf4;--green:#e8f8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7}
+header{padding:28px 18px 34px;text-align:center;color:#fff;background:linear-gradient(130deg,#5548c9,#8a6de8 58%,#f17ca8);border-radius:0 0 30px 30px}
+header .eyebrow{font-size:13px;opacity:.9}header h1{font-size:29px;margin:4px 0}header p{margin:0;font-size:14px;opacity:.95}
+main{max-width:850px;margin:18px auto;padding:0 14px 40px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #303b7110}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:17px;margin:12px 0 6px}.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.storycard{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(145deg,#fff,#f7f6ff);text-align:right}
+.storycard .emoji{font-size:28px}.storycard h3{margin:5px 0}.storycard p{margin:0 0 12px;color:var(--muted);font-size:13px}
+button,.button{border:0;border-radius:13px;padding:11px 15px;background:var(--purple);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#edf0ff;color:#4336a9}button.pink{background:#fce8f0;color:#a33262}button:disabled{opacity:.4}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#eef0f8;color:#4a5270}.tabs button.active{background:var(--purple);color:#fff}
+#reader{display:none}.slide{background:linear-gradient(140deg,#f2efff,#fff5f8);border:1px solid #e7e0ff;border-radius:20px;padding:22px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.slide .tr{font-size:22px;font-weight:750;direction:ltr;color:#29265b}.slide .ku{font-size:18px;margin-top:18px}.slide .num{font-size:12px;color:var(--muted);margin-top:16px}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}.wordlist{display:grid;gap:9px}.word{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px;border-bottom:1px solid var(--line);align-items:center}.word b{direction:ltr;text-align:left}.word span{font-size:14px}
+.dialogue{padding:12px;border-radius:14px;background:#f7f8ff;margin:9px 0}.dialogue b{color:var(--purple)}.quizq{padding:13px;border:1px solid var(--line);border-radius:14px;margin:10px 0}.quizq input{margin:0 5px 0 0;accent-color:var(--purple)}.feedback{margin-top:12px;padding:12px;border-radius:12px;background:var(--green);display:none}
+input,textarea{width:100%;padding:12px;border:1px solid #dfe2ef;border-radius:12px;font:inherit;margin:5px 0 12px;background:#fff}textarea{min-height:95px}
+label{font-weight:650;font-size:14px}.notice{background:#fff8e8;border:1px solid #f5e5b8;border-radius:14px;padding:12px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:520px){header h1{font-size:25px}.panel{padding:14px}.word{grid-template-columns:1fr;gap:2px}.word b{text-align:right}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Türkçe öğrenme yolculuğun</div><h1>Türkçe Öğreniyorum</h1><p>بە هەنگاوێکی بچووک، تورکی فێربە 🌷</p></header>
+<main>
+<section id="home">
+<div class="panel"><h2>📚 کتێبخانەی چیرۆکەکان</h2><p class="muted">چیرۆکێک هەڵبژێرە بۆ خوێندنەوە، گوێگرتن و ڕاهێنان.</p><div id="storyCards" class="cards"></div></div>
+<div class="panel"><h2>➕ زیادکردنی چیرۆکی نوێ</h2><p class="muted">ناوی چیرۆک، دەقی تورکی و وەرگێڕانی کوردی بنووسە. هەر دێڕێک لە هێڵێکی جیاوازدا بنووسە؛ دێڕی تورکی و کوردی بە هەمان ڕیزبەندی بن.</p>
+<label>ناوی چیرۆک</label><input id="newTitle" placeholder="بۆ نموونە: Yeni Hikâye">
+<label>دەقی تورکی (هەر ڕستەیەک لە هێڵێک)</label><textarea id="newTurkish" placeholder="Bir gün...&#10;Sonra..."></textarea>
+<label>وەرگێڕانی سۆرانی (هەر وەرگێڕانێک لە هێڵێک)</label><textarea id="newKurdish" placeholder="ڕۆژێک...&#10;پاشان..."></textarea>
+<div class="actions"><button onclick="addStory()">پاشەکەوتکردنی چیرۆک</button></div>
+<p class="muted" id="addMessage"></p>
+<div class="notice">تێبینی: چیرۆکە زیادکراوەکان لە هەمان وێبگەڕی ئامێرەکەتدا پاشەکەوت دەبن. بۆ ئێستا فایلە PDF و وێنەکان خۆکارانە ناخوێندرێنەوە؛ دەبێت دەقەکەیان لێرە دابنێیت.</div>
+</div>
+</section>
+<section id="reader">
+<div class="panel">
+<div class="actions"><button class="secondary" onclick="goHome()">← گەڕانەوە بۆ کتێبخانە</button><button class="pink" onclick="speakCurrent()">🔊 گوێگرتن</button><button class="secondary" onclick="stopSpeech()">■ وەستاندن</button></div>
+<h2 id="storyTitle" style="margin-top:12px"></h2>
+<div class="tabs">
+<button class="active" data-tab="slides" onclick="showTab('slides',this)">📖 سلایدەکان</button>
+<button data-tab="dialogue" onclick="showTab('dialogue',this)">🗣️ گفتوگۆ</button>
+<button data-tab="words" onclick="showTab('words',this)">📝 وشەکان</button>
+<button data-tab="quiz" onclick="showTab('quiz',this)">✍️ تاقیکردنەوە</button>
+</div>
+<div id="slides" class="tabcontent"><div class="slide"><div class="tr" id="slideTr"></div><div class="ku" id="slideKu"></div><div class="num" id="slideNum"></div></div><div class="controls"><button class="secondary" onclick="moveSlide(-1)">پێشوو</button><button onclick="moveSlide(1)">دواتر ←</button></div></div>
+<div id="dialogue" class="tabcontent" style="display:none"><h3>گفتوگۆی هاردی و سومەیە</h3><div id="dialogueContent"></div><p class="muted">ئەم گفتوگۆیە نموونەیە؛ دەتوانیت بۆ هەر چیرۆکێک گفتوگۆی تایبەت زیاد بکەیت لە وەشانی داهاتوودا.</p></div>
+<div id="words" class="tabcontent" style="display:none"><h3>وشە و واتاکان</h3><div id="wordContent" class="wordlist"></div></div>
+<div id="quiz" class="tabcontent" style="display:none"><h3>تاقیکردنەوەی چیرۆک</h3><div id="quizContent"></div><button onclick="checkQuiz()">پشکنینی وەڵامەکان</button><div id="quizFeedback" class="feedback"></div></div>
+</div>
+</section>
+</main><footer>Türkçe Öğreniyorum · A1</footer>
+<script>
+const baseStory={id:"lion-mouse",title:"Aslan ve Fare",emoji:"🦁",slides:[
+["Aslan ve Fare","شێرەکە و مشکەکە"],
+["Günlerden bir gün, büyük bir aslan bir ağacın altında uyuyordu.","ڕۆژێک لە ڕۆژان، شێرێکی گەورە لە ژێر دارێکدا خەوتبوو."],
+["Küçük fare aslanın yakınında oynuyordu.","مشکە بچووکەکە لە نزیک شێرەکە یاریی دەکرد."],
+["Küçük fare aslanın üzerine koştu, onu uyandırdı ve aslan çok kızdı.","مشکەکە بە سەر شێرەکەدا ڕایکرد، لە خەوی هەستاند و شێرەکە زۆر تووڕە بوو."],
+["Aslan fareyi büyük pençeleriyle yakaladı ve dedi ki: “Nasıl uykumu bölersin, şimdi seni yiyeceğim!”","شێرەکە بە پەنجە گەورەکانی مشکەکەی گرت و پێی وت: «چۆن وێرأت خەوم لێ تێک دەیت، ئێستا دەتخۆم!»"],
+["Küçük fare çok korkmuştu ve dedi ki: “Lütfen beni bağışla, eğer beni serbest bırakırsan ben de bir gün sana yardım edeceğim!” Aslan güldü ve dedi ki: “Hahaha, sen bana yardım edeceksin? Ama sen çok küçüksün!” Ama aslan küçük fareye acıdı ve onu serbest bıraktı.","مشکە بچووکەکە زۆر ترسابوو و پێی وت: «تکایە لێم خۆش بە، ئەگەر ئازادم بکەی منیش ڕۆژێک یارمەتیت دەدەم!» شێرەکە پێکەنی و پێی وت: «هاهاها، تۆ یارمەتیی من دەدەیت؟ بەڵام تۆ زۆر بچووکی!» بەڵام شێرەکە زگی بە مشکە بچووکەکەدا سووتا و ئازادی کرد."],
+["Birkaç gün sonra aslan avcıların tuzağına düştü, ne kadar uğraştıysa da kendini kurtaramadı.","چەند ڕۆژێک دواتر شێرەکە کەوتە ناو تەڵەی ڕاوچییەکانەوە، هەرچی هەوڵی دا نەیتوانی خۆی ڕزگار بکات."],
+["Aslan kükremeye başladı. Fare aslanın sesini duydu ve hızla yanına gitti. Aslanın ağda sıkıştığını görünce ona şöyle dedi: “Korkma, ben sana yardım edeceğim!”","دەستی کرد بە هاوارکردن. مشکەکە دەنگی شێرەکەی بیست و بە خێرایی چوو بۆ لای؛ کاتێک بینی شێرەکە لە ناو تۆڕەکەدا گیری کردووە، پێی وت: «مەترسە، من یارمەتیت دەدەم!»"],
+["Küçük fare keskin dişleriyle ağı kemirmeye başladı: kemirdi, kemirdi, kemirdi... Sonunda aslan kendini kurtarabildi.","مشکەکە بە ددانە بچووکەکانی دەستی کرد بە ڕنین و بڕینی تۆڕەکە: بڕی، بڕی، بڕی... تا وای لێ هات شێرەکە توانی خۆی ڕزگار بکات."],
+["Aslan çok mutlu oldu ve dedi ki: “Teşekkür ederim küçük arkadaşım, şimdi anladım ki küçük olmak zayıf olmak demek değildir.”","شێرەکە زۆر دڵخۆش بوو و پێی وت: «سوپاس هاوڕێ بچووکەکەم، ئێستا زانیم کە بچووکبوون واتای لاوازی نییە.»"],
+["O günden sonra aslan ve fare çok iyi iki arkadaş oldular.","لەو ڕۆژەوە شێر و مشک بوون بە دوو هاوڕێی باش."]
+],words:[
+["aslan","ئاسلان","شێر"],["fare","فارە","مشک"],["ağaç","ئاغاچ","دار"],["altında","ئالتِندا","لە ژێر"],["uyumak","ئویومەک","خەوتن"],["küçük","کوچوک","بچووک"],["yakınında","یاکینِندا","لە نزیکی"],["oynamak","ئۆیناماک","یاریکردن"],["uyandırmak","ئویاندِرماک","لە خەو هەستاندن"],["kızmak","قِزماک","تووڕەبوون"],["pençe","پەنجە","پەنجەی ئاژەڵ"],["korkmak","قۆرکماک","ترسان"],["yardım etmek","یاردم ئەت مەک","یارمەتی دان"],["avcı","ئاوجی","ڕاوچی"],["arkadaş","ئارکاداش","هاوڕێ"]
+]};
+let stories=[baseStory],current=null,slideIndex=0;
+try{const saved=JSON.parse(localStorage.getItem("turkceStories")||"[]");stories=stories.concat(saved.filter(s=>s&&s.id&&s.slides));}catch(e){}
+function renderCards(){document.getElementById("storyCards").innerHTML=stories.map((s,i)=>`<article class="storycard"><div class="emoji">${s.emoji||"📘"}</div><h3>${esc(s.title)}</h3><p>${s.slides.length} بەش · چیرۆکی ئاستی A1</p><button onclick="openStory('${s.id}')">دەستپێکردن ←</button></article>`).join("")}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openStory(id){current=stories.find(s=>s.id===id);slideIndex=0;document.getElementById("home").style.display="none";document.getElementById("reader").style.display="block";document.getElementById("storyTitle").textContent=current.title;renderSlide();renderWords();renderDialogue();renderQuiz();showTab("slides",document.querySelector('[data-tab="slides"]'));window.scrollTo(0,0)}
+function goHome(){stopSpeech();document.getElementById("reader").style.display="none";document.getElementById("home").style.display="block";window.scrollTo(0,0)}
+function renderSlide(){let s=current.slides[slideIndex];document.getElementById("slideTr").textContent=s[0];document.getElementById("slideKu").textContent=s[1];document.getElementById("slideNum").textContent=`${slideIndex+1} / ${current.slides.length}`}
+function moveSlide(n){slideIndex=Math.max(0,Math.min(current.slides.length-1,slideIndex+n));renderSlide()}
+function showTab(id,btn){document.querySelectorAll(".tabcontent").forEach(x=>x.style.display="none");document.getElementById(id).style.display="block";document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active")}
+function speakCurrent(){if(!("speechSynthesis"in window)){alert("ئەم وێبگەڕە دەنگ پشتگیری ناکات.");return}stopSpeech();let u=new SpeechSynthesisUtterance(current.slides[slideIndex][0]);u.lang="tr-TR";u.rate=.72;speechSynthesis.speak(u)}
+function stopSpeech(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+function renderWords(){let words=current.words||[];document.getElementById("wordContent").innerHTML=words.length?words.map(w=>`<div class="word"><b>${esc(w[0])}</b><span>${esc(w[1])}</span><span>${esc(w[2])}</span></div>`).join(""):"<p class='muted'>هێشتا وشەی تایبەت بۆ ئەم چیرۆکە زیاد نەکراوە.</p>"}
+function renderDialogue(){document.getElementById("dialogueContent").innerHTML=`<div class="dialogue"><b>Hardi:</b> Merhaba Sumiye! Bu hikâyeyi anladın mı?<br>سڵاو سومەیە! ئەم چیرۆکەت تێگەیشت؟</div><div class="dialogue"><b>Sumiye:</b> Evet, aslan ve fareyi anladım.<br>بەڵێ، شێر و مشکەکەم تێگەیشت.</div><div class="dialogue"><b>Hardi:</b> Fare aslana yardım etti mi?<br>ئایا مشکەکە یارمەتی شێرەکەی دا؟</div><div class="dialogue"><b>Sumiye:</b> Evet, ona yardım etti.<br>بەڵێ، یارمەتیی دا.</div>`}
+function renderQuiz(){let qs=[["Aslan nerede uyuyordu?","Bir ağacın altında"],["Fare kime yardım etti?","Aslana"],["Aslanı kim kurtardı?","Fare"]];document.getElementById("quizContent").innerHTML=qs.map((q,i)=>`<div class="quizq"><b>${i+1}. ${q[0]}</b><br><input id="q${i}" placeholder="وەڵامەکەت بە تورکی بنووسە"></div>`).join("");document.getElementById("quizFeedback").style.display="none"}
+function checkQuiz(){let ans=["bir ağacın altında","aslana","fare"],score=0;ans.forEach((a,i)=>{let v=document.getElementById("q"+i).value.trim().toLocaleLowerCase("tr-TR");if(v===a)score++});let f=document.getElementById("quizFeedback");f.style.display="block";f.textContent=`وەڵامی دروست: ${score} لە 3. وەڵامەکان: 1) Bir ağacın altında  2) Aslana  3) Fare`}
+function addStory(){let title=document.getElementById("newTitle").value.trim(),tr=document.getElementById("newTurkish").value.split("\n").map(x=>x.trim()).filter(Boolean),ku=document.getElementById("newKurdish").value.split("\n").map(x=>x.trim()).filter(Boolean),msg=document.getElementById("addMessage");if(!title||!tr.length||!ku.length){msg.textContent="تکایە ناو و دەقی تورکی و وەرگێڕانەکە پڕ بکەرەوە.";return}if(tr.length!==ku.length){msg.textContent="ژمارەی دێڕە تورکی و کوردییەکان دەبێت یەکسان بێت.";return}let story={id:"story-"+Date.now(),title,emoji:"📘",slides:tr.map((t,i)=>[t,ku[i]]),words:[]};try{let extra=JSON.parse(localStorage.getItem("turkceStories")||"[]");extra.push(story);localStorage.setItem("turkceStories",JSON.stringify(extra));stories.push(story);renderCards();msg.textContent="چیرۆکەکە پاشەکەوت کرا و لە کتێبخانەکەدا دەرکەوت.";document.getElementById("newTitle").value="";document.getElementById("newTurkish").value="";document.getElementById("newKurdish").value=""}catch(e){msg.textContent="پاشەکەوتکردن سەرکەوتوو نەبوو؛ ڕەنگە بیرگەی وێبگەڕ پڕ بێت."}}
+renderCards();
+</script>
+</body></html>
