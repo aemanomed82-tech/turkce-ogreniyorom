@@ -38,8 +38,69 @@ base.slideDialogues=[
 [['Sumiye','Fare aslanı nasıl kurtardı?','مشکەکە چۆن شێرەکەی ڕزگار کرد؟'],['Hardi','Ağı dişleriyle kemirdi.','بە ددانەکانی تۆڕەکەی ڕنی.'],['Sumiye','Aslan kurtuldu mu?','شێرەکە ڕزگار بوو؟'],['Hardi','Evet, sonunda kurtuldu.','بەڵێ، لە کۆتاییدا ڕزگار بوو.']],
 [['Hardi','Aslan şimdi mutlu mu?','شێرەکە ئێستا دڵخۆشە؟'],['Sumiye','Evet, çok mutlu.','بەڵێ، زۆر دڵخۆشە.'],['Hardi','Fareye ne dedi?','بە مشکەکەی چی وت؟'],['Sumiye','Teşekkür ederim küçük arkadaşım, dedi.','وتی سوپاس هاوڕێ بچووکەکەم.']],
 [['Sumiye','Sonra ne oldular?','دواتر بوون بە چی؟'],['Hardi','İyi arkadaş oldular.','بوون بە دوو هاوڕێی باش.'],['Sumiye','Hikâyeyi çok beğendim!','چیرۆکەکەم زۆر پێ خۆش بوو!'],['Hardi','Ben de!','منیش!']]
+
 ];
-const $=id=>document.getElementById(id);let stories=[base],current=base,idx=0,last='',generation=0;
+// Sorani meanings for the existing Aslan ve Fare text; Turkish source lines remain unchanged.
+[
+'ناونیشانی چیرۆک: شێر و مشک.',
+'ڕۆژێک لە ڕۆژان، شێرێکی گەورە لە ژێر دارێکدا خەوتبوو.',
+'مشکێکی بچووک لە نزیکی شێرەکەدا یاریی دەکرد.',
+'مشکە بچووکەکە بەسەر شێرەکەدا ڕایکرد، لە خەوی هەڵیستاند و شێرەکە زۆر تووڕە بوو.',
+'شێرەکە بە پەنجە گەورەکانی مشکەکەی گرت و وتی: «چۆن خەوەکەم تێک دەدەیت؟ ئێستا دەتخۆم!»',
+'مشکە بچووکەکە زۆر ترسابوو و وتی: «تکایە لێم خۆش بە، ئەگەر ئازادم بکەیت، ڕۆژێک منیش یارمەتیت دەدەم!» شێرەکە پێکەنی و وتی: «هاهاها، تۆ یارمەتیم دەدەیت؟ بەڵام تۆ زۆر بچووکیت!» بەڵام دڵی بە مشکەکە سووتا و ئازادی کرد.',
+'چەند ڕۆژێک دواتر، شێرەکە کەوتە تەڵەی ڕاوچییەکانەوە؛ هەرچەندە هەوڵی دا، نەیتوانی خۆی ڕزگار بکات.',
+'شێرەکە دەستی کرد بە هاوارکردن. مشکەکە دەنگی شێرەکەی بیست و بە خێرایی چووە لای. کاتێک بینی شێرەکە لە تۆڕەکەدا گیرە، پێی وت: «مەترسە، من یارمەتیت دەدەم!»',
+'مشکە بچووکەکە بە ددانە تیژەکانی دەستی کرد بە ڕنینەوەی تۆڕەکە؛ ڕینی، ڕینی، ڕینی… لە کۆتاییدا شێرەکە توانی خۆی ڕزگار بکات.',
+'شێرەکە زۆر دڵخۆش بوو و وتی: «سوپاس هاوڕێ بچووکەکەم، ئێستا تێگەیشتم کە بچووکبوون واتای لاوازبوون نییە.»',
+'لەو ڕۆژەوە بەدواوە، شێر و مشک بوون بە دوو هاوڕێی زۆر باش.'
+].forEach((meaning,i)=>{ if(base.slides[i]) base.slides[i][2]=meaning; });
+
+const ana={
+ id:'ana-sozu',title:'Ana Sözü',emoji:'🫏',
+ slides:[
+ ['ANA SÖZÜ','ئانا سۆزو','پەندی دایک'],
+ ['Nasrettin Hoca\'nın eşeği iyice yaşlanır.\nYürüyecek hâli kalmayan\nhayata gözlerini yumar','ناسرەتین هۆجەن ئه‌شه‌یی ئییجە یاشالنیر\nیورویەجەک حالی کالمایان\nحایاتا گۆزلەرینی یومار','گوێدرێژەکەی ناسرەتین هۆجا زۆر پیر دەبێت.\nتوانای ڕۆیشتنی نامێنێت.\nچاوی لە ژیان دادەخات؛ واتە دەمرێت.'],
+ ['Hoca\'nın hanımı\nBir eşek almamız lazım.\nEşek olmazsa...','هۆجانین حانیمی\nبیر ئه‌شه‌ک آلمامیز الزیم\nئه‌شه‌ک ئۆلمازسا','ژنەکەی هۆجا.\nپێویستە گوێدرێژێک بکڕین.\nئەگەر گوێدرێژ نەبێت...'],
+ ['Hoca, düşünür taşınır.\nHanım, çok haklısın!\nYarın pazara gidip bir eşek alayım.','هۆجا، دوشونور تاشینیر\nحانیم، چۆک حاقلیسین\nیارین پازارا گیدیپ بیر ئه‌شه‌ک آالییم','هۆجا بیر دەکاتەوە.\nژنەکەم، زۆر ڕاست دەکەیت!\nسبەی دەچمە بازاڕ و گوێدرێژێک دەکڕم.'],
+ ['Ertesi gün\nyanına bir miktar para alıp\npazara gider','ئه‌رتەسی گون\nیانینا بیر میقدار پارا آلیپ\nپازارا گیدەر','ڕۆژی دواتر،\nبڕێک پارە لەگەڵ خۆی دەبات\nو دەچێتە بازاڕ.'],
+ ['Hoca, erkenden pazar yerine ulaşır.\nHoşuna giden bir eşeği satın alır.\neve doğru yola çıkar','هۆجا، ئەرکەندەن پازار یەرینه ئوالشیر\nهۆشونا گیدەن بیر ئه‌شه‌یی ساتین آلیر\nئه‌ڤه دوغرو یۆال چیقار','هۆجا زوو دەگاتە شوێنی بازاڕ.\nگوێدرێژێک دەکڕێت کە پێی خۆشە.\nبەرەو ماڵ ڕێ دەکەوێت.'],
+ ['iki hırsız belirir\neşeği çalmaya karar verirler\nHoca\'nın dalgınlığından yararlanarak','ایکی هیرسیز بەلیر\nئه‌شه‌یی چالمایا قارار ڤەریرلەر\nهۆجانین دالغینلیغیندان یارارالناراک','دوو دز دەرکەون.\nبڕیار دەدەن گوێدرێژەکە بدزن.\nلە بێئاگایی هۆجا کەڵک وەردەگرن.'],
+ ['Hırsızlar, Hoca\'ya yavaşça yaklaşırlar.\neşeğin yularını çıkarıp\ntekrar pazara götürür','هیرسیزالر، هۆجایا یاڤاشچا یاڤالشیرالر\nئه‌شه‌یین یوالرینی چیقارێپ\nتەکرار پازارا گۆتورور','دزەکان بە هێواشی نزیک هۆجا دەبنەوە.\nلگامی گوێدرێژەکە دەردەهێنن.\nدووبارە دەیباتەوە بازاڕ.'],
+ ['olup bitenden haberi yoktur\ndönüp arkasına bakar\nO da ne?','ئۆلوپ بیتەندەن حەبەری یۆکتور\nدۆنۇپ ئارکاسینا باکار\nئۆ دا نە؟','هیچ ئاگاداری ڕووداوەکە نییە.\nدەگەڕێتەوە و سەیری پشت خۆی دەکات.\nئەوە چییە؟'],
+ ['Gözlerine inanamaz.\nBu gerçekten bir insandır.\nBana bak!\nSen nesin, necisin?','گۆزلەرینه ئیناناماز\nبو گەرچەکتەن بیر ئینساندیر\nبانا باک\nسەن نەسین، نەجیسین؟','باوەڕ بە چاوی خۆی ناکات.\nئەمە بەڕاستی مرۆڤێکە.\nسەیرم بکە!\nتۆ چییت و کێیت؟'],
+ ['Yularlı adam üzgün bir şekilde\nAh efendim, sormayın!\nAnama karşı bir saygısızlık yaptım.','یوالرلی آدام اوزگون بیر شەکیلده\nئاه ئەفەندیم، سورمایین\nئاناما قارشی بیر سایغیسزلیک یاپتیم','پیاوەکە بە شێوەیەکی خەمگینەوە.\nئاخ بەڕێز، مەپرسە!\nبێڕێزی بە دایکم کرد.'],
+ ['Beni pazara götürüp sattılar.\nSiz de beni satın aldınız.\nona teşekkür eder','بەنی پازارا گۆتورۇپ ساتتیالر\nسیز ده بەنی ساتین آلدینیز\nئونا تەشەککور ئەدەر','منیان بردە بازاڕ و فرۆشتیانم.\nئێوەش منتان کڕی.\nسوپاسی دەکات.'],
+ ['olup bitenden haberi yoktur\ndönüp arkasına bakar\nO da ne?','ئۆلوپ بیتەندەن حەبەری یۆکتور\nدۆنۇپ ئارکاسینا باکار\nئۆ دا نە؟','هیچ ئاگاداری ڕووداوەکە نییە.\nدەگەڕێتەوە و سەیری پشت خۆی دەکات.\nئەوە چییە؟'],
+ ['Bu durum karşısında\nHaydi oğul, git!\nAnanın sözünü tut.','بو دوروم قارشیسیندا\nحایدی ئۆغول، گیت\nئانانین سۆزونو توت','لەبەرامبەر ئەم بارودۆخەدا.\nیەڵا کوڕم، بڕۆ!\nگوێڕایەڵی قسەی دایکت بە.'],
+ ['Bir daha eşeklik etme.\ndiye öğüt verir\nYuları alıp adamı salıverir.','بیر داها ئەشەکلیک ئەتمە\nدییە ئۆغوت ڤەریر\nیوالری آلیپ آدامی سالیڤەریر','جارێکی تر کارێکی گەمژانە مەکە.\nپەندی پێ دەدات.\nلگامەکە دەگرێت و پیاوەکە بەڕێ دەکات.'],
+ ['Beni pazara götürüp sattılar.\nSiz sayenizde yeniden adam oldum.\nHoca\'nın ellerinden saygıyla öper.','بەنی پازارا گۆتورۇپ ساتتیالر\nسیزین سایەنیزده یەنی‌دەن آدام ئۆلدوم\nهۆجانین ئەللەرین‌دەن سایغییال ئۆپەر','منیان بردە بازاڕ و فرۆشتیانم.\nبەهۆی ئێوەوە دووبارە بوومەوە بە مرۆڤ.\nبە ڕێزەوە دەستی هۆجا ماچ دەکات.']
+ ],
+ words:[
+ ['eşek','ئه‌شەک','گوێدرێژ'],['yaşlanmak','یاشالانماک','پیر بوون'],['hanım','حانیم','خانم / ژن'],['pazar','پازار','بازاڕ'],['hırsız','هیرسیز','دز'],['çalmak','چالماک','دزین'],['yular','یوالار','لگام'],['öğüt','ئۆغوت','ئامۆژگاری / پەند'],['satmak','ساتماک','فرۆشتن'],['saygı','سایغی','ڕێز']],
+ dialogue:[],quiz:[
+ ['Nasrettin Hoca ne satın almak istiyor?','ناسرەتین هۆجا چی دەیەوێت بکڕێت؟','Bir eşek'],
+ ['Hoca nereye gidiyor?','هۆجا بۆ کوێ دەچێت؟','Pazara'],
+ ['Eşeği kimler çalıyor?','کێ گوێدرێژەکە دەدزن؟','İki hırsız']
+ ],
+ slideDialogues:[
+ [['Hardi','Bu hikâyenin adı ne?','ناوی ئەم چیرۆکە چییە؟'],['Sumiye','Ana Sözü.','پەندی دایک.']],
+ [['Hardi','Eşek nasıl olmuş?','گوێدرێژەکە چۆن بووە؟'],['Sumiye','Çok yaşlanmış.','زۆر پیر بووە.']],
+ [['Hardi','Hoca’nın hanımı ne istiyor?','ژنەکەی هۆجا چی دەوێت؟'],['Sumiye','Bir eşek almak istiyor.','دەیەوێت گوێدرێژێک بکڕێت.']],
+ [['Hardi','Hoca ne zaman pazara gidecek?','هۆجا کەی دەچێتە بازاڕ؟'],['Sumiye','Yarın gidecek.','سبەی دەچێت.']],
+ [['Hardi','Hoca nereye gidiyor?','هۆجا بۆ کوێ دەچێت؟'],['Sumiye','Pazara gidiyor.','دەچێتە بازاڕ.']],
+ [['Hardi','Hoca pazarda ne yapıyor?','هۆجا لە بازاڕ چی دەکات؟'],['Sumiye','Bir eşek satın alıyor.','گوێدرێژێک دەکڕێت.']],
+ [['Hardi','Kaç hırsız beliriyor?','چەند دز دەرکەون؟'],['Sumiye','İki hırsız.','دوو دز.']],
+ [['Hardi','Hırsızlar ne yapıyor?','دزەکان چی دەکەن؟'],['Sumiye','Eşeğin yularını çıkarıyorlar.','لگامی گوێدرێژەکە دەردەهێنن.']],
+ [['Hardi','Hoca neyi fark ediyor?','هۆجا چی تێدەگات؟'],['Sumiye','Bir şeylerin değiştiğini fark ediyor.','تێدەگات شتێک گۆڕاوە.']],
+ [['Hardi','Hoca neye inanamıyor?','هۆجا باوەڕ بە چی ناکات؟'],['Sumiye','Gözlerine inanamıyor.','باوەڕ بە چاوی خۆی ناکات.']],
+ [['Hardi','Adam neden üzgün?','پیاوەکە بۆچی خەمگینە؟'],['Sumiye','Anasına saygısızlık yaptığını söylüyor.','دەڵێت بێڕێزی بە دایکی کردووە.']],
+ [['Hardi','Adam ne diyor?','پیاوەکە چی دەڵێت؟'],['Sumiye','Beni pazara götürüp sattılar, diyor.','دەڵێت منیان بردە بازاڕ و فرۆشتیانم.']],
+ [['Hardi','Ne yapmasını söylüyor?','پێی دەڵێت چی بکات؟'],['Sumiye','Anasının sözünü tutmasını söylüyor.','پێی دەڵێت گوێڕایەڵی قسەی دایکی بێت.']],
+ [['Hardi','Hoca hangi öğüdü veriyor?','هۆجا چ پەندێک دەدات؟'],['Sumiye','Bir daha eşeklik etme, diyor.','دەڵێت جارێکی تر کارێکی گەمژانە مەکە.']],
+ [['Hardi','Hoca’nın ellerini kim öpüyor?','کێ دەستی هۆجا ماچ دەکات؟'],['Sumiye','Adam saygıyla öpüyor.','پیاوەکە بە ڕێزەوە ماچی دەکات.']]
+ ]
+};
+const $=id=>document.getElementById(id);let stories=[ana,base],current=ana,idx=0,last='',generation=0;
 try{const saved=JSON.parse(localStorage.getItem('turkceStories')||'[]');if(Array.isArray(saved))stories.push(...saved.filter(s=>s&&s.id&&Array.isArray(s.slides)));}catch(e){}
 function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 function btn(label,fn,cls='alt'){let b=el('button',label,cls);b.type='button';b.onclick=fn;return b}
