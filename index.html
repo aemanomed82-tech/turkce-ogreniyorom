@@ -2,6 +2,62 @@
 <html lang="ckb" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Türkçe Öğreniyorum</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5fc;color:#222845;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:linear-gradient(125deg,#4e42ba,#8556cb,#d86594);color:white;text-align:center;padding:24px 12px;border-radius:0 0 28px 28px}h1,h2,h3,p{margin:0 0 10px}main{max-width:760px;margin:auto;padding:14px}section.panel,.panel{background:white;border:1px solid #e1e3f1;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #27244a0c}button{font:inherit;font-size:15px;font-weight:650;border:0;border-radius:12px;background:#5546c5;color:white;padding:9px 13px;cursor:pointer;min-height:42px}button.alt{background:#ebeaff;color:#42359c}button:disabled{opacity:.45}.actions,.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tabs button{background:#eaeaf6;color:#34395d}.tabs button.active{background:#5546c5;color:white}.story{background:linear-gradient(135deg,#fff3d7,#f2e9ff);padding:18px;border-radius:16px;border:1px solid #e8ddf8;display:flex;align-items:center;gap:14px}.story-cover{width:76px;min-width:76px;height:96px;border-radius:12px;background:linear-gradient(145deg,#5a4ac4,#d66a9c);display:grid;place-items:center;font-size:38px;box-shadow:0 5px 12px #30246e22}.story-info{flex:1;min-width:0}.story-info h3{margin-bottom:3px}.story-info p{margin-bottom:8px}.slide-dialogue-btn{background:#e8e5ff;color:#43369f}.slide{background:linear-gradient(140deg,#f1edff,#fff2f7);border-radius:16px;padding:20px 14px;text-align:center}.tr{direction:ltr;font-size:21px;font-weight:650;color:#30246e;line-height:1.5}.reading{color:#7650a5;font-weight:600;margin:8px 0}.muted{font-size:13px;color:#5b637d}.item{background:#f6f6ff;border:1px solid #e7e6f5;border-radius:14px;padding:12px;margin:10px 0}.word{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.word b{font-size:19px}.notice{background:#fff5dc;padding:12px;border-radius:12px;font-size:14px;margin:12px 0}input,textarea{font:inherit;width:100%;padding:10px;border:1px solid #c9cce0;border-radius:10px;margin:5px 0 12px}textarea{min-height:90px}[hidden]{display:none!important}footer{text-align:center;color:#626a83;font-size:12px;padding:15px}label{display:block}.speed{display:flex;align-items:center;gap:10px}.speed select{font:inherit;padding:6px;border-radius:8px}#status{min-height:1.6em;color:#8a3a24}
+
+/* Premium visual refresh — layout and learning logic remain unchanged */
+:root{color-scheme:light;--ink:#172b3a;--muted:#687987;--paper:#fbfaf6;--card:#fff;--teal:#176b68;--teal2:#238984;--gold:#e6b85c;--line:#e8e5dc;--shadow:0 16px 40px rgba(28,48,55,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 8% 0%,rgba(230,184,92,.16),transparent 34%),radial-gradient(ellipse at 95% 18%,rgba(35,137,132,.12),transparent 30%),var(--paper);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(118deg,#123c43 0%,#176b68 52%,#318e83 100%);color:#fff;text-align:center;padding:38px 18px 34px;border-radius:0 0 34px 34px;box-shadow:0 12px 32px rgba(18,60,67,.18)}
+header:before,header:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.14);border-radius:50%;pointer-events:none}
+header:before{width:220px;height:220px;left:-75px;top:-125px}
+header:after{width:150px;height:150px;right:-35px;bottom:-100px}
+header>div{font-size:13px;letter-spacing:.08em;color:#d8efea}
+header h1{font-size:clamp(27px,6vw,40px);letter-spacing:-.04em;margin:5px 0 2px;text-shadow:0 2px 12px #092f3344}
+header p{color:#e0f1ed;margin:0;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:20px 15px 38px}
+section.panel,.panel{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3.5vw,25px);margin:16px 0;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+h2{font-size:21px;letter-spacing:-.02em;color:#193c43;margin:0 0 16px}
+h3{font-size:18px;color:#1b5554}
+.story{position:relative;overflow:hidden;background:linear-gradient(120deg,#fff 0%,#f4f8f4 100%);padding:14px;border-radius:20px;border:1px solid #e3e9e1;display:flex;align-items:center;gap:15px;margin:12px 0;box-shadow:0 5px 16px rgba(24,56,55,.045);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.story:active{transform:scale(.99)}
+.story:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(24,56,55,.10);border-color:#b9d5cb}
+.story-cover{width:82px;min-width:82px;height:108px;border-radius:15px;background:linear-gradient(145deg,#174f50,#2f9283 65%,#e6b85c);display:grid;place-items:center;font-size:40px;box-shadow:0 8px 18px rgba(23,79,80,.22);border:3px solid #fff}
+.story-info{flex:1;min-width:0}
+.story-info h3{font-size:18px;margin:0 0 4px;color:#183d42}
+.story-info p{margin:0 0 9px;color:var(--muted);font-size:13px}
+button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:13px;background:linear-gradient(135deg,#176b68,#238984);color:white;padding:10px 16px;cursor:pointer;min-height:44px;box-shadow:0 5px 12px rgba(23,107,104,.15);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:hover{filter:brightness(1.06);box-shadow:0 7px 16px rgba(23,107,104,.22)}
+button:active{transform:translateY(1px) scale(.985)}
+button.alt,.slide-dialogue-btn{background:#e8f2ee;color:#176b68;box-shadow:none;border:1px solid #d5e7df}
+button:disabled{opacity:.42;box-shadow:none}
+.actions,.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs{padding:6px;background:#f1f3ee;border:1px solid #e8eae2;border-radius:16px}
+.tabs button{flex:1 1 auto;background:transparent;color:#53666b;box-shadow:none;min-height:42px;padding:9px 12px}
+.tabs button.active{background:#176b68;color:#fff;box-shadow:0 4px 12px rgba(23,107,104,.18)}
+.slide{position:relative;background:linear-gradient(145deg,#f2f8f3,#fffaf0);border:1px solid #e1eadf;border-radius:22px;padding:clamp(22px,5vw,36px) 18px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 1px 0 #fff}
+.tr{direction:ltr;font-size:clamp(20px,4.5vw,25px);font-weight:750;color:#173f45;line-height:1.55}
+.reading{color:#a16b24;font-weight:650;margin:10px 0}
+#ku{font-size:17px;color:#334c4c;line-height:1.9}
+.muted{font-size:13px;color:var(--muted)}
+.item{background:#f8faf7;border:1px solid #e6ece5;border-radius:16px;padding:14px;margin:11px 0}
+.word{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.word b{font-size:19px;color:#175d5a}
+.notice{background:#fff7e7;border:1px solid #f1dfb8;padding:13px 15px;border-radius:14px;font-size:14px;margin:12px 0;color:#765522}
+input,textarea{font:inherit;width:100%;padding:12px 13px;border:1px solid #d8e0d9;border-radius:13px;margin:6px 0 14px;background:#fcfdfa;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:#238984;box-shadow:0 0 0 3px rgba(35,137,132,.12)}
+textarea{min-height:105px}
+label{display:block;font-weight:650;color:#385257}
+.speed{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#f7f8f3;border:1px solid #e8e9df;border-radius:13px}
+.speed select{font:inherit;padding:8px 10px;border-radius:9px;border:1px solid #d9e1d9;background:#fff;color:var(--ink)}
+#status{min-height:1.6em;color:#a15a36}
+#feedback{font-weight:700;color:#176b68;margin-top:12px}
+footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
+[hidden]{display:none!important}
+@media(min-width:680px){#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards .story{margin:0;min-height:140px}}
+@media(max-width:430px){header{padding:30px 14px 27px}main{padding:13px 11px 28px}.story{gap:11px;padding:11px}.story-cover{width:70px;min-width:70px;height:94px;font-size:34px}.story-info h3{font-size:16px}.actions button{flex:1 1 auto}.tabs button{font-size:12px;padding:8px 7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style></head><body><header><div>Türkçe öğrenme yolculuğun</div><h1 dir="ltr">Türkçe Öğreniyorum</h1><p>فێربوونی زمانی تورکی · A1</p></header><main>
 <div id="home"><section class="panel"><h2>📚 کتێبخانەی چیرۆکەکان</h2><div id="cards"></div></section><section class="panel"><h2>➕ زیادکردنی چیرۆک</h2><p class="muted">دەقەکان بە هەمان ڕیز و هەر ڕستەیەک لە دێڕێکی جیاواز بنووسە.</p><form id="add"><label>ناوی چیرۆک<input id="newTitle" required></label><label>دەقی تورکی<textarea id="newTr" dir="ltr" required></textarea></label><label>وەرگێڕانی کوردی<textarea id="newKu" required></textarea></label><button>پاشەکەوتکردن</button></form><p id="addMsg" role="status"></p><p class="muted">چیرۆکی زیادکراو لە هەمان وێبگەڕ پاشەکەوت دەبێت. PDF و وێنە خۆکارانە ناخوێندرێنەوە.</p></section></div>
 <div id="reader" hidden><section class="panel"><button class="alt" id="back">گەڕانەوە بۆ کتێبخانە</button><h2 id="title"></h2><div class="tabs" id="tabs"><button data-tab="slides">📖 سلاید</button><button data-tab="dialogue">🗣️ گفتوگۆ</button><button data-tab="words">📝 فەرهەنگ</button><button data-tab="quiz">✍️ تاقیکردنەوە</button></div>
