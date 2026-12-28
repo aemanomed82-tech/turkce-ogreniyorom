@@ -413,7 +413,7 @@ function nikoSay(text,who='bot',speakIt=false){
  if(who==='bot'){nikoLastAnswer=text;if(speakIt){const turkish=(text.match(/[A-Za-zÇĞİÖŞÜçğıöşü][^\n]*/g)||[]).find(x=>/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(x));if(turkish)speak(turkish.slice(0,240));}}
 }
 function nikoVocab(){let list=[];try{list=JSON.parse(localStorage.getItem(nikoStoreKey)||'[]')}catch(e){}return Array.isArray(list)?list:[]}
-function nikoSaveWord(tr,ku){tr=tr.trim();ku=ku.trim();if(!tr||!ku)return false;let list=nikoVocab();if(list.some(x=>x.tr.toLocaleLowerCase('tr')===tr.toLocaleLowerCase('tr')))return false;list.unshift({tr,ku,date:new Date().toISOString().slice(0,10)});localStorage.setItem(nikoStoreKey,JSON.stringify(list));renderNikoVocab();return true}
+function nikoSaveWord(tr,ku){tr=tr.trim();ku=ku.trim();if(!tr||!ku)return false;let list=nikoVocab();if(list.some(x=>x.tr.toLocaleLowerCase('tr')===tr.toLocaleLowerCase('tr')))return false;list.unshift({tr,ku,date:new Date().toISOString().slice(0,10)});localStorage.setItem(nikoStoreKey,JSON.stringify(list));renderNikoVocab();if(typeof nikoUpdateProfileStats==='function')nikoUpdateProfileStats();return true}
 
 // Keep Niko navigation available even while a story reader is open.
 const nikoNavLink=$('nikoNavLink');
