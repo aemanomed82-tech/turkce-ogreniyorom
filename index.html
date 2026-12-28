@@ -284,6 +284,36 @@ base.quiz.push(
  ['Hikâyenin sonunda kimler arkadaş oldu?','هِقایەنین سۆنوندا کیملەر ئارکاداش ئۆلدو؟','لە کۆتایی چیرۆکەکەدا کێ بوونە هاوڕێ؟','Aslan ve fare']
 );
 
+
+/* Complete story learning layers consistently: pronunciation, dialogue, vocabulary and recall. */
+function turkishReading(value){
+ const pairs=[['a','ا'],['b','ب'],['c','ج'],['ç','چ'],['d','د'],['e','ە'],['f','ف'],['g','گ'],['ğ','غ'],['h','ه'],['ı','ئ'],['i','ی'],['j','ژ'],['k','ک'],['l','ل'],['m','م'],['n','ن'],['o','ۆ'],['ö','ۆ'],['p','پ'],['r','ر'],['s','س'],['ş','ش'],['t','ت'],['u','و'],['ü','یو'],['v','ڤ'],['y','ی'],['z','ز']];
+ let out=''; for(const ch of String(value||'')){const low=ch.toLocaleLowerCase('tr-TR');const hit=pairs.find(x=>x[0]===low);out+=hit?hit[1]:ch;} return out;
+}
+function completeStory(story){
+ story.slides=(story.slides||[]).map(sl=>[sl[0]||'',sl[1]||turkishReading(sl[0]||''),sl[2]||'']);
+ story.slideDialogues=story.slides.map((sl,i)=>{
+  const old=(story.slideDialogues||[])[i];
+  if(old&&old.length>=2)return old;
+  return [
+   ['Hardi','Bu slaytta ne anlatılıyor?','لەم سلایدەدا باسی چی دەکرێت؟'],
+   ['Sumiye',sl[0],sl[2]],
+   ['Hardi','Çok güzel. Şimdi cümleyi birlikte tekrar edelim.','زۆر باشە. ئێستا ڕستەکە پێکەوە دووبارە دەکەینەوە.']
+  ];
+ });
+ if(!story.quiz||story.quiz.length!==story.slides.length){
+  story.quiz=story.slides.slice(1).map(sl=>['Bu cümleyi Kürtçeden Türkçeye çevir.','',sl[2],sl[0]]);
+ }
+ story.words=story.words||[];
+ if(story.id==='bee-bear')story.words=[
+  ['arı','ئاری','هەنگ'],['ayı','ئایێ','ورچ'],['bal','بال','هەنگوین'],['kovan','کۆڤان','شانەی هەنگ'],['orman','ئۆرمان','دارستان'],['aç','ئاچ','برسی'],['aramak','ئاراماک','گەڕان بەدوای شتێکدا'],['yardım etmek','یاردِم ئەتْمَک','یارمەتی دان'],['özür dilemek','ئۆزور دیلە‌مَک','داوای لێبووردن کردن'],['arkadaş','ئارکاداش','هاوڕێ']
+ ];
+ if(story.id==='suzan')story.words=[
+  ['köy','کۆی','گوند'],['orman','ئۆرمان','دارستان'],['şefkatli','شەفقەتلی','میهرەبان'],['kuş','کوش','باڵندە'],['iğne','ئینگنە','دەرزی'],['iplik','ئیپلیک','داو'],['korkmak','کۆرکماک','ترسان'],['yardım etmek','یاردِم ئەتْمَک','یارمەتی دان'],['kapı','کاپی','دەرگا'],['köpek','کۆپەک','سەگ'],['özür','ئۆزور','لێبووردن'],['dost','دۆست','هاوڕێ']
+ ];
+}
+[ana,beePending,base,suzanPending].forEach(completeStory);
+
 let stories=[ana,beePending,base,suzanPending],current=ana,idx=0,last='',generation=0;
 try{const saved=JSON.parse(localStorage.getItem('turkceStories')||'[]');if(Array.isArray(saved)){const ids=new Set(stories.map(s=>s.id));saved.filter(s=>s&&s.id&&Array.isArray(s.slides)&&!ids.has(s.id)).forEach(s=>{ids.add(s.id);stories.push(s)});}}catch(e){}
 function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
