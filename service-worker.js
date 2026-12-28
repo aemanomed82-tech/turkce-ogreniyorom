@@ -1,4 +1,4 @@
-const CACHE_NAME = 'turkce-ogreniyorum-v1';
+const CACHE_NAME = 'turkce-ogreniyorum-v2';
 const APP_SHELL = [
   './',
   './index.html',
