@@ -103,7 +103,7 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 <div class="lesson-step"><span class="lesson-number">٥</span><div><b>ڕۆژی پێنجەم:</b> ژمارە، کات و گفتوگۆی بازاڕ.</div></div>
 <div class="lesson-step"><span class="lesson-number">٦</span><div><b>ڕۆژی شەشەم:</b> گوێگرتن لە ڤیدیۆی مامۆستا و دووبارەکردنەوە.</div></div>
 <div class="lesson-step"><span class="lesson-number">٧</span><div><b>ڕۆژی حەوتەم:</b> پێداچوونەوە و تاقیکردنەوەی خۆت.</div></div>
-<div class="full-course-intro"><h3>📚 وانەی تەواوی A1 ـ لە سفرەوە</h3><p>هەر وانەیەک بکەرەوە. ڕوونکردنەوە، وشە، نموونە، دەنگی تورکی و ڕاهێنان هەمووی لە خودی ئەپەکەدایە. بۆ گوێگرتن دوگمەی ▶ دابگرە.</p><div class="course-tip">پێشنیاری من: هەر ڕۆژ ٣٠–٤٥ خولەک بخوێنە؛ ١٥ وشەی نوێ زیاتر مەکە. وشەی نوێ لە ڕستەدا بەکاربهێنە، نەک تەنها لەبەری بکە.</div></div><div id="lessonModules" class="lesson-modules"></div>
+<div class="full-course-intro"><h3>📚 وانەی تەواوی A1 ـ لە سفرەوە</h3><p>هەر وانەیەک بکەرەوە. ڕوونکردنەوە، وشە، نموونە، دەنگی تورکی و ڕاهێنان هەمووی لە خودی ئەپەکەدایە. بۆ گوێگرتن دوگمەی ▶ دابگرە.</p><div class="course-tip">سیستەمی هەنگاو بە هەنگاو: تەنها وانەی یەکەم دەستپێکراوە. کاتێک وانەکە تەواو بکەیت، وانەی دواتر دەکرێتەوە. هەر ڕۆژ ٣٠–٤٥ خولەک بخوێنە و زیاتر لە ١٥ وشەی نوێ مەخە ناو بەرنامەکەت.</div><div id="courseProgress" class="module-progress" aria-live="polite"></div></div><div id="lessonModules" class="lesson-modules"></div>
 </section>
 
 
@@ -358,10 +358,14 @@ const beginnerLessons=[
 {title:'شوێن و ئاراستە',goal:'شوێن بپرسی و بڵێیت بۆ کوێ دەچیت.',explain:'Nerede؟ واتە لە کوێیە؟ Nereye؟ واتە بۆ کوێ؟ پاشگری -de/-da زۆرجار واتای «لە» دەدات: evde = لە ماڵەوە. Gidiyorum واتە دەچم. بۆ شوێنی مەبەست، نموونە: okula = بۆ قوتابخانە.',examples:[['Tuvalet nerede?','توڤالەت نەرەدە؟','ئاودەست لە کوێیە؟'],['Okula gidiyorum.','ئۆکولا گیدییۆروم','دەچمە قوتابخانە.'],['Evdeyim.','ئەڤدەییم','لە ماڵەوەم.'],['Nereye gidiyorsun?','نەرەیە گیدییۆرسون؟','بۆ کوێ دەچیت؟']],words:[['ev','ئەڤ','ماڵ'],['okul','ئۆکول','قوتابخانە'],['burada','بورادا','لێرە'],['nerede','نەرەدە','لە کوێ'],['yol','یۆل','ڕێگا']],question:'Nerede؟ واتە چی؟',answer:'لە کوێ'},
 {title:'ڕێزمان: پرسیار، نەفی و کۆ',goal:'پرسیاری بنەڕەتی بکەیت و ڕستەی نەفی دروست بکەیت.',explain:'پرسیاری بەڵێ/نەخێر زۆرجار بە mı/mi/mu/mü دروست دەبێت و جیا دەنووسرێتەوە: Bu kitap mı؟ واتە ئەمە کتێبە؟ بۆ نەفی ناوەکان değil بەکاردێت: Evde değilim = لە ماڵەوە نیم. کۆکردنەوەی ناو بە -lar یان -ler ـە: kitaplar = کتێبەکان.',examples:[['Bu kitap mı?','بو کیتاپ مِ؟','ئەمە کتێبە؟'],['Evde değilim.','ئەڤدە دەئیلیم','لە ماڵەوە نیم.'],['Bunlar kitaplar.','بونلار کیتاپلەر','ئەمەکان کتێبەکانن.'],['Türkçe biliyor musun?','تورکچە بیلییۆر موسون؟','تورکی دەزانیت؟']],words:[['evet','ئەڤەت','بەڵێ'],['hayır','هایِر','نەخێر'],['değil','دەئیل','نییە'],['kitap','کیتاپ','کتێب'],['kitaplar','کیتاپلەر','کتێبەکان']],question:'بە تورکی بڵێ: «لە ماڵەوە نیم»',answer:'evde değilim'}
 ];
+const COURSE_PROGRESS_KEY='turkceCourseProgressV1';
+function readCourseProgress(){try{const p=JSON.parse(localStorage.getItem(COURSE_PROGRESS_KEY)||'{}');return p&&Array.isArray(p.completed)?p:{completed:[]}}catch(e){return {completed:[]}}}
 function renderBeginnerLessons(){
  const root=$('lessonModules');
  if(!root)return;
  root.replaceChildren();
+ const progress=readCourseProgress();
+ const refreshLocks=()=>{const done=readCourseProgress().completed;root.querySelectorAll('.module-card').forEach((card,index)=>{const locked=index>0&&!done.includes(index-1);const head=card.querySelector('.module-head');if(head){head.disabled=locked;head.style.opacity=locked?'.55':'1';head.title=locked?'سەرەتا وانەی پێشوو تەواو بکە':'';}const state=card.querySelector('.module-state');if(state)state.textContent=done.includes(index)?'✓ تەواو کرا':locked?'🔒 داخراوە':'● ئامادەی خوێندن';});const label=$('courseProgress');if(label){const count=done.length;label.textContent='پێشکەوتن: '+count+' لە '+beginnerLessons.length+' وانە تەواو کراوە. '+(count===beginnerLessons.length?'ئافەرین! کۆرسی ئێستا تەواو بوو.':'وانەکان بە ڕیز دەکرێنەوە.');}};
  beginnerLessons.forEach((lesson,i)=>{
   const card=el('article',undefined,'module-card');
   card.id='lesson-'+i;
@@ -372,7 +376,9 @@ function renderBeginnerLessons(){
    head.querySelector('.chev').textContent=body.hidden?'＋':'−';
   },'module-head');
   head.append(el('span','وانەی '+(i+1)+' · '+lesson.title),el('b','＋','chev'));
+  const state=el('p',progress.completed.includes(i)?'✓ تەواو کرا':i===0?'● ئامادەی خوێندن':'🔒 داخراوە','module-state');state.style.cssText='margin:0;padding:7px 13px;font-size:12px;color:#687385;background:#fff';
   head.addEventListener('click',()=>{
+   if(head.disabled)return;
    if(body.dataset.rendered==='1')return;
    body.dataset.rendered='1';
    body.append(el('p','ئامانجی وانە: '+lesson.goal,'module-progress'));
@@ -413,13 +419,15 @@ function renderBeginnerLessons(){
    input.placeholder='وەڵامەکەت بنووسە';
    input.autocomplete='off';
    const feedback=el('p',undefined,'lesson-feedback');
+   const finish=btn('✓ ئەم وانەیەم تەواو کرد',()=>{const p=readCourseProgress();if(!p.completed.includes(i))p.completed.push(i);p.completed.sort((a,b)=>a-b);localStorage.setItem(COURSE_PROGRESS_KEY,JSON.stringify(p));finish.disabled=true;finish.textContent='✓ وانەکە تەواو کرا';refreshLocks();if(i<beginnerLessons.length-1){const nh=root.children[i+1].querySelector('.module-head');nh.disabled=false;root.children[i+1].querySelector('.module-state').textContent='● ئامادەی خوێندن';}},'');finish.disabled=!progress.completed.includes(i);if(progress.completed.includes(i))finish.textContent='✓ وانەکە پێشتر تەواو کراوە';
    const checkAnswer=()=>{
     const norm=value=>value.trim().toLocaleLowerCase('tr').replace(/[?.!]/g,'').replace(/\s+/g,' ');
     const correct=norm(input.value)===norm(lesson.answer);
     feedback.textContent=correct?'👏 ئافەرین! وەڵامەکەت دروستە.':'هێشتا جارێکی تر هەوڵ بدە؛ نموونەکان بخوێنەوە.';
     feedback.style.color=correct?'#16734c':'#9a5b20';
+    finish.disabled=!correct||readCourseProgress().completed.includes(i);
    };
-   practice.append(input,btn('پشکنینی وەڵام',checkAnswer,''),feedback);
+   practice.append(input,btn('پشکنینی وەڵام',checkAnswer,''),feedback,finish);
    body.append(practice);
    const next=el('div',undefined,'lesson-next');
    if(i>0)next.append(btn('← وانەی پێشوو',()=>{
@@ -432,9 +440,10 @@ function renderBeginnerLessons(){
    },''));
    body.append(next);
   });
-  card.append(head,body);
+  card.append(head,state,body);
   root.append(card);
  });
+ refreshLocks();
 }
 renderBeginnerLessons();
 document.querySelectorAll('.section-tile[href^="#lesson-"]').forEach(tile=>{
