@@ -105,6 +105,19 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 <section class="panel" id="niko">
 <h2>🤖 Niko · مامۆستای کوردی–تورکی</h2>
 <p>بە سۆرانی یان تورکی بنووسە. نیکۆ ڕێزمان، وشە، وەرگێڕان و ڕاهێنانی گفتوگۆت پێشکەش دەکات.</p>
+<div class="niko-shell" style="background:linear-gradient(135deg,#173f45,#176b68 55%,#7256bd);color:#fff;border:0">
+ <div class="niko-head"><div class="niko-avatar" style="background:rgba(255,255,255,.18)">🎓</div><div><h3 style="color:#fff;margin:0">Niko · Öğretmen Profili</h3><p style="color:#e2f3ef;margin:2px 0">مامۆستای کوردی–تورکی · A1–C1</p><small>ڕێزمان · گفتوگۆ · وشە · خوێندنەوە · گوێگرتن</small></div></div>
+ <p style="color:#e2f3ef;font-size:13px;margin:0">پڕۆفایلی مامۆستای Niko؛ هەموو وانەکان لە هەمان ئەپەکەدا دەکرێنەوە.</p>
+</div>
+<div class="niko-shell">
+ <h3>👤 پڕۆفایلی تایبەتی فێرخواز</h3>
+ <p class="muted">ناو و ئاستەکەت تۆمار بکە؛ لەسەر هەمان ئامێر پاشەکەوت دەبن. پێویستی بە وشەی نهێنی یان هەژماری نوێ نییە.</p>
+ <label for="nikoLearnerName">ناوی فێرخواز</label><input id="nikoLearnerName" placeholder="ناوت بنووسە">
+ <label for="nikoLearnerLevel">ئاستی زمانی تورکی</label><select id="nikoLearnerLevel" style="width:100%;padding:11px;border:1px solid #d8e0d9;border-radius:13px;margin:6px 0 12px;font:inherit;background:#fff"><option>A1 - سەرەتایی</option><option>A2 - بنەڕەتی</option><option>B1 - مامناوەند</option><option>B2 - مامناوەندی پێشکەوتوو</option><option>C1 - پێشکەوتوو</option></select>
+ <div class="actions"><button id="nikoSaveProfile">پاشەکەوتکردنی پڕۆفایل</button></div>
+ <p id="nikoProfileStatus" class="niko-small" role="status" style="color:#176b68"></p>
+ <div class="niko-vocab"><div class="item"><b id="nikoProfileWords">٠</b><p class="muted">وشەی تۆمارکراو</p></div><div class="item"><b id="nikoProfileLessons">٠</b><p class="muted">وانەی کراوەتەوە</p></div></div>
+</div>
 <div class="niko-shell">
  <div class="niko-head"><div class="niko-avatar">🤖</div><div><h3>Niko</h3><p class="muted">مامۆستای زمانی تورکی · A1</p></div></div>
  <div class="niko-messages" id="nikoMessages" aria-live="polite"><div class="niko-msg bot">سڵاو! من Niko-م. دەتوانیت بە کوردی یان تورکی پرسیارم لێ بکەیت.
@@ -369,7 +382,7 @@ const beginnerLessons=[
 {title:'شوێن و ئاراستە',goal:'شوێن بپرسی و بڵێیت بۆ کوێ دەچیت.',explain:'Nerede؟ واتە لە کوێیە؟ Nereye؟ واتە بۆ کوێ؟ پاشگری -de/-da زۆرجار واتای «لە» دەدات: evde = لە ماڵەوە. Gidiyorum واتە دەچم. بۆ شوێنی مەبەست، نموونە: okula = بۆ قوتابخانە.',examples:[['Tuvalet nerede?','توڤالەت نەرەدە؟','ئاودەست لە کوێیە؟'],['Okula gidiyorum.','ئۆکولا گیدییۆروم','دەچمە قوتابخانە.'],['Evdeyim.','ئەڤدەییم','لە ماڵەوەم.'],['Nereye gidiyorsun?','نەرەیە گیدییۆرسون؟','بۆ کوێ دەچیت؟']],words:[['ev','ئەڤ','ماڵ'],['okul','ئۆکول','قوتابخانە'],['burada','بورادا','لێرە'],['nerede','نەرەدە','لە کوێ'],['yol','یۆل','ڕێگا']],question:'Nerede؟ واتە چی؟',answer:'لە کوێ'},
 {title:'ڕێزمان: پرسیار، نەفی و کۆ',goal:'پرسیاری بنەڕەتی بکەیت و ڕستەی نەفی دروست بکەیت.',explain:'پرسیاری بەڵێ/نەخێر زۆرجار بە mı/mi/mu/mü دروست دەبێت و جیا دەنووسرێتەوە: Bu kitap mı؟ واتە ئەمە کتێبە؟ بۆ نەفی ناوەکان değil بەکاردێت: Evde değilim = لە ماڵەوە نیم. کۆکردنەوەی ناو بە -lar یان -ler ـە: kitaplar = کتێبەکان.',examples:[['Bu kitap mı?','بو کیتاپ مِ؟','ئەمە کتێبە؟'],['Evde değilim.','ئەڤدە دەئیلیم','لە ماڵەوە نیم.'],['Bunlar kitaplar.','بونلار کیتاپلەر','ئەمەکان کتێبەکانن.'],['Türkçe biliyor musun?','تورکچە بیلییۆر موسون؟','تورکی دەزانیت؟']],words:[['evet','ئەڤەت','بەڵێ'],['hayır','هایِر','نەخێر'],['değil','دەئیل','نییە'],['kitap','کیتاپ','کتێب'],['kitaplar','کیتاپلەر','کتێبەکان']],question:'بە تورکی بڵێ: «لە ماڵەوە نیم»',answer:'evde değilim'}
 ];
-function renderBeginnerLessons(){const root=$('lessonModules');if(!root)return;root.replaceChildren();beginnerLessons.forEach((lesson,i)=>{const card=el('article',undefined,'module-card');card.id='lesson-'+i;const head=btn('',()=>{const body=card.querySelector('.module-body');body.hidden=!body.hidden;head.querySelector('.chev').textContent=body.hidden?'＋':'−'},'module-head');const label=el('span','وانەی '+(i+1)+' · '+lesson.title);const chev=el('b','＋','chev');head.append(label,chev);const body=el('div',undefined,'module-body');body.hidden=true;body.append(el('p','ئامانجی وانە: '+lesson.goal,'module-progress'));body.append(el('div',lesson.explain,'lesson-explain'));if(i===0){const alphabet=el('div',undefined,'alphabet-grid');lesson.letters.split(' ').forEach(letter=>{const chip=el('div',letter,'letter-chip');alphabet.append(chip)});body.append(el('h4','ئەلفوبێی تەواو'),alphabet);body.append(el('p','تێبینی: C = ج، Ç = چ، Ş = ش، J = ژ. I و İ جیاوازن؛ Ğ زۆرجار دەنگی پێش خۆی درێژ دەکات.','muted'))}body.append(el('h4','نموونە و دەنگی تورکی'));lesson.examples.forEach(x=>{const ex=el('div',undefined,'lesson-example');const tr=el('div',x[0],'lesson-tr');const pron=el('div','خوێندنەوە: '+x[1],'lesson-pron');const ku=el('div','واتا: '+x[2],'lesson-ku');ex.append(tr,pron,ku,btn('▶ گوێگرتن لە تورکی',()=>speak(x[0]),'lesson-audio'));body.append(ex)});body.append(el('h4','وشە گرنگەکان'));const words=el('div',undefined,'lesson-vocab');lesson.words.forEach(w=>{const word=el('div',undefined,'lesson-word');word.append(el('b',w[0]),el('div','خوێندنەوە: '+w[1],'lesson-pron'),el('div','واتا: '+w[2],'lesson-ku'),btn('▶',()=>speak(w[0]),'lesson-audio'));words.append(word)});body.append(words);const practice=el('div',undefined,'lesson-practice');practice.append(el('b','🧠 ڕاهێنانی وانە'),el('p',lesson.question));const input=el('input');input.placeholder='وەڵامەکەت بنووسە';input.autocomplete='off';const feedback=el('p',undefined,'lesson-feedback');practice.append(input,btn('پشکنینی وەڵام',()=>{const norm=v=>v.trim().toLocaleLowerCase('tr').replace(/[?.!]/g,'').replace(/\s+/g,' ');feedback.textContent=norm(input.value)===norm(lesson.answer)?'👏 ئافەرین! وەڵامەکەت دروستە.':'هێشتا جارێکی تر هەوڵ بدە؛ نموونەکان بخوێنەوە.';feedback.style.color=norm(input.value)===norm(lesson.answer)?'#16734c':'#9a5b20'},''),feedback);body.append(practice);const next=el('div',undefined,'lesson-next');if(i>0)next.append(btn('← وانەی پێشوو',()=>{root.children[i-1].querySelector('.module-head').click();root.children[i-1].scrollIntoView({behavior:'smooth',block:'start'})},'alt'));if(i<beginnerLessons.length-1)next.append(btn('وانەی دواتر →',()=>{root.children[i+1].querySelector('.module-head').click();root.children[i+1].scrollIntoView({behavior:'smooth',block:'start'})},''));body.append(next);card.append(head,body);root.append(card)})}
+function renderBeginnerLessons(){const root=$('lessonModules');if(!root)return;root.replaceChildren();beginnerLessons.forEach((lesson,i)=>{const card=el('article',undefined,'module-card');card.id='lesson-'+i;const head=btn('',()=>{const body=card.querySelector('.module-body');body.hidden=!body.hidden;head.querySelector('.chev').textContent=body.hidden?'＋':'−'},'module-head');const label=el('span','وانەی '+(i+1)+' · '+lesson.title);const chev=el('b','＋','chev');head.append(label,chev);const body=el('div',undefined,'module-body');body.hidden=true;head.addEventListener('click',()=>{if(!body.hidden&&window.nikoMarkLessonViewed)window.nikoMarkLessonViewed(i)});body.append(el('p','ئامانجی وانە: '+lesson.goal,'module-progress'));body.append(el('div',lesson.explain,'lesson-explain'));if(i===0){const alphabet=el('div',undefined,'alphabet-grid');lesson.letters.split(' ').forEach(letter=>{const chip=el('div',letter,'letter-chip');alphabet.append(chip)});body.append(el('h4','ئەلفوبێی تەواو'),alphabet);body.append(el('p','تێبینی: C = ج، Ç = چ، Ş = ش، J = ژ. I و İ جیاوازن؛ Ğ زۆرجار دەنگی پێش خۆی درێژ دەکات.','muted'))}body.append(el('h4','نموونە و دەنگی تورکی'));lesson.examples.forEach(x=>{const ex=el('div',undefined,'lesson-example');const tr=el('div',x[0],'lesson-tr');const pron=el('div','خوێندنەوە: '+x[1],'lesson-pron');const ku=el('div','واتا: '+x[2],'lesson-ku');ex.append(tr,pron,ku,btn('▶ گوێگرتن لە تورکی',()=>speak(x[0]),'lesson-audio'));body.append(ex)});body.append(el('h4','وشە گرنگەکان'));const words=el('div',undefined,'lesson-vocab');lesson.words.forEach(w=>{const word=el('div',undefined,'lesson-word');word.append(el('b',w[0]),el('div','خوێندنەوە: '+w[1],'lesson-pron'),el('div','واتا: '+w[2],'lesson-ku'),btn('▶',()=>speak(w[0]),'lesson-audio'));words.append(word)});body.append(words);const practice=el('div',undefined,'lesson-practice');practice.append(el('b','🧠 ڕاهێنانی وانە'),el('p',lesson.question));const input=el('input');input.placeholder='وەڵامەکەت بنووسە';input.autocomplete='off';const feedback=el('p',undefined,'lesson-feedback');practice.append(input,btn('پشکنینی وەڵام',()=>{const norm=v=>v.trim().toLocaleLowerCase('tr').replace(/[?.!]/g,'').replace(/\s+/g,' ');feedback.textContent=norm(input.value)===norm(lesson.answer)?'👏 ئافەرین! وەڵامەکەت دروستە.':'هێشتا جارێکی تر هەوڵ بدە؛ نموونەکان بخوێنەوە.';feedback.style.color=norm(input.value)===norm(lesson.answer)?'#16734c':'#9a5b20'},''),feedback);body.append(practice);const next=el('div',undefined,'lesson-next');if(i>0)next.append(btn('← وانەی پێشوو',()=>{root.children[i-1].querySelector('.module-head').click();root.children[i-1].scrollIntoView({behavior:'smooth',block:'start'})},'alt'));if(i<beginnerLessons.length-1)next.append(btn('وانەی دواتر →',()=>{root.children[i+1].querySelector('.module-head').click();root.children[i+1].scrollIntoView({behavior:'smooth',block:'start'})},''));body.append(next);card.append(head,body);root.append(card)})}
 renderBeginnerLessons();
 
 /* A shared Turkish audio control for every Turkish learning item, including dynamically rendered story content. */
@@ -400,9 +413,9 @@ function nikoSay(text,who='bot',speakIt=false){
  if(who==='bot'){nikoLastAnswer=text;if(speakIt){const turkish=(text.match(/[A-Za-zÇĞİÖŞÜçğıöşü][^\n]*/g)||[]).find(x=>/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(x));if(turkish)speak(turkish.slice(0,240));}}
 }
 function nikoVocab(){let list=[];try{list=JSON.parse(localStorage.getItem(nikoStoreKey)||'[]')}catch(e){}return Array.isArray(list)?list:[]}
-function nikoSaveWord(tr,ku){tr=tr.trim();ku=ku.trim();if(!tr||!ku)return false;let list=nikoVocab();if(list.some(x=>x.tr.toLocaleLowerCase('tr')===tr.toLocaleLowerCase('tr')))return false;list.unshift({tr,ku,date:new Date().toISOString().slice(0,10)});localStorage.setItem(nikoStoreKey,JSON.stringify(list));renderNikoVocab();
+function nikoSaveWord(tr,ku){tr=tr.trim();ku=ku.trim();if(!tr||!ku)return false;let list=nikoVocab();if(list.some(x=>x.tr.toLocaleLowerCase('tr')===tr.toLocaleLowerCase('tr')))return false;list.unshift({tr,ku,date:new Date().toISOString().slice(0,10)});localStorage.setItem(nikoStoreKey,JSON.stringify(list));renderNikoVocab();return true}
 
-// Keep the Niko navigation available even while a story reader is open.
+// Keep Niko navigation available even while a story reader is open.
 const nikoNavLink=$('nikoNavLink');
 if(nikoNavLink)nikoNavLink.addEventListener('click',e=>{
  e.preventDefault();
@@ -411,7 +424,7 @@ if(nikoNavLink)nikoNavLink.addEventListener('click',e=>{
  $('home').hidden=false;
  history.replaceState(null,'','#niko');
  requestAnimationFrame(()=>$('niko').scrollIntoView({behavior:'smooth',block:'start'}));
-});return true}
+});
 function renderNikoVocab(){const root=$('nikoVocab');if(!root)return;root.replaceChildren();const list=nikoVocab();if(!list.length){root.append(el('p','هێشتا وشەیەک زیاد نەکراوە.','muted'));return}list.slice(0,30).forEach(w=>{const card=el('div',undefined,'item');const tr=el('b',w.tr);tr.dir='ltr';card.append(tr,el('p',w.ku),btn('▶ دەنگ',()=>speak(w.tr),'alt'));root.append(card)})}
 function nikoReply(raw){
  const q=raw.trim(),low=q.toLocaleLowerCase('tr-TR');
@@ -437,4 +450,32 @@ $('nikoClear').onclick=()=>{$('nikoMessages').replaceChildren();nikoSay('گفت�
 $('nikoAddWord').onclick=()=>{const ok=nikoSaveWord($('nikoWordTr').value,$('nikoWordKu').value);$('nikoStatus').textContent=ok?'وشەکە لە فەرهەنگەکەت پاشەکەوت کرا.':'وشەکە پێشتر هەیە یان خانەکان بەتاڵن.';if(ok){$('nikoWordTr').value='';$('nikoWordKu').value=''}};
 $('nikoMic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('nikoStatus').textContent='ناسینەوەی دەنگ لەم وێبگەڕەدا بەردەست نییە؛ دەتوانیت بە نووسین گفتوگۆ بکەیت.';return}const rec=new SR();rec.lang='tr-TR';rec.interimResults=false;rec.onresult=e=>{$('nikoInput').value=e.results[0][0].transcript;nikoSend()};rec.onerror=()=>{$('nikoStatus').textContent='دەنگ نەناسرا؛ جارێکی تر هەوڵ بدە یان بنووسە.'};rec.start();$('nikoStatus').textContent='گوێ دەگرم... بە تورکی قسە بکە.'};
 renderNikoVocab();
+// Niko's private learner profile is stored only on this device.
+const nikoProfileKey='turkceNikoLearnerProfile';
+const nikoViewedLessonsKey='turkceNikoViewedLessons';
+function nikoLoadProfile(){try{return JSON.parse(localStorage.getItem(nikoProfileKey)||'{}')}catch(e){return {}}}
+function nikoUpdateProfileStats(){
+ const words=nikoVocab().length;
+ let viewed=[];try{viewed=JSON.parse(localStorage.getItem(nikoViewedLessonsKey)||'[]')}catch(e){}
+ $('nikoProfileWords').textContent=String(words);
+ $('nikoProfileLessons').textContent=String(Array.isArray(viewed)?viewed.length:0);
+}
+function nikoInitProfile(){
+ const profile=nikoLoadProfile();
+ $('nikoLearnerName').value=profile.name||'';
+ $('nikoLearnerLevel').value=profile.level||'A1 - سەرەتایی';
+ $('nikoSaveProfile').onclick=()=>{
+  const name=$('nikoLearnerName').value.trim(),level=$('nikoLearnerLevel').value;
+  localStorage.setItem(nikoProfileKey,JSON.stringify({name,level,updatedAt:new Date().toISOString()}));
+  $('nikoProfileStatus').textContent='پڕۆفایلەکەت لەسەر ئەم ئامێرە پاشەکەوت کرا.';
+ };
+ nikoUpdateProfileStats();
+}
+nikoInitProfile();
+window.nikoMarkLessonViewed=function(index){
+ let viewed=[];try{viewed=JSON.parse(localStorage.getItem(nikoViewedLessonsKey)||'[]')}catch(e){}
+ if(!Array.isArray(viewed))viewed=[];
+ if(!viewed.includes(index)){viewed.push(index);localStorage.setItem(nikoViewedLessonsKey,JSON.stringify(viewed));nikoUpdateProfileStats()}
+};
+
 \n</script></body></html>
