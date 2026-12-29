@@ -798,6 +798,40 @@ const a1FoodSchoolExamples={
 ['Öğretmene bir soru sordum.','پرسیارێکم لە مامۆستا کرد.'],['Bu sorunun cevabını biliyor musun?','وەڵامی ئەم پرسیارە دەزانیت؟'],['Lütfen soruyu tekrar okuyun.','تکایە پرسیارەکە دووبارە بخوێننەوە.'],['Sınavda beş soru var.','لە تاقیکردنەوەکەدا پێنج پرسیار هەیە.'],['Anlamadığım zaman soru soruyorum.','کاتێک تێناگەم پرسیار دەکەم.']]
 };
 Object.entries(a1FoodSchoolExamples).forEach(([word,examples])=>{a1WordExamples[word]=examples;});
+/* Curated clothing and occupations vocabulary examples. */
+const a1ClothesWorkExamples={
+'gömlek':[
+['Bugün beyaz gömlek giyiyorum.','ئەمڕۆ کراسی سپی لەبەر دەکەم.'],['Bu gömlek sana çok yakışıyor.','ئەم کراسە زۆر لەبەر تۆ دەگونجێت.'],['Gömleğimi ütülemem gerekiyor.','پێویستە کراسەکەم ئوتوو بکەم.'],['Mağazada mavi bir gömlek gördüm.','لە دووکانەکەدا کراسێکی شینم بینی.'],['Bu gömleğin fiyatı ne kadar?','نرخی ئەم کراسە چەندە؟']],
+'pantolon':[
+['Siyah pantolon giyiyorum.','پانتۆڵی ڕەش لەبەر دەکەم.'],['Bu pantolon biraz uzun.','ئەم پانتۆڵە کەمێک درێژە.'],['Pantolonumu dolaba koydum.','پانتۆڵەکەم خستە ناو جێجلەکە.'],['Yeni pantolon almak istiyorum.','دەمەوێت پانتۆڵێکی نوێ بکڕم.'],['Bu pantolon bana rahat geliyor.','ئەم پانتۆڵە بۆ من ئاسوودەیە.']],
+'elbise':[
+['Kardeşim mavi bir elbise giydi.','برا/خوشکم جلێکی شینی لەبەر کرد.'],['Bu elbise çok güzel.','ئەم جلە زۆر جوانە.'],['Elbiseyi mağazada denedim.','لە دووکانەکە جلەکەم تاقی کردەوە.'],['Elbisem dolabın içinde.','جلەکەم لەناو جێجلەکەدایە.'],['Yazın hafif elbiseler giyiyorum.','لە هاویندا جلە سووکەکان لەبەر دەکەم.']],
+'ayakkabı':[
+['Yeni ayakkabılarım çok rahat.','پێڵاوە نوێیەکانم زۆر ئاسوودەن.'],['Ayakkabılarımı kapının yanında çıkarıyorum.','پێڵاوەکانم لە تەنیشت دەرگا دادەکەنم.'],['Bu ayakkabının numarası kaç?','ژمارەی ئەم پێڵاوە چەندە؟'],['Spor ayakkabı almak istiyorum.','دەمەوێت پێڵاوی وەرزشی بکڕم.'],['Ayakkabım yağmurda ıslandı.','پێڵاوەکەم لە باراندا تەڕ بوو.']],
+'ceket':[
+['Hava soğuk, ceketini giy.','کەشەکە ساردە، چاکەتەکەت لەبەر بکە.'],['Ceketimin cebinde anahtar var.','لە گیرفانی چاکەتەکەمدا کلیل هەیە.'],['Bu ceket bana biraz büyük.','ئەم چاکەتە بۆ من کەمێک گەورەیە.'],['Yeni ceketimi yarın giyeceğim.','سبەی چاکەتە نوێیەکەم لەبەر دەکەم.'],['Ceketini sandalyeye astı.','چاکەتەکەی لەسەر کورسییەکە هەڵواسی.']],
+'şapka':[
+['Güneşli havada şapka takıyorum.','لە کەشی خۆراوی کڵاو لەسەر دەکەم.'],['Şapkan masanın üzerinde.','کڵاوەکەت لەسەر مێزەکەیە.'],['Bu şapka başıma küçük geliyor.','ئەم کڵاوە بۆ سەرم بچووکە.'],['Babam bana bir şapka aldı.','باوکم کڵاوێکی بۆ کڕیم.'],['Kırmızı şapkamı bulamıyorum.','ناتوانم کڵاوە سوورەکەم بدۆزمەوە.']],
+'çorap':[
+['Temiz çoraplar çekmecede.','گۆرەوی پاکەکان لە کشوویەکەدان.'],['Bugün kalın çorap giydim.','ئەمڕۆ گۆرەوی ئەستوورم لەبەر کرد.'],['Çorabımın biri kayboldu.','یەکێک لە گۆرەوییەکانم ون بوو.'],['Bu çoraplar çok renkli.','ئەم گۆرەوییانە زۆر ڕەنگاوڕەنگن.'],['Çoraplarımı yıkamam gerekiyor.','پێویستە گۆرەوییەکانم بشۆم.']],
+'etek':[
+['Bugün uzun bir etek giydim.','ئەمڕۆ تەنوورەیەکی درێژم لەبەر کرد.'],['Bu etek mavi ve beyaz.','ئەم تەنوورەیە شین و سپییە.'],['Eteği mağazada gördüm.','تەنوورەکەم لە دووکانەکەدا بینی.'],['Yeni eteğim dolapta asılı.','تەنوورە نوێیەکەم لە جێجلەکە هەڵواسراوە.'],['Bu etek bana uygun değil.','ئەم تەنوورەیە بۆ من گونجاو نییە.']],
+'doktor':[
+['Doktor hastanede çalışıyor.','پزیشک لە نەخۆشخانە کار دەکات.'],['Yarın doktora gidiyorum.','سبەی دەچمە لای پزیشک.'],['Doktor hastayı dikkatle dinliyor.','پزیشک بە وردی گوێ لە نەخۆشەکە دەگرێت.'],['Bu doktor çok nazik.','ئەم پزیشکە زۆر بەڕێزە.'],['Doktor saat kaçta geliyor?','پزیشک کاتژمێر چەند دێت؟']],
+'mühendis':[
+['Abim bir inşaat mühendisi.','برایی گەورەم ئەندازیاری بیناسازییە.'],['Mühendis yeni bir köprü tasarlıyor.','ئەندازیار پردێکی نوێ دیزاین دەکات.'],['Mühendis ofiste çalışıyor.','ئەندازیار لە نووسینگە کار دەکات.'],['Arkadaşım mühendis olmak istiyor.','هاوڕێکەم دەیەوێت ببێتە ئەندازیار.'],['Mühendis projeyi bugün bitiriyor.','ئەندازیار ئەمڕۆ پڕۆژەکە تەواو دەکات.']],
+'polis':[
+['Polis yolda trafiği kontrol ediyor.','پۆلیس لەسەر ڕێگا هاتوچۆکە کۆنترۆڵ دەکات.'],['Bir polis bize adresi gösterdi.','پۆلیسێک ناونیشانەکەی پیشان داین.'],['Polis karakolda çalışıyor.','پۆلیس لە بنکەی پۆلیس کار دەکات.'],['Polis arabası caddenin yanında duruyor.','ئۆتۆمبێلی پۆلیس لە تەنیشت شەقامەکە وەستاوە.'],['Polise bir soru sordum.','پرسیارێکم لە پۆلیسەکە کرد.']],
+'şoför':[
+['Otobüs şoförü çok dikkatli.','شۆفێری پاسەکە زۆر وریایە.'],['Şoför sabah erkenden işe başlıyor.','شۆفێر بەیانی زوو دەست بە کار دەکات.'],['Taksi şoförüne adresi söyledim.','ناونیشانەکەم بە شۆفێری تاکسییەکە گوت.'],['Şoför arabayı yavaş sürüyor.','شۆفێر ئۆتۆمبێلەکە بە هێواشی دەخوات.'],['Şoför bugün izinli.','شۆفێر ئەمڕۆ مۆڵەتیدارە.']],
+'aşçı':[
+['Aşçı mutfakta çorba yapıyor.','چێشتلێنەر لە چێشتخانە شۆربا ئامادە دەکات.'],['Aşçı bugün balık pişiriyor.','چێشتلێنەر ئەمڕۆ ماسی لێدەکات.'],['Restoranın aşçısı çok iyi yemek yapıyor.','چێشتلێنەری چێشتخانەکە خواردنی زۆر باش ئامادە دەکات.'],['Aşçı pazardan taze sebze aldı.','چێشتلێنەر لە بازاڕ سەوزەی تازەی کڕی.'],['Aşçı yemeği saat yedide hazırlıyor.','چێشتلێنەر خواردنەکە کاتژمێر حەوت ئامادە دەکات.']],
+'iş':[
+['Bugün işim çok yoğun.','ئەمڕۆ کارەکەم زۆر قەرەباڵغە.'],['Babam işe otobüsle gidiyor.','باوکم بە پاس دەچێتە کار.'],['İş saat beşte bitiyor.','کار کاتژمێر پێنج تەواو دەبێت.'],['Yeni bir iş arıyorum.','بەدوای کارێکی نوێدا دەگەڕێم.'],['İş arkadaşlarımla öğle yemeği yiyorum.','لەگەڵ هاوکارەکانم نانی نیوەڕۆ دەخۆم.']],
+'ofis':[
+['Ofisimiz şehir merkezinde.','نووسینگەکەمان لە ناوەندی شارە.'],['Sabah saat dokuzda ofise geliyorum.','بەیانی کاتژمێر نۆ دێمە نووسینگە.'],['Ofiste üç bilgisayar var.','لە نووسینگەکەدا سێ کۆمپیوتەر هەیە.'],['Ofisin kapısı açık.','دەرگای نووسینگەکە کراوەیە.'],['Arkadaşım bugün ofiste değil.','هاوڕێکەم ئەمڕۆ لە نووسینگە نییە.']]
+};
+Object.entries(a1ClothesWorkExamples).forEach(([word,examples])=>{a1WordExamples[word]=examples;});
 function renderA1Vocab(filter=''){
  const root=$('vocabCategories');if(!root)return;root.replaceChildren();
  const term=filter.trim().toLocaleLowerCase();
