@@ -80,7 +80,7 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 .section-launcher h3{margin:0 0 5px;color:#193c43}
 .section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
 .section-tile{min-height:112px;padding:13px 11px;border-radius:16px;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;border:1px solid transparent;box-shadow:0 4px 12px rgba(20,40,40,.05);transition:transform .16s ease}
-.section-tile:active{transform:scale(.98)}.section-tile span{font-size:25px}.section-tile b{font-size:14px;color:#243c43}.section-tile small{font-size:11px;color:#5e7074}
+.section-tile{cursor:pointer;position:relative}.section-tile:focus-visible{outline:3px solid #176b68;outline-offset:3px}.tile-status{font-size:10px;font-style:normal;font-weight:800;color:#176b68;margin-top:5px}.section-tile:active{transform:scale(.98)}.section-tile span{font-size:25px}.section-tile b{font-size:14px;color:#243c43}.section-tile small{font-size:11px;color:#5e7074}
 .tile-alphabet{background:#eef0ff;border-color:#dcdfff}.tile-greeting{background:#fff0f2;border-color:#f7dce2}.tile-pronoun{background:#eaf5ff;border-color:#d6e9fb}.tile-verb{background:#fff4e7;border-color:#f3e1c4}.tile-time{background:#edf7e9;border-color:#dcebd4}.tile-market{background:#fff0df;border-color:#f1dfc6}.tile-direction{background:#e8f7f5;border-color:#d2ebe6}.tile-grammar{background:#f4edff;border-color:#e5d9fa}.tile-plan{background:#f1f2f4;border-color:#e0e3e8}
 #library,#learning-center,#add-story,#daily-plan{scroll-margin-top:105px}
 @media(max-width:430px){.section-launcher{padding:13px}.section-grid{gap:8px}.section-tile{min-height:104px;padding:10px}.main-nav a{flex:1 1 auto}}
@@ -103,7 +103,7 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 <div class="lesson-step"><span class="lesson-number">٥</span><div><b>ڕۆژی پێنجەم:</b> ژمارە، کات و گفتوگۆی بازاڕ.</div></div>
 <div class="lesson-step"><span class="lesson-number">٦</span><div><b>ڕۆژی شەشەم:</b> گوێگرتن لە ڤیدیۆی مامۆستا و دووبارەکردنەوە.</div></div>
 <div class="lesson-step"><span class="lesson-number">٧</span><div><b>ڕۆژی حەوتەم:</b> پێداچوونەوە و تاقیکردنەوەی خۆت.</div></div>
-<div class="full-course-intro"><h3>📚 وانەی تەواوی A1 ـ لە سفرەوە</h3><p>هەر وانەیەک بکەرەوە. ڕوونکردنەوە، وشە، نموونە، دەنگی تورکی و ڕاهێنان هەمووی لە خودی ئەپەکەدایە. بۆ گوێگرتن دوگمەی ▶ دابگرە.</p><div class="course-tip">سیستەمی هەنگاو بە هەنگاو: تەنها وانەی یەکەم دەستپێکراوە. کاتێک وانەکە تەواو بکەیت، وانەی دواتر دەکرێتەوە. هەر ڕۆژ ٣٠–٤٥ خولەک بخوێنە و زیاتر لە ١٥ وشەی نوێ مەخە ناو بەرنامەکەت.</div><div id="courseProgress" class="module-progress" aria-live="polite"></div></div><div id="lessonModules" class="lesson-modules"></div>
+<div class="full-course-intro"><h3>📚 وانەی تەواوی A1 ـ لە سفرەوە</h3><p>هەر وانەیەک بکەرەوە. ڕوونکردنەوە، وشە، نموونە، دەنگی تورکی و ڕاهێنان هەمووی لە خودی ئەپەکەدایە. بۆ گوێگرتن دوگمەی ▶ دابگرە.</p><div class="course-tip">هەموو ٨ وانەکە کراوەن؛ پێویست ناکات وانەی پێشوو تەواو بکەیت. لە کارتی هەر بابەتێک کلیک بکە بۆ کردنەوەی ناوەڕۆکەکە. پلانی ڕۆژانەش لە کارتی خۆیدا دەکرێتەوە.</div><div id="courseProgress" class="module-progress" aria-live="polite"></div></div><div id="lessonModules" class="lesson-modules"></div>
 </section>
 
 
@@ -446,18 +446,25 @@ function renderBeginnerLessons(){
  refreshLocks();
 }
 renderBeginnerLessons();
-document.querySelectorAll('.section-tile[href^="#lesson-"]').forEach(tile=>{
-  tile.addEventListener('click',event=>{
+document.querySelector('.section-grid')?.addEventListener('click',event=>{
+  const tile=event.target.closest('.section-tile');
+  if(!tile)return;
+  const href=tile.getAttribute('href')||'';
+  const notice=$('sectionNotice');
+  if(href.startsWith('#lesson-')){
     event.preventDefault();
-    const target=document.querySelector(tile.getAttribute('href'));
-    if(!target)return;
+    const target=document.querySelector(href);
+    if(!target){if(notice)notice.textContent='ئەم وانەیە هێشتا ناوەڕۆکی نییە.';return;}
     const index=Number(target.id.replace('lesson-',''));
-    const notice=$('sectionNotice');
-    if(notice)notice.textContent='وانەی '+(index+1)+' کراوەتەوە. هەموو وانەکان ئازادن؛ دەتوانیت هەر یەکێک هەڵبژێریت.';
     const body=target.querySelector('.module-body');
-    if(body&&body.hidden)target.querySelector('.module-head').click();
+    const head=target.querySelector('.module-head');
+    if(body&&body.hidden&&head)head.click();
+    if(notice)notice.textContent='✓ وانەی '+(index+1)+' کراوەتەوە؛ ناوەڕۆک، نموونە، وشە و ڕاهێنانەکەی لە خوارەوە دەبینیت.';
     target.scrollIntoView({behavior:'smooth',block:'start'});
-  });
+  }else if(href==='#daily-plan'){
+    if(notice)notice.textContent='✓ پلانی ڕۆژانە لە خوارەوەی ئەم بەشەدا هەیە.';
+    document.querySelector('#daily-plan')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
 });
 
 /* A shared Turkish audio control for every Turkish learning item, including dynamically rendered story content. */
