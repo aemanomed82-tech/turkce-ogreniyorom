@@ -376,7 +376,7 @@ function renderBeginnerLessons(){
    head.querySelector('.chev').textContent=body.hidden?'＋':'−';
   },'module-head');
   head.append(el('span','وانەی '+(i+1)+' · '+lesson.title),el('b','＋','chev'));
-  const state=el('p',progress.completed.includes(i)?'✓ تەواو کرا':i===0?'● ئامادەی خوێندن':'🔒 داخراوە','module-state');state.style.cssText='margin:0;padding:7px 13px;font-size:12px;color:#687385;background:#fff';
+  const state=el('p',progress.completed.includes(i)?'✓ تەواو کرا':'● ناوەڕۆک هەیە · ئازادە بۆ کردنەوە','module-state');state.style.cssText='margin:0;padding:7px 13px;font-size:12px;color:#687385;background:#fff';
   head.addEventListener('click',()=>{
    if(head.disabled)return;
    if(body.dataset.rendered==='1')return;
