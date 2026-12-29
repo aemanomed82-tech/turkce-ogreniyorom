@@ -832,6 +832,68 @@ const a1ClothesWorkExamples={
 ['Ofisimiz şehir merkezinde.','نووسینگەکەمان لە ناوەندی شارە.'],['Sabah saat dokuzda ofise geliyorum.','بەیانی کاتژمێر نۆ دێمە نووسینگە.'],['Ofiste üç bilgisayar var.','لە نووسینگەکەدا سێ کۆمپیوتەر هەیە.'],['Ofisin kapısı açık.','دەرگای نووسینگەکە کراوەیە.'],['Arkadaşım bugün ofiste değil.','هاوڕێکەم ئەمڕۆ لە نووسینگە نییە.']]
 };
 Object.entries(a1ClothesWorkExamples).forEach(([word,examples])=>{a1WordExamples[word]=examples;});
+/* Curated shopping, time, travel and nature vocabulary examples. */
+const a1DailyLifeExamples={
+'para':[
+['Yanımda yeterince para yok.','پارەی پێویستم لەگەڵم نییە.'],['Bu kitap için ne kadar para ödedin?','بۆ ئەم کتێبە چەند پارەت دا؟'],['Paramı çantamda taşıyorum.','پارەکەم لە جانتاکەمدا هەڵدەگرم.'],['Biraz para biriktiriyorum.','کەمێک پارە پاشەکەوت دەکەم.'],['Kasada para ödüyorum.','لە سندوقی پارەدان پارە دەدەم.']],
+'fiyat':[
+['Bu çantanın fiyatı ne kadar?','نرخی ئەم جانتایە چەندە؟'],['Fiyat çok yüksek.','نرخەکە زۆر بەرزە.'],['Etikette fiyat yazıyor.','لەسەر تاگەکە نرخ نووسراوە.'],['İki mağazanın fiyatını karşılaştırıyorum.','نرخی دوو دووکان بەراورد دەکەم.'],['Fiyatı öğrenmek istiyorum.','دەمەوێت نرخەکە بزانم.']],
+'ucuz':[
+['Bu kalem çok ucuz.','ئەم قەڵەمە زۆر هەرزانە.'],['Pazarda ucuz meyve bulduk.','لە بازاڕ میوەی هەرزانمان دۆزییەوە.'],['Bu mağazada ayakkabılar ucuz.','لەو دووکانە پێڵاوەکان هەرزانن.'],['Ucuz bir otel arıyoruz.','بەدوای هۆتێلێکی هەرزاندا دەگەڕێین.'],['Bu ürün neden ucuz?','بۆچی ئەم بەرهەمە هەرزانە؟']],
+'pahalı':[
+['Bu telefon çok pahalı.','ئەم تەلەفۆنە زۆر گرانە.'],['Bu restorandaki yemekler pahalı.','خواردنەکانی ئەم چێشتخانەیە گرانن.'],['Pahalı bir çanta almak istemiyorum.','نامەوێت جانتایەکی گران بکڕم.'],['Bu mağaza ucuz değil, pahalı.','ئەم دووکانە هەرزان نییە، گرانە.'],['Otel bu hafta çok pahalı.','هۆتێلەکە ئەم هەفتەیە زۆر گرانە.']],
+'alışveriş':[
+['Cumartesi günü alışveriş yapıyoruz.','ڕۆژی شەممە بازاڕ دەکەین.'],['Annem alışveriş listesi hazırladı.','دایکم لیستی کڕینی ئامادە کرد.'],['Alışveriş için merkeze gidiyorum.','بۆ کڕین دەچمە ناوەندی شار.'],['Alışverişten sonra eve dönüyoruz.','دوای بازاڕکردن دەگەڕێینەوە ماڵەوە.'],['Bugün alışveriş yapmak istemiyorum.','ئەمڕۆ نامەوێت بازاڕ بکەم.']],
+'ne kadar':[
+['Bu ekmek ne kadar?','ئەم نانە بە چەندە؟'],['Bir kilo elma ne kadar?','یەک کیلۆ سێو بە چەندە؟'],['Otobüs bileti ne kadar?','بلیتی پاس بە چەندە؟'],['Bu gömlek ne kadar, biliyor musunuz?','دەزانن ئەم کراسە بە چەندە؟'],['Toplam ne kadar ödeyeceğim?','کۆی گشتی چەند دەدەم؟']],
+'istiyorum':[
+['Bir bardak su istiyorum.','پەرداخێک ئاو دەمەوێت.'],['Türkçe konuşmak istiyorum.','دەمەوێت بە تورکی قسە بکەم.'],['Bugün evde kalmak istiyorum.','ئەمڕۆ دەمەوێت لە ماڵەوە بمێنمەوە.'],['Bu kitabı satın almak istiyorum.','دەمەوێت ئەم کتێبە بکڕم.'],['Bir soru sormak istiyorum.','دەمەوێت پرسیارێک بکەم.']],
+'bir':[
+['Bir kardeşim var.','یەک برا/خوشکم هەیە.'],['Masada bir kitap duruyor.','کتێبێک لەسەر مێزەکە دانراوە.'],['Bir bardak çay alabilir miyim?','دەتوانم پەرداخێک چا وەربگرم؟'],['Bir dakika bekler misin?','یەک خولەک چاوەڕێ دەکەیت؟'],['Bugün bir arkadaşımı ziyaret ediyorum.','ئەمڕۆ سەردانی هاوڕێیەکم دەکەم.']],
+'iki':[
+['İki elma ve bir muz aldım.','دوو سێو و یەک مۆزم کڕی.'],['Ailemde iki çocuk var.','لە خێزانەکەمدا دوو منداڵ هەیە.'],['Saat iki oldu.','کاتژمێر بوو بە دوو.'],['İki kitap okuyorum.','دوو کتێب دەخوێنمەوە.'],['Evimizde iki yatak odası var.','لە ماڵەکەماندا دوو ژووری خەو هەیە.']],
+'üç':[
+['Üç arkadaşım bugün geliyor.','ئەمڕۆ سێ هاوڕێم دێن.'],['Saat üçte dersim bitiyor.','کاتژمێر سێ وانەکەم تەواو دەبێت.'],['Üç bardak su istiyoruz.','سێ پەرداخ ئاو دەمانەوێت.'],['Bu sınıfta üç pencere var.','لەو پۆلەدا سێ پەنجەرە هەیە.'],['Üç gün burada kalacağım.','سێ ڕۆژ لێرە دەمێنمەوە.']],
+'dört':[
+['Masada dört sandalye var.','لەسەر مێزەکە چوار کورسی هەیە.'],['Saat dörtte eve geliyorum.','کاتژمێر چوار دەگەڕێمەوە ماڵەوە.'],['Dört öğrenci soru soruyor.','چوار خوێندکار پرسیار دەکەن.'],['Dört elma aldık.','چوار سێومان کڕی.'],['Bu otobüste dört kapı var.','ئەم پاسە چوار دەرگای هەیە.']],
+'beş':[
+['Ailemde beş kişi var.','لە خێزانەکەمدا پێنج کەس هەن.'],['Saat beşte işten çıkıyorum.','کاتژمێر پێنج لە کار دەردەچم.'],['Beş dakika bekle lütfen.','تکایە پێنج خولەک چاوەڕێ بکە.'],['Beş kitap masanın üzerinde.','پێنج کتێب لەسەر مێزەکە دان.'],['Bugün beş yeni kelime öğrendim.','ئەمڕۆ پێنج وشەی نوێم فێر بووم.']],
+'bugün':[
+['Bugün hava çok güzel.','ئەمڕۆ کەشەکە زۆر جوانە.'],['Bugün Türkçe dersim var.','ئەمڕۆ وانەی تورکیم هەیە.'],['Bugün annemi ziyaret ediyorum.','ئەمڕۆ سەردانی دایکم دەکەم.'],['Bugün markete gitmiyoruz.','ئەمڕۆ ناچینە بازاڕ.'],['Bugün ne yapıyorsun?','ئەمڕۆ چی دەکەیت؟']],
+'yarın':[
+['Yarın okula gideceğim.','سبەی دەچمە قوتابخانە.'],['Yarın saat dokuzda buluşalım.','سبەی کاتژمێر نۆ یەکتر ببینین.'],['Yarın hava nasıl olacak?','سبەی کەشەکە چۆن دەبێت؟'],['Yarın yeni bir kitap alacağım.','سبەی کتێبێکی نوێ دەکڕم.'],['Yarın arkadaşım bize gelecek.','سبەی هاوڕێکەم دێتە لامان.']],
+'şimdi':[
+['Şimdi eve gidiyorum.','ئێستا دەچمەوە ماڵەوە.'],['Şimdi ders çalışıyorum.','ئێستا وانە دەخوێنم.'],['Şimdi müsait misin?','ئێستا کاتت هەیە؟'],['Şimdi yemek hazır.','ئێستا خواردن ئامادەیە.'],['Şimdi ne yapmam gerekiyor?','ئێستا پێویستە چی بکەم؟']],
+'yol':[
+['Bu yol okula gidiyor.','ئەم ڕێگایە دەچێتە قوتابخانە.'],['Yol çok kalabalık bugün.','ڕێگاکە ئەمڕۆ زۆر قەرەباڵغە.'],['Bana otobüs durağının yolunu gösterir misiniz?','ڕێگای وێستگەی پاسەکەم پیشان دەدەن؟'],['Yolda bir arkadaşımı gördüm.','لە ڕێگادا هاوڕێیەکم بینیم.'],['Bu yol çok uzun.','ئەم ڕێگایە زۆر درێژە.']],
+'araba':[
+['Babamın arabası beyaz.','ئۆتۆمبێلی باوکم سپییە.'],['Araba evin önünde duruyor.','ئۆتۆمبێلەکە لە پێش ماڵەکە وەستاوە.'],['Bugün arabayla işe gidiyoruz.','ئەمڕۆ بە ئۆتۆمبێل دەچینە کار.'],['Bu araba çok hızlı.','ئەم ئۆتۆمبێلە زۆر خێرایە.'],['Arabanın anahtarı nerede?','کلیلی ئۆتۆمبێلەکە لە کوێیە؟']],
+'otobüs':[
+['Otobüs saat sekizde geliyor.','پاسەکە کاتژمێر هەشت دێت.'],['Okula otobüsle gidiyorum.','بە پاس دەچمە قوتابخانە.'],['Bu otobüs şehir merkezine gidiyor.','ئەم پاسە دەچێتە ناوەندی شار.'],['Otobüste boş yer var mı?','لە پاسەکەدا شوێنی بەتاڵ هەیە؟'],['Otobüs durağında bekliyoruz.','لە وێستگەی پاس چاوەڕێ دەکەین.']],
+'burada':[
+['Burada bir eczane var mı?','لێرە دەرمانخانە هەیە؟'],['Ben burada çalışıyorum.','من لێرە کار دەکەم.'],['Lütfen burada bekleyin.','تکایە لێرە چاوەڕێ بکەن.'],['Burada Türkçe konuşuyoruz.','لێرە بە تورکی قسە دەکەین.'],['Burada oturabilir miyim?','دەتوانم لێرە دابنیشم؟']],
+'nerede':[
+['Otobüs durağı nerede?','وێستگەی پاس لە کوێیە؟'],['Annem şimdi nerede?','دایکم ئێستا لە کوێیە؟'],['Kitabım nerede, gördün mü?','کتێبەکەم لە کوێیە، بینیوتە؟'],['En yakın market nerede?','نزیکترین بازاڕ لە کوێیە؟'],['Toplantı nerede yapılacak?','کۆبوونەوەکە لە کوێ ئەنجام دەدرێت؟']],
+'gitmek':[
+['Her gün okula gitmek istiyorum.','هەموو ڕۆژێک دەمەوێت بچمە قوتابخانە.'],['Hafta sonu parka gitmek güzel.','کۆتایی هەفتە چوون بۆ پارک خۆشە.'],['Şimdi eve gitmek zorundayım.','ئێستا دەبێت بچمەوە ماڵەوە.'],['Arkadaşımla pazara gitmek istiyorum.','دەمەوێت لەگەڵ هاوڕێکەم بچمە بازاڕ.'],['Doktora gitmek için otobüse bindik.','بۆ چوون بۆ لای پزیشک سوار پاس بووین.']],
+'hava':[
+['Bugün hava güneşli.','ئەمڕۆ کەشەکە خۆراوییە.'],['Hava yarın soğuk olacak.','کەشەکە سبەی سارد دەبێت.'],['Dışarıda hava nasıl?','لە دەرەوە کەشەکە چۆنە؟'],['Hava çok sıcak olduğu için su içiyorum.','لەبەر ئەوەی کەشەکە زۆر گەرمە ئاو دەخۆمەوە.'],['Akşam hava değişiyor.','ئێوارە کەشەکە دەگۆڕێت.']],
+'güneş':[
+['Güneş sabah doğuyor.','خۆر بەیانی هەڵدێت.'],['Bugün güneş çok parlak.','ئەمڕۆ خۆر زۆر درەوشاوەیە.'],['Çocuklar güneşte oynuyor.','منداڵان لەژێر خۆردا یاری دەکەن.'],['Güneş batınca eve dönüyoruz.','کاتێک خۆر ئاوا دەبێت دەگەڕێینەوە ماڵەوە.'],['Pencereye güneş geliyor.','خۆر دەکەوێتە پەنجەرەکە.']],
+'yağmur':[
+['Bugün yağmur yağıyor.','ئەمڕۆ باران دەبارێت.'],['Yağmur başlayınca eve girdik.','کاتێک باران دەستی پێکرد چووینە ژوورەوە.'],['Yağmur için şemsiye aldım.','بۆ باران چەترێکم هێنا.'],['Gece yağmur sesi duydum.','شەو گوێم لە دەنگی باران بوو.'],['Yağmurdan sonra hava serinledi.','دوای باران کەشەکە فێنک بوو.']],
+'kar':[
+['Kışın burada kar yağıyor.','لە زستاندا لێرە بەفر دەبارێت.'],['Çocuklar karda oynuyor.','منداڵان لە بەفردا یاری دەکەن.'],['Sabah arabamızın üzerinde kar vardı.','بەیانی بەفر لەسەر ئۆتۆمبێلەکەمان بوو.'],['Kar yağınca yollar beyaz oluyor.','کاتێک بەفر دەبارێت ڕێگاکان سپی دەبن.'],['Bugün kar bekleniyor.','ئەمڕۆ چاوەڕێی بارینی بەفر دەکرێت.']],
+'rüzgâr':[
+['Bugün rüzgâr çok güçlü.','ئەمڕۆ باکە زۆر بەهێزە.'],['Rüzgâr yüzüme esiyor.','با بە ڕوومدا دەکات.'],['Rüzgâr yüzünden pencere kapandı.','بەهۆی باوە پەنجەرەکە داخرا.'],['Akşam rüzgâr azalıyor.','ئێوارە باکە کەم دەبێتەوە.'],['Deniz kenarında serin rüzgâr var.','لە کەناری دەریا باوێکی فێنک هەیە.']],
+'sıcak':[
+['Çay çok sıcak, dikkat et.','چاکەکە زۆر گەرمە، ئاگاداربە.'],['Bugün hava sıcak.','ئەمڕۆ کەشەکە گەرمە.'],['Yazın sıcak günleri seviyorum.','حەزم لە ڕۆژە گەرمەکانی هاوینە.'],['Çorba hâlâ sıcak.','شۆرباکە هێشتا گەرمە.'],['Oda öğleden sonra çok sıcak oluyor.','ژوورەکە دوای نیوەڕۆ زۆر گەرم دەبێت.']],
+'soğuk':[
+['Su çok soğuk.','ئاوەکە زۆر ساردە.'],['Bugün dışarıda hava soğuk.','ئەمڕۆ لە دەرەوە کەشەکە ساردە.'],['Soğuk havada ceket giyiyorum.','لە کەشی سارددا چاکەت لەبەر دەکەم.'],['Kahvem soğuk oldu.','قاوەکەم سارد بووەوە.'],['Kışın geceler çok soğuk.','لە زستاندا شەوان زۆر ساردن.']],
+'ağaç':[
+['Bahçemizde büyük bir ağaç var.','لە باخچەکەماندا دارێکی گەورە هەیە.'],['Kuş ağacın dalında duruyor.','باڵندەکە لەسەر لقەکەی دارەکە وەستاوە.'],['Bu ağacın yaprakları yeşil.','گەڵاکانی ئەم دارە سەوزن.'],['Çocuk ağacın altında oturuyor.','منداڵەکە لەژێر دارەکە دانیشتووە.'],['Parkta yeni ağaçlar diktiler.','لە پارکەکەدا داری نوێیان چاند.']]
+};
+Object.entries(a1DailyLifeExamples).forEach(([word,examples])=>{a1WordExamples[word]=examples;});
 function renderA1Vocab(filter=''){
  const root=$('vocabCategories');if(!root)return;root.replaceChildren();
  const term=filter.trim().toLocaleLowerCase();
