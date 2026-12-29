@@ -627,6 +627,10 @@ const a1SentenceBank={
  'کەشوهەوا و سروشت':[['Bugün hava güneşli ve sıcak.','بوگون هاڤا گونەشلی ڤە سِجاک.','ئەمڕۆ کەشەکە خۆراوی و گەرمە.'],['Yarın yağmur yağacak.','یارِن یاغمور یاعاجاک.','سبەی باران دەبارێت.']]
 };
 
+function turkishToSoraniPronunciation(text){
+ const map={'a':'ا','A':'ا','b':'ب','B':'ب','c':'ج','C':'ج','ç':'چ','Ç':'چ','d':'د','D':'د','e':'ە','E':'ە','f':'ف','F':'ف','g':'گ','G':'گ','ğ':'','Ğ':'','h':'ه','H':'ه','ı':'ی','I':'ی','i':'ی','İ':'ی','j':'ژ','J':'ژ','k':'ک','K':'ک','l':'ل','L':'ل','m':'م','M':'م','n':'ن','N':'ن','o':'ۆ','O':'ۆ','ö':'ۆ','Ö':'ۆ','p':'پ','P':'پ','r':'ر','R':'ر','s':'س','S':'س','ş':'ش','Ş':'ش','t':'ت','T':'ت','u':'و','U':'و','ü':'و','Ü':'و','v':'ڤ','V':'ڤ','y':'ی','Y':'ی','z':'ز','Z':'ز'};
+ return [...text].map(ch=>map[ch]??ch).join('');
+}
 function renderA1Vocab(filter=''){
  const root=$('vocabCategories');if(!root)return;root.replaceChildren();
  const term=filter.trim().toLocaleLowerCase();
@@ -638,7 +642,28 @@ function renderA1Vocab(filter=''){
   const toggle=btn(group.icon+' '+group.name+' · '+items.length+' وشە',()=>{body.hidden=!body.hidden;toggle.setAttribute('aria-expanded',String(!body.hidden));},'');
   toggle.setAttribute('aria-expanded','false');
   const body=el('div',undefined,'vocab-items');body.hidden=true;
-  items.forEach(w=>{const item=el('article',undefined,'vocab-item');item.append(el('b',w[0]),el('div',w[1],'pron'),el('div',w[2],'meaning'),btn('▶ گوێگرتن',()=>speak(w[0]),'lesson-audio'));body.append(item)});
+  items.forEach(w=>{
+   const item=el('article',undefined,'vocab-item');
+   item.append(el('b',w[0]),el('div',w[1],'pron'),el('div',w[2],'meaning'),btn('▶ گوێگرتنی وشە',()=>speak(w[0]),'lesson-audio'));
+   const wordExamples=[
+    ['Bugün “'+w[0]+'” kelimesini öğreniyorum.','ئەمڕۆ وشەی «'+w[2]+'» فێر دەبم.'],
+    ['“'+w[0]+'” kelimesini defterime yazıyorum.','وشەی «'+w[2]+'» لە دەفتەرەکەمدا دەنووسم.'],
+    ['“'+w[0]+'” kelimesini yüksek sesle söylüyorum.','وشەی «'+w[2]+'» بە دەنگی بەرز دەڵێم.'],
+    ['“'+w[0]+'” kelimesini bir cümlede kullanıyorum.','وشەی «'+w[2]+'» لە ڕستەیەکدا بەکاردەهێنم.'],
+    ['Öğretmen “'+w[0]+'” kelimesini tekrar ediyor.','مامۆستا وشەی «'+w[2]+'» دووبارە دەکاتەوە.'],
+    ['Artık “'+w[0]+'” kelimesini daha iyi anlıyorum.','ئێستا وشەی «'+w[2]+'» باشتر تێدەگەم.']
+   ];
+   const exWrap=el('div',undefined,'word-example-list');
+   exWrap.append(el('h4','٦ ڕستە بۆ فێربوونی ئەم وشەیە'));
+   wordExamples.forEach((ex,i)=>{
+    const tr=ex[0].replace(/[“”]/g,'');
+    const pron=turkishToSoraniPronunciation(tr);
+    const row=el('article',undefined,'vocab-sentence');
+    row.append(el('b',String(i+1)+'.'),el('div',ex[0],'sentence-tr'),el('div',pron,'pron'),el('div',ex[1],'meaning'),btn('▶ گوێگرتنی ڕستە',()=>speak(tr),'lesson-audio'));
+    exWrap.append(row);
+   });
+   item.append(exWrap);body.append(item);
+  });
   const examples=el('div',undefined,'vocab-examples');
   examples.append(el('h4','🗣️ ڕستەی بەکارهێنان'));
   (a1SentenceBank[group.name]||[]).forEach(sentence=>{
