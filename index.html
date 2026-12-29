@@ -73,6 +73,16 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 
 .full-course-intro{background:linear-gradient(135deg,#f0f4ff,#f1fbf8);border:1px solid #dce7f4;padding:15px;border-radius:16px;margin:18px 0}.course-tip{background:#fff;border-right:4px solid #d59b45;border-radius:10px;padding:10px;margin-top:10px;font-size:14px}.lesson-modules{display:grid;gap:12px;margin-top:14px}.module-card{border:1px solid #e0e3f0;border-radius:17px;overflow:hidden;background:#fff}.module-head{width:100%;border-radius:0;background:#f3f2ff;color:#302c67;display:flex;justify-content:space-between;align-items:center;text-align:right;padding:13px 14px}.module-body{padding:14px}.module-body[hidden]{display:none}.lesson-explain{background:#f8f8fc;border-radius:12px;padding:12px;margin:8px 0 12px}.lesson-example{border:1px solid #e9eaf3;border-radius:12px;padding:10px;margin:8px 0}.lesson-example .lesson-tr{direction:ltr;text-align:left;color:#30246e;font-weight:750;font-size:18px}.lesson-pron{color:#8b5c9c;font-weight:650}.lesson-ku{color:#415d58}.lesson-audio{min-height:34px;padding:5px 10px;font-size:13px;margin-top:5px}.lesson-vocab{display:grid;grid-template-columns:1fr 1fr;gap:7px}.lesson-word{background:#f5f6fb;border-radius:10px;padding:8px}.lesson-word b{direction:ltr;display:block;text-align:left;color:#30246e}.lesson-practice{background:#fff8e9;border:1px solid #f1e3c1;padding:12px;border-radius:12px;margin-top:12px}.lesson-practice input{width:100%;margin:7px 0;padding:10px;border:1px solid #ccd1df;border-radius:9px;font:inherit;direction:ltr;text-align:left}.lesson-feedback{font-weight:700;margin-top:6px}.module-progress{font-size:12px;color:#667085;margin:0 0 7px}.alphabet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.letter-chip{background:#f1f0ff;border-radius:9px;padding:7px;text-align:center;direction:ltr;font-weight:750;color:#3e358f}.lesson-next{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.lesson-next button{font-size:13px}@media(max-width:420px){.lesson-vocab{grid-template-columns:1fr 1fr}.alphabet-grid{grid-template-columns:repeat(4,1fr)}.module-body{padding:11px}}
 
+/* Multi-level course and active learning tools */
+.course-levels{background:linear-gradient(135deg,#f1f8f4,#f4f2ff);border:1px solid #dce9e1;border-radius:18px;padding:15px;margin:14px 0}
+.level-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.level-button{flex:1 1 92px;background:#fff;color:#175d5a;border:1px solid #d6e5dc;box-shadow:none;padding:9px 10px}
+.level-button.active{background:#176b68;color:#fff}
+#practice-center{margin-top:20px}
+#practice-center .learning-card{min-width:0}
+#gamePrompt{direction:ltr;text-align:left;font-size:20px;font-weight:750}
+#writingPrompt{direction:ltr;text-align:left}
+@media(max-width:430px){.level-button{flex:1 1 28%}}
 /* Organized learning section launcher */
 .main-nav{position:sticky;top:0;z-index:20;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:rgba(251,250,246,.96);border-bottom:1px solid #e8e5dc;backdrop-filter:blur(12px)}
 .main-nav a{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:14px;background:#eaf2ee;color:#175d5a;text-decoration:none;font-size:13px;font-weight:800;border:1px solid #dce9e1}
@@ -103,7 +113,26 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 <div class="lesson-step"><span class="lesson-number">٥</span><div><b>ڕۆژی پێنجەم:</b> ژمارە، کات و گفتوگۆی بازاڕ.</div></div>
 <div class="lesson-step"><span class="lesson-number">٦</span><div><b>ڕۆژی شەشەم:</b> گوێگرتن لە ڤیدیۆی مامۆستا و دووبارەکردنەوە.</div></div>
 <div class="lesson-step"><span class="lesson-number">٧</span><div><b>ڕۆژی حەوتەم:</b> پێداچوونەوە و تاقیکردنەوەی خۆت.</div></div>
+<div class="course-levels" aria-label="ئاستەکانی فێربوون">
+ <h3>🪜 ئاستەکانی زمانی تورکی</h3>
+ <p class="muted">هەموو ئاستەکان کراوەن؛ دەتوانیت بە دڵی خۆت هەر ئاستێک هەڵبژێریت.</p>
+ <div class="level-buttons"><button type="button" class="level-button active" data-level="A1">A1 · سەرەتایی</button><button type="button" class="level-button" data-level="A2">A2 · بنەڕەتی</button><button type="button" class="level-button" data-level="B1">B1 · مامناوەند</button><button type="button" class="level-button" data-level="B2">B2 · مامناوەندی بەرز</button><button type="button" class="level-button" data-level="C1">C1 · پێشکەوتوو</button></div>
+ <p id="levelNotice" class="muted" aria-live="polite">ئاستی A1 هەڵبژێردراوە.</p>
+</div>
 <div class="full-course-intro"><h3>📚 وانەی تەواوی A1 ـ لە سفرەوە</h3><p>هەر وانەیەک بکەرەوە. ڕوونکردنەوە، وشە، نموونە، دەنگی تورکی و ڕاهێنان هەمووی لە خودی ئەپەکەدایە. بۆ گوێگرتن دوگمەی ▶ دابگرە.</p><div class="course-tip">هەموو ٨ وانەکە کراوەن؛ پێویست ناکات وانەی پێشوو تەواو بکەیت. لە کارتی هەر بابەتێک کلیک بکە بۆ کردنەوەی ناوەڕۆکەکە. پلانی ڕۆژانەش لە کارتی خۆیدا دەکرێتەوە.</div><div id="courseProgress" class="module-progress" aria-live="polite"></div></div><div id="lessonModules" class="lesson-modules"></div>
+<div id="advancedCourse" hidden>
+ <div class="full-course-intro"><h3 id="advancedTitle">📚 وانەکان</h3><p id="advancedDescription">وانەکان هەموویان کراوەن؛ نموونە، خوێندنەوە، واتای سۆرانی و ڕاهێنان لە هەر وانەیەکدا هەیە.</p><p id="advancedProgress" class="module-progress"></p></div>
+ <div id="advancedModules" class="lesson-modules"></div>
+</div>
+<section class="panel" id="practice-center">
+ <h3>🎮 یاری و ڕاهێنانی زیاتر</h3>
+ <div class="learning-grid">
+  <article class="learning-card"><h3>🎯 یاریی وشە</h3><p class="muted">واتای وشەی تورکی بناسە.</p><div id="gamePrompt" class="lesson-line">بۆ دەستپێکردن دوگمەکە دابگرە.</div><input id="gameAnswer" placeholder="واتای سۆرانی بنووسە"><button type="button" id="gameCheck">پشکنین</button><button type="button" class="alt" id="gameNext">وشەی دواتر</button><p id="gameFeedback" class="lesson-feedback" aria-live="polite"></p></article>
+  <article class="learning-card"><h3>✍️ ڕاهێنانی نووسین</h3><p class="muted">ڕستەیەکی تورکی لە بیرەوە بنووسە.</p><div id="writingPrompt" class="lesson-line">Bugün hava güzel.</div><textarea id="writingAnswer" placeholder="ڕستەکەت لێرە بنووسە" dir="ltr"></textarea><button type="button" id="writingCheck">پشکنینی نووسین</button><p id="writingFeedback" class="lesson-feedback" aria-live="polite"></p></article>
+  <article class="learning-card"><h3>🗒️ تێبینییەکان</h3><p class="muted">وشە و یاساکانی گرنگت پاشەکەوت بکە.</p><textarea id="studyNotes" placeholder="تێبینییەکانت بنووسە..."></textarea><button type="button" id="saveNotes">پاشەکەوتکردنی تێبینی</button><p id="notesFeedback" class="lesson-feedback" aria-live="polite"></p></article>
+  <article class="learning-card"><h3>🔁 دووبارەکردنەوە</h3><p class="muted">وشە بنەڕەتییەکان بە دەنگ دووبارە بکەرەوە.</p><div id="reviewWords"></div><button type="button" id="reviewNext">وشەی دواتر</button></article>
+ </div>
+</section>
 </section>
 
 
@@ -467,6 +496,92 @@ document.querySelector('.section-grid')?.addEventListener('click',event=>{
   }
 });
 
+
+/* Additional CEFR levels A2-C1; all levels remain open and progress is stored separately. */
+const courseLevels={
+ A2:{title:'A2 · بنەڕەتی پێشکەوتوو',desc:'ڕستەی درێژتر، ڕابردوو، داهاتوو و گفتوگۆی ڕۆژانە.',lessons:[
+  {title:'کاتی ڕابردووی دیار (-di)',goal:'باسی ڕووداوێکی تەواوبوو بکەیت.',explain:'پاشگری -di بۆ ڕابردووی دیارە و بەپێی هاوگونجانی دەنگ دەگۆڕێت: geldim = هاتم، gördüm = بینیم.',examples:[['Dün eve geldim.','دوێنێ هاتمە ماڵەوە.'],['Bir film izledim.','فیلمێکم سەیر کرد.']],words:[['dün','دوێنێ'],['geldim','هاتم']],q:'«هاتم» بە تورکی چییە؟',a:'geldim'},
+  {title:'کاتی داهاتوو (-ecek/-acak)',goal:'پلان و بڕیاری داهاتوو دەرببڕیت.',explain:'پاشگری -ecek/-acak بۆ داهاتووە: Yarın geleceğim = سبەی دێم.',examples:[['Yarın çalışacağım.','سبەی کار دەکەم.'],['Akşam seni arayacağım.','ئێوارە پەیوەندیت پێوە دەکەم.']],words:[['yarın','سبەی'],['akşam','ئێوارە']],q:'«سبەی دێم» بە تورکی چییە؟',a:'yarın geleceğim'},
+  {title:'توانستن (-ebil/-abil)',goal:'توانایی و داواکاریی مودەبانە دەرببڕیت.',explain:'-ebil/-abil واتای توانستن دەدات: yapabilirim = دەتوانم بیکەم.',examples:[['Türkçe konuşabilirim.','دەتوانم بە تورکی قسە بکەم.'],['Yardım edebilir misiniz?','دەتوانن یارمەتیم بدەن؟']],words:[['yapabilmek','توانینی کردن'],['yardım','یارمەتی']],q:'«دەتوانم» بە تورکی چییە؟',a:'yapabilirim'},
+  {title:'پێویستی و ئەرک (-malı/-meli)',goal:'پێویستی و ئامۆژگاری دەرببڕیت.',explain:'-malı/-meli واتای پێویستە دەدات: çalışmalıyım = دەبێت بخوێنم/کار بکەم.',examples:[['Daha çok çalışmalıyım.','دەبێت زیاتر بخوێنم.'],['Erken uyumalısın.','دەبێت زوو بخەویت.']],words:[['çalışmak','خوێندن/کارکردن'],['erken','زوو']],q:'«دەبێت بخوێنم» بە تورکی چییە؟',a:'çalışmalıyım'},
+  {title:'بەراوردکردن',goal:'دوو شت بەراورد بکەیت.',explain:'بۆ بەراوردکردن -den/-dan و daha بەکاردێت: Bu daha büyük = ئەمە گەورەترە.',examples:[['Bu ev daha büyük.','ئەم ماڵە گەورەترە.'],['Ali benden uzun.','عەلی لە من درێژترە.']],words:[['daha','زیاتر/ـتر'],['büyük','گەورە']],q:'«گەورەتر» بە تورکی چییە؟',a:'daha büyük'}
+ ]},
+ B1:{title:'B1 · ئاستی مامناوەند',desc:'گێڕانەوە، هۆکار، مەرج و دەربڕینی بیرۆکە.',lessons:[
+  {title:'گێڕانەوەی ڕووداو',goal:'ڕووداوێک بە ڕیز بگێڕیتەوە.',explain:'پەیوەندییەکانی önce (پێشتر)، sonra (پاشان)، en sonunda (لە کۆتاییدا) ڕیزبەندی ڕووداو ڕوون دەکەن.',examples:[['Önce kahvaltı yaptım, sonra işe gittim.','سەرەتا نانی بەیانییم خوارد، پاشان چوومە کار.'],['En sonunda eve döndüm.','لە کۆتاییدا گەڕامەوە ماڵەوە.']],words:[['önce','پێشتر'],['sonra','پاشان']],q:'«پاشان» بە تورکی چییە؟',a:'sonra'},
+  {title:'هۆکار و ئەنجام',goal:'هۆکار و ئەنجامی شتێک ڕوون بکەیت.',explain:'çünkü واتای چونکەیە؛ bu yüzden واتای بۆیە/لەبەر ئەوەیە.',examples:[['Evde kaldım çünkü hastaydım.','لە ماڵەوە مامەوە چونکە نەخۆش بووم.'],['Yağmur yağıyordu, bu yüzden gelmedim.','باران دەباری، بۆیە نەهاتم.']],words:[['çünkü','چونکە'],['bu yüzden','بۆیە']],q:'«چونکە» بە تورکی چییە؟',a:'çünkü'},
+  {title:'مەرج (-se/-sa)',goal:'ڕستەی مەرجی سادە دروست بکەیت.',explain:'-se/-sa مەرج دەردەبڕێت: Vaktim olursa gelirim = ئەگەر کاتم هەبێت دێم.',examples:[['Vaktim olursa seni ararım.','ئەگەر کاتم هەبێت پەیوەندیت پێوە دەکەم.'],['Yağmur yağarsa evde kalırız.','ئەگەر باران ببارێت لە ماڵەوە دەمێنینەوە.']],words:[['vakit','کات'],['olursa','ئەگەر هەبێت']],q:'«ئەگەر» بە تورکی چییە؟',a:'eğer'},
+  {title:'ڕای خۆت دەرببڕە',goal:'بیر و بۆچوونی خۆت بە شێوەیەکی سادە بڵێیت.',explain:'Bence = بە بۆچوونی من؛ bana göre = بە پێی من؛ katılıyorum = هاوڕام.',examples:[['Bence bu fikir güzel.','بە بۆچوونی من ئەم بیرۆکەیە باشە.'],['Sana katılıyorum.','لەگەڵ تۆ هاوڕام.']],words:[['bence','بە بۆچوونی من'],['katılmak','هاوڕابوون']],q:'«بە بۆچوونی من» بە تورکی چییە؟',a:'bence'},
+  {title:'ڕستەی پەیوەست بە -ken',goal:'دوو کردار لە یەک کاتدا باس بکەیت.',explain:'-ken واتای کاتێک/لە کاتی ئەنجامدانی شتێکدا دەدات: yemek yerken = لە کاتی خواردندا.',examples:[['Müzik dinlerken çalışıyorum.','لە کاتی گوێگرتن لە مۆسیقادا کار دەکەم.'],['Çocukken çok kitap okurdum.','کاتێک منداڵ بووم زۆر کتێبم دەخوێندەوە.']],words:[['dinlemek','گوێگرتن'],['çocukken','کاتێک منداڵ بووم']],q:'-ken زۆرجار واتای چییە؟',a:'کاتێک'}
+ ]},
+ B2:{title:'B2 · ئاستی مامناوەندی بەرز',desc:'دەربڕینی وردتر، پەیوەندیی ڕستەکان و زمانی فەرمی.',lessons:[
+  {title:'ڕستەی ڕوونکەرەوە (-dığı)',goal:'زانیاریی زیاتر بە ناو ڕستەدا زیاد بکەیت.',explain:'شێوەکانی -dığı/-diği لە ڕستەی پەیوەستدا بەکاردێن و بە پێی کەس و هاوگونجانی دەنگ دەگۆڕێن.',examples:[['Bildiğim konu çok önemli.','ئەو بابەتەی دەیزانم زۆر گرنگە.'],['Söylediğin şeyi anladım.','ئەو شتەی وتت تێگەیشتم.']],words:[['önemli','گرنگ'],['anlamak','تێگەیشتن']],q:'«گرنگ» بە تورکی چییە؟',a:'önemli'},
+  {title:'دەربڕینی پێچەوانەیی',goal:'بەڵام و لەگەڵ ئەوەشدا بەکاربهێنیت.',explain:'ancak، fakat و buna rağmen بۆ پێچەوانەیی بەکاردێن.',examples:[['Çok yorgundum, ancak çalışmaya devam ettim.','زۆر ماندوو بووم، بەڵام بەردەوام بووم لە کارکردن.'],['Zor olmasına rağmen başardı.','سەرەڕای ئەوەی قورس بوو، سەرکەوت.']],words:[['ancak','بەڵام'],['rağmen','سەرەڕای']],q:'«بەڵام» بە تورکی چییە؟',a:'ancak'},
+  {title:'زمانی فەرمی و داواکاری',goal:'داواکاری و نامەی فەرمی بنووسیت.',explain:'Rica ederim و Mümkünse لە داواکاریی ڕێزدارانەدا بەکاردێن.',examples:[['Bilgi vermenizi rica ederim.','داوای ئەوە دەکەم زانیاریم پێ بدەن.'],['Mümkünse bugün yanıtlayın.','ئەگەر بکرێت ئەمڕۆ وەڵام بدەنەوە.']],words:[['rica etmek','تکایەکردن'],['yanıt','وەڵام']],q:'«ئەگەر بکرێت» بە تورکی چییە؟',a:'mümkünse'},
+  {title:'گومان و ئەگەری ڕووداو',goal:'ئەگەر و گومان بە شێوەیەکی سروشتی دەرببڕیت.',explain:'galiba، muhtemelen و olabilir بۆ گومان و ئەگەر بەکاردێن.',examples:[['Galiba yanlış anladım.','وا دیارە بە هەڵە تێگەیشتم.'],['Yarın gelebilir.','لەوانەیە سبەی بێت.']],words:[['galiba','وا دیارە'],['muhtemelen','بە ئەگەری زۆر']],q:'«لەوانەیە» بە تورکی چییە؟',a:'olabilir'},
+  {title:'پوختەکردنەوە و ڕوونکردنەوە',goal:'بابەتێک بە وشەی خۆت پوخت بکەیتەوە.',explain:'kısacası = بە کورتی؛ başka bir deyişle = بە واتایەکی تر؛ özetle = بە پوختی.',examples:[['Kısacası, bu karar doğru.','بە کورتی، ئەم بڕیارە دروستە.'],['Başka bir deyişle, zamanımız yok.','بە واتایەکی تر، کاتمان نییە.']],words:[['kısacası','بە کورتی'],['özetle','بە پوختی']],q:'«بە کورتی» بە تورکی چییە؟',a:'kısacası'}
+ ]},
+ C1:{title:'C1 · ئاستی پێشکەوتوو',desc:'دەقی ئاڵۆزتر، دەربڕینی ورد، شیکردنەوە و زمانی ئەکادیمی.',lessons:[
+  {title:'دەربڕینی وردی بیرۆکە',goal:'جیاوازیی نێوان بیرۆکە و بەڵگە ڕوون بکەیت.',explain:'kanaatimce، ileri sürmek و vurgulamak بۆ دەربڕینی ڕای ورد و ئەکادیمی بەکاردێن.',examples:[['Kanaatimce bu yaklaşım daha etkili.','بە بۆچوونی من ئەم ڕێبازە کاریگەرترە.'],['Yazar bu noktayı özellikle vurguluyor.','نووسەر بە تایبەتی ئەم خاڵە جەخت لێ دەکاتەوە.']],words:[['yaklaşım','ڕێباز'],['vurgulamak','جەختکردنەوە']],q:'«جەختکردنەوە» بە تورکی چییە؟',a:'vurgulamak'},
+  {title:'دەقی ئەکادیمی و پەیوەندیی بیرۆکە',goal:'دەربڕینی ئەکادیمی و پەیوەندیی نێوان بەڵگەکان بەکاربهێنیت.',explain:'bununla birlikte، dolayısıyla و nitekim پەیوەندیی بیرۆکەکان ڕێک دەخەن.',examples:[['Bununla birlikte farklı sonuçlar da ortaya çıkabilir.','لەگەڵ ئەوەشدا ئەنجامی جیاوازیش دەتوانێت سەرهەڵبدات.'],['Dolayısıyla konuyu yeniden değerlendirmeliyiz.','لەبەر ئەوە پێویستە بابەتەکە دووبارە هەڵبسەنگێنین.']],words:[['dolayısıyla','لەبەر ئەوە'],['değerlendirmek','هەڵسەنگاندن']],q:'«لەبەر ئەوە» بە تورکی چییە؟',a:'dolayısıyla'},
+  {title:'واتای شاراوە و دەربڕینی ناڕاستەوخۆ',goal:'واتای شاراوە و مەبەستی قسەکەر بناسیت.',explain:'ima etmek واتای ئاماژەکردنی ناڕاستەوخۆیە؛ üstü kapalı واتای بە شێوەی ناڕاستەوخۆیە.',examples:[['Bu sözlerle bana bir şey ima etti.','بەو قسانە ئاماژەی بە شتێکم کرد.'],['Eleştirisini üstü kapalı dile getirdi.','ڕەخنەکەی بە شێوەیەکی ناڕاستەوخۆ دەربڕی.']],words:[['ima etmek','ئاماژەکردن'],['eleştiri','ڕەخنە']],q:'«ڕەخنە» بە تورکی چییە؟',a:'eleştiri'},
+  {title:'ڕەخنە و شیکردنەوە',goal:'هۆکار و لاوازییەکانی بیرۆکەیەک شیکار بکەیت.',explain:'öne sürmek، çelişki و tutarlı بۆ گفتوگۆی شیکاری بەکاردێن.',examples:[['Bu iddia yeterli kanıta dayanmıyor.','ئەم بانگەشەیە پشت بە بەڵگەی پێویست نابەستێت.'],['Açıklama kendi içinde tutarlı.','ڕوونکردنەوەکە لە ناو خۆیدا یەکگرتووە.']],words:[['iddia','بانگەشە'],['kanıt','بەڵگە']],q:'«بەڵگە» بە تورکی چییە؟',a:'kanıt'},
+  {title:'گفتوگۆی پیشەیی و ئەکادیمی',goal:'لە گفتوگۆی فەرمی و ئەکادیمیدا بەشداری بکەیت.',explain:'görüş bildirmek، söz almak و konuyu ele almak بۆ بەشداریی ڕێکخراو بەکاردێن.',examples:[['Bu konuda görüş bildirmek istiyorum.','دەمەوێت لەم بابەتەدا بۆچوون دەرببڕم.'],['Öncelikle temel sorunu ele alalım.','سەرەتا با کێشە سەرەکییەکە تاوتوێ بکەین.']],words:[['görüş','بۆچوون'],['öncelikle','سەرەتا']],q:'«بۆچوون» بە تورکی چییە؟',a:'görüş'}
+ ]}
+};
+let activeCourseLevel='A1';
+function renderAdvancedLevel(level){
+ const data=courseLevels[level],wrap=$('advancedCourse'),root=$('advancedModules');
+ activeCourseLevel=level;
+ document.querySelectorAll('.level-button').forEach(b=>b.classList.toggle('active',b.dataset.level===level));
+ $('levelNotice').textContent='ئاستی '+level+' هەڵبژێردراوە؛ هەموو وانەکان کراوەن.';
+ if(level==='A1'){wrap.hidden=true;$('lessonModules').hidden=false;$('courseProgress').parentElement.hidden=false;return}
+ $('lessonModules').hidden=true;$('courseProgress').parentElement.hidden=true;wrap.hidden=false;
+ $('advancedTitle').textContent='📚 '+data.title;$('advancedDescription').textContent=data.desc;
+ root.replaceChildren();
+ const key='turkceProgress_'+level;
+ const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
+ const done=read();
+ $('advancedProgress').textContent='پێشکەوتن: '+done.length+' لە '+data.lessons.length+' وانە تەواو کراوە. هەموو وانەکان کراوەن.';
+ data.lessons.forEach((lesson,i)=>{
+  const card=el('article',undefined,'module-card');card.id='module-'+level+'-'+i;
+  const head=btn('',()=>{body.hidden=!body.hidden;head.querySelector('.chev').textContent=body.hidden?'＋':'−'},'module-head');
+  head.append(el('span','وانەی '+(i+1)+' · '+lesson.title),el('b','＋','chev'));
+  const state=el('p',done.includes(i)?'✓ تەواو کرا':'● ئازادە بۆ خوێندن','module-state');state.style.cssText='margin:0;padding:7px 13px;font-size:12px;color:#687385;background:#fff';
+  const body=el('div',undefined,'module-body');body.hidden=true;
+  head.addEventListener('click',()=>{
+   if(body.dataset.ready==='1')return;body.dataset.ready='1';
+   body.append(el('p','ئامانج: '+lesson.goal,'module-progress'),el('div',lesson.explain,'lesson-explain'),el('h4','نموونە و وەرگێڕانی سۆرانی'));
+   lesson.examples.forEach(pair=>{const ex=el('div',undefined,'lesson-example');ex.append(el('div',pair[0],'lesson-tr'),el('div',pair[1],'lesson-ku'),btn('▶ گوێگرتن',()=>speak(pair[0]),'lesson-audio'));body.append(ex)});
+   body.append(el('h4','وشە گرنگەکان'));const vocab=el('div',undefined,'lesson-vocab');
+   lesson.words.forEach(pair=>{const w=el('div',undefined,'lesson-word');w.append(el('b',pair[0]),el('div',pair[1],'lesson-ku'),btn('▶',()=>speak(pair[0]),'lesson-audio'));vocab.append(w)});body.append(vocab);
+   const practice=el('div',undefined,'lesson-practice');practice.append(el('b','🧠 ڕاهێنان'),el('p',lesson.q));const input=el('input');input.placeholder='وەڵامەکەت بنووسە';const feedback=el('p',undefined,'lesson-feedback');
+   const finish=btn('✓ وانەکەم تەواو کرد',()=>{const p=read();if(!p.includes(i))p.push(i);localStorage.setItem(key,JSON.stringify(p));state.textContent='✓ تەواو کرا';finish.disabled=true;finish.textContent='✓ تەواو کرا';$('advancedProgress').textContent='پێشکەوتن: '+p.length+' لە '+data.lessons.length+' وانە تەواو کراوە.'});
+   finish.disabled=done.includes(i);if(done.includes(i))finish.textContent='✓ پێشتر تەواو کراوە';
+   practice.append(input,btn('پشکنینی وەڵام',()=>{const norm=s=>s.trim().toLocaleLowerCase('tr-TR');const ok=norm(input.value)===norm(lesson.a);feedback.textContent=ok?'👏 وەڵامەکەت دروستە.':'جارێکی تر هەوڵ بدە.';finish.disabled=!ok||read().includes(i)},''),feedback,finish);body.append(practice);
+  });
+  card.append(head,state,body);root.append(card);
+ });
+}
+document.querySelectorAll('.level-button').forEach(b=>b.addEventListener('click',()=>renderAdvancedLevel(b.dataset.level)));
+renderAdvancedLevel('A1');
+
+/* Daily practice tools: vocabulary game, writing, notes and review. */
+const gameItems=[['merhaba','سڵاو'],['teşekkürler','سوپاس'],['kitap','کتێب'],['su','ئاو'],['bugün','ئەمڕۆ'],['arkadaş','هاوڕێ'],['öğretmen','مامۆستا'],['ev','ماڵ'],['yardım','یارمەتی'],['güzel','جوان']];
+let gameIndex=0;
+function showGame(){ $('gamePrompt').textContent=gameItems[gameIndex][0];$('gameAnswer').value='';$('gameFeedback').textContent='';}
+$('gameNext').onclick=()=>{gameIndex=(gameIndex+1)%gameItems.length;showGame()};
+$('gameCheck').onclick=()=>{$('gameFeedback').textContent=$('gameAnswer').value.trim()===gameItems[gameIndex][1]?'👏 وەڵامەکەت دروستە!':'وەڵامەکە دروست نییە؛ واتاکە: '+gameItems[gameIndex][1]};
+showGame();
+const writingSamples=[['Bugün hava güzel.','ئەمڕۆ کەشەکە جوانە.'],['Ben Türkçe öğreniyorum.','من زمانی تورکی فێر دەبم.'],['Yarın okula gideceğim.','سبەی دەچمە قوتابخانە.']];
+let writingIndex=0;
+$('writingCheck').onclick=()=>{const norm=s=>s.trim().toLocaleLowerCase('tr-TR').replace(/[.!?]/g,'').replace(/\s+/g,' ');$('writingFeedback').textContent=norm($('writingAnswer').value)===norm(writingSamples[writingIndex][0])?'✓ نووسینەکەت دروستە.':'وەڵامی نموونە: '+writingSamples[writingIndex][0]+' · '+writingSamples[writingIndex][1]};
+$('writingPrompt').textContent=writingSamples[writingIndex][0];
+$('studyNotes').value=localStorage.getItem('turkceStudyNotesV1')||'';
+$('saveNotes').onclick=()=>{localStorage.setItem('turkceStudyNotesV1',$('studyNotes').value);$('notesFeedback').textContent='✓ تێبینییەکانت لەسەر ئەم ئامێرە پاشەکەوت کران.'};
+let reviewIndex=0;
+function showReview(){const w=gameItems[reviewIndex];$('reviewWords').replaceChildren(el('div',w[0],'lesson-line'),el('p','واتا: '+w[1],'lesson-ku'),btn('▶ گوێگرتن',()=>speak(w[0]),'lesson-audio'))}
+$('reviewNext').onclick=()=>{reviewIndex=(reviewIndex+1)%gameItems.length;showReview()};
+showReview();
 /* A shared Turkish audio control for every Turkish learning item, including dynamically rendered story content. */
 function addAudioControls(scope=document){
   const selectors='.lesson-line,.lesson-tr,.lesson-word b,.letter-chip,#tr,.tr[lang="tr"],.tr';
