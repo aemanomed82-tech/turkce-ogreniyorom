@@ -134,6 +134,15 @@ button{box-shadow:0 3px 9px rgba(54,55,130,.12)}
  .main-nav a{padding:8px 12px;min-height:40px}
 }
 
+
+/* App-like section views: open one section at a time, without page scrolling */
+#sectionView{position:fixed;inset:0;z-index:1000;background:#f7f8fb;overflow:auto;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);}
+#sectionView .view-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 0;background:rgba(247,248,251,.96)}
+#sectionView .view-bar button{flex:0 0 auto}#sectionView .view-title{font-weight:800;color:#194e4a}
+#sectionView .view-content{max-width:850px;margin:0 auto;padding-bottom:30px}
+#sectionView .view-content>.panel,#sectionView .view-content>section{margin-top:8px}
+#dailyChoices input{width:auto;margin:0 8px 0 0;accent-color:#176b68}
+#dailyChoices label{display:flex;align-items:center;gap:8px}
 </style>
 <link rel="icon" type="image/png" href="29B9419A-A53B-42D9-B35D-E8B00EA0104A.png">
 <link rel="apple-touch-icon" href="29B9419A-A53B-42D9-B35D-E8B00EA0104A.png">
@@ -145,14 +154,25 @@ button{box-shadow:0 3px 9px rgba(54,55,130,.12)}
 <p>ئەم بەشە ڕێگای فێربوونت ڕێک دەخات. لە وانەی یەکەمەوە دەست پێ بکە و بە هێواشی بڕۆ بۆ وانەی دواتر.</p>
 <div class="learning-note"><b>چۆن وانە بخوێنیت؟</b><br>١) سەرەتا ڕوونکردنەوەی سۆرانی بخوێنەوە. ٢) نموونەی تورکی بخوێنەوە. ٣) بە دەنگ بیخوێنەوە. ٤) خۆت بەبێ سەیرکردنی وەڵام تاقی بکەرەوە.</div>
 
-<div class="section-launcher"><h3>🧭 بەشەکانی فێربوون</h3><p class="muted">هەر وانەیەک هەڵبژێرە؛ لە ناو خودی ئەپەکەدا دەکرێتەوە و هیچ پەڕەیەکی دەرەوە ناکاتەوە.</p><div class="section-grid"><a class="section-tile tile-alphabet" href="#lesson-0"><span>🔤</span><b>وانەی 1: ئەلفوبێ</b><small>پیت و دەنگەکان</small></a><a class="section-tile tile-greeting" href="#lesson-1"><span>👋</span><b>وانەی 2: سڵاو و ناساندن</b><small>گفتوگۆی سەرەتایی</small></a><a class="section-tile tile-pronoun" href="#lesson-2"><span>🧍</span><b>وانەی 3: جێناو</b><small>من، تۆ، ئەو</small></a><a class="section-tile tile-verb" href="#lesson-3"><span>✍️</span><b>وانەی 4: کردار و کاتی ئێستا</b><small>-yor و ڕستەسازی</small></a><a class="section-tile tile-time" href="#lesson-4"><span>🔢</span><b>وانەی 5: ژمارە و کات</b><small>ڕۆژ و کاتژمێر</small></a><a class="section-tile tile-market" href="#lesson-5"><span>🛒</span><b>وانەی 6: بازاڕ</b><small>نرخ و داواکردن</small></a><a class="section-tile tile-direction" href="#lesson-6"><span>📍</span><b>وانەی 7: شوێن و ئاراستە</b><small>پرسیاری ڕێگا</small></a><a class="section-tile tile-grammar" href="#lesson-7"><span>📖</span><b>وانەی 8: ڕێزمان</b><small>پرسیار، نەفی و کۆ</small></a><a class="section-tile tile-plan" href="#lesson-8"><span>🏠</span><b>وانەی 9: خێزان و ڕۆتین</b><small>ماڵ و کارە ڕۆژانەکان</small></a><a class="section-tile tile-plan" href="#lesson-9"><span>🍲</span><b>وانەی 10: خواردن و چێشتخانە</b><small>خواردن و داواکردن</small></a><a class="section-tile tile-plan" href="#lesson-10"><span>👕</span><b>وانەی 11: جل و بەرگ</b><small>پۆشاک و کڕین</small></a><a class="section-tile tile-plan" href="#lesson-11"><span>🚌</span><b>وانەی 12: گەشت و پاس</b><small>گواستنەوە و شوێن</small></a><a class="section-tile tile-plan" href="#lesson-12"><span>🌦️</span><b>وانەی 13: کەشوهەوا و سروشت</b><small>وەرز و ژینگە</small></a><a class="section-tile tile-plan" href="#lesson-13"><span>🕒</span><b>وانەی 14: کات و ڕێکخستن</b><small>کاتژمێر و پلان</small></a><a class="section-tile tile-plan" href="#lesson-14"><span>🙂</span><b>وانەی 15: هەست و لەش</b><small>پێویستییە سادەکان</small></a><a class="section-tile tile-plan" href="#lesson-15"><span>🎯</span><b>وانەی 16: کات بەسەربردن</b><small>خۆشی و گفتوگۆ</small></a><a class="section-tile tile-plan" href="#daily-plan"><span>🗓️</span><b>پلانی ڕۆژانە</b><small>ڕێکخستنی خوێندن</small></a><a class="section-tile tile-plan" href="#a1-vocabulary"><span>🗂️</span><b>فەرهەنگ بە پۆل</b><small>وشەی A1 بە بابەت</small></a></div><p id="sectionNotice" class="muted" role="status" aria-live="polite"></p></div><section class="panel" id="a1-vocabulary"><h3>🗂️ فەرهەنگی A1 بە پۆل</h3><p class="muted">وشەکان بە بابەت دابەش کراون. هەر ڕۆژ ١٥ وشەی نوێ بە هێواشی فێربە؛ وشەکە، خوێندنەوە و واتای سۆرانی ببینە و گوێی لێ بگرە.</p><input id="vocabSearch" type="search" placeholder="گەڕان بە تورکی یان کوردی..." aria-label="گەڕان لە فەرهەنگ"><div id="vocabCategories" class="lesson-modules"></div></section><h3 id="daily-plan">🗓️ پلانی هەفتانەی پێشنیارکراو</h3>
-<div class="lesson-step"><span class="lesson-number">١</span><div><b>ڕۆژی یەکەم:</b> ئەلفوبێ و دەنگەکان + ١٥ وشەی نوێ.</div></div>
-<div class="lesson-step"><span class="lesson-number">٢</span><div><b>ڕۆژی دووەم:</b> سڵاو، ناساندن و گفتوگۆی کورت.</div></div>
-<div class="lesson-step"><span class="lesson-number">٣</span><div><b>ڕۆژی سێیەم:</b> جێناو و کردارە سەرەتاییەکان.</div></div>
-<div class="lesson-step"><span class="lesson-number">٤</span><div><b>ڕۆژی چوارەم:</b> کاتی ئێستا و ڕستەسازی.</div></div>
-<div class="lesson-step"><span class="lesson-number">٥</span><div><b>ڕۆژی پێنجەم:</b> ژمارە، کات و گفتوگۆی بازاڕ.</div></div>
-<div class="lesson-step"><span class="lesson-number">٦</span><div><b>ڕۆژی شەشەم:</b> گوێگرتن لە ڤیدیۆی مامۆستا و دووبارەکردنەوە.</div></div>
-<div class="lesson-step"><span class="lesson-number">٧</span><div><b>ڕۆژی حەوتەم:</b> پێداچوونەوە و تاقیکردنەوەی خۆت.</div></div>
+<div class="section-launcher"><h3>🧭 بەشەکانی فێربوون</h3><p class="muted">هەر وانەیەک هەڵبژێرە؛ لە ناو خودی ئەپەکەدا دەکرێتەوە و هیچ پەڕەیەکی دەرەوە ناکاتەوە.</p><div class="section-grid"><a class="section-tile tile-alphabet" href="#lesson-0"><span>🔤</span><b>وانەی 1: ئەلفوبێ</b><small>پیت و دەنگەکان</small></a><a class="section-tile tile-greeting" href="#lesson-1"><span>👋</span><b>وانەی 2: سڵاو و ناساندن</b><small>گفتوگۆی سەرەتایی</small></a><a class="section-tile tile-pronoun" href="#lesson-2"><span>🧍</span><b>وانەی 3: جێناو</b><small>من، تۆ، ئەو</small></a><a class="section-tile tile-verb" href="#lesson-3"><span>✍️</span><b>وانەی 4: کردار و کاتی ئێستا</b><small>-yor و ڕستەسازی</small></a><a class="section-tile tile-time" href="#lesson-4"><span>🔢</span><b>وانەی 5: ژمارە و کات</b><small>ڕۆژ و کاتژمێر</small></a><a class="section-tile tile-market" href="#lesson-5"><span>🛒</span><b>وانەی 6: بازاڕ</b><small>نرخ و داواکردن</small></a><a class="section-tile tile-direction" href="#lesson-6"><span>📍</span><b>وانەی 7: شوێن و ئاراستە</b><small>پرسیاری ڕێگا</small></a><a class="section-tile tile-grammar" href="#lesson-7"><span>📖</span><b>وانەی 8: ڕێزمان</b><small>پرسیار، نەفی و کۆ</small></a><a class="section-tile tile-plan" href="#lesson-8"><span>🏠</span><b>وانەی 9: خێزان و ڕۆتین</b><small>ماڵ و کارە ڕۆژانەکان</small></a><a class="section-tile tile-plan" href="#lesson-9"><span>🍲</span><b>وانەی 10: خواردن و چێشتخانە</b><small>خواردن و داواکردن</small></a><a class="section-tile tile-plan" href="#lesson-10"><span>👕</span><b>وانەی 11: جل و بەرگ</b><small>پۆشاک و کڕین</small></a><a class="section-tile tile-plan" href="#lesson-11"><span>🚌</span><b>وانەی 12: گەشت و پاس</b><small>گواستنەوە و شوێن</small></a><a class="section-tile tile-plan" href="#lesson-12"><span>🌦️</span><b>وانەی 13: کەشوهەوا و سروشت</b><small>وەرز و ژینگە</small></a><a class="section-tile tile-plan" href="#lesson-13"><span>🕒</span><b>وانەی 14: کات و ڕێکخستن</b><small>کاتژمێر و پلان</small></a><a class="section-tile tile-plan" href="#lesson-14"><span>🙂</span><b>وانەی 15: هەست و لەش</b><small>پێویستییە سادەکان</small></a><a class="section-tile tile-plan" href="#lesson-15"><span>🎯</span><b>وانەی 16: کات بەسەربردن</b><small>خۆشی و گفتوگۆ</small></a><a class="section-tile tile-plan" href="#daily-plan"><span>🗓️</span><b>پلانی ڕۆژانە</b><small>ڕێکخستنی خوێندن</small></a><a class="section-tile tile-plan" href="#a1-vocabulary"><span>🗂️</span><b>فەرهەنگ بە پۆل</b><small>وشەی A1 بە بابەت</small></a></div><p id="sectionNotice" class="muted" role="status" aria-live="polite"></p></div><section class="panel" id="a1-vocabulary"><h3>🗂️ فەرهەنگی A1 بە پۆل</h3><p class="muted">وشەکان بە بابەت دابەش کراون. هەر ڕۆژ ١٥ وشەی نوێ بە هێواشی فێربە؛ وشەکە، خوێندنەوە و واتای سۆرانی ببینە و گوێی لێ بگرە.</p><input id="vocabSearch" type="search" placeholder="گەڕان بە تورکی یان کوردی..." aria-label="گەڕان لە فەرهەنگ"><div id="vocabCategories" class="lesson-modules"></div></section><section class="panel" id="daily-plan">
+<h3>🗓️ تۆماری ڕۆژانەی تایبەتی تۆ</h3>
+<p class="muted">خۆت دیاری بکە ئەمڕۆ کام بەش دەخوێنیت. هیچ پلانی پێشنیارکراوی ناچار نییە.</p>
+<label for="dailyDate">ڕۆژ</label><input id="dailyDate" type="date">
+<div id="dailyChoices" class="learning-grid">
+<label class="learning-card"><input type="checkbox" value="وانەکان"> 🎓 وانەکان</label>
+<label class="learning-card"><input type="checkbox" value="فەرهەنگ"> 🗂️ فەرهەنگ</label>
+<label class="learning-card"><input type="checkbox" value="ڕاهێنان"> 🎮 ڕاهێنان</label>
+<label class="learning-card"><input type="checkbox" value="قسەکردن"> 🗣️ قسەکردن</label>
+<label class="learning-card"><input type="checkbox" value="گوێگرتن"> 🎧 گوێگرتن</label>
+<label class="learning-card"><input type="checkbox" value="خوێندنەوە"> 📖 خوێندنەوە</label>
+<label class="learning-card"><input type="checkbox" value="چیرۆک"> 📚 چیرۆک</label>
+<label class="learning-card"><input type="checkbox" value="نووسین"> ✍️ نووسین</label>
+</div>
+<label for="dailyMinutes">چەند خولەک خوێندنت کرد؟</label><input id="dailyMinutes" type="number" min="0" max="1440" inputmode="numeric" placeholder="بۆ نموونە ٣٠">
+<label for="dailyNotes">تێبینیی ئەمڕۆ</label><textarea id="dailyNotes" placeholder="ئەمڕۆ چی فێربوویت؟"></textarea>
+<button type="button" id="saveDailyLog">پاشەکەوتکردنی تۆمار</button><p id="dailySaved" class="muted" aria-live="polite"></p>
+<div id="dailyHistory" class="item"></div>
+</section>
 <div class="course-levels" aria-label="پلانی فێربوونی ئێستا">
  <h3>📘 ئێستا تەنها A1 ـ لە سفرەوە</h3>
  <p class="muted">بە پەلە ناچینە ئاستی دواتر. هەموو وانەکانی A1 بە هەنگاو فێر دەبین و دوای دڵنیابوون لە تەواوبوونیان، ئاستی دواتر زیاد دەکەین.</p>
@@ -1141,4 +1161,39 @@ const audioObserver=new MutationObserver(records=>records.forEach(record=>record
 audioObserver.observe(document.body,{childList:true,subtree:true});
 
 
+
+/* Personal daily log and single-section app navigation */
+(function(){
+ const $id=id=>document.getElementById(id);
+ const date=$id('dailyDate'),choices=$id('dailyChoices'),minutes=$id('dailyMinutes'),notes=$id('dailyNotes'),saved=$id('dailySaved'),history=$id('dailyHistory');
+ if(date){
+  date.value=new Date().toLocaleDateString('en-CA');
+  const key='turkceDailyLogsV2';
+  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return {}}};
+  const load=()=>{const data=read()[date.value]||{};choices.querySelectorAll('input').forEach(x=>x.checked=(data.items||[]).includes(x.value));minutes.value=data.minutes||'';notes.value=data.notes||'';};
+  const render=()=>{const data=read(),rows=Object.keys(data).sort().reverse();history.textContent=rows.length?'📅 تۆمارە پاشەکەوتکراوەکان: '+rows.map(d=>d+' ('+(data[d].minutes||0)+' خولەک)').join(' · '):'هێشتا هیچ تۆمارێکت نییە.';};
+  date.addEventListener('change',()=>{load();});$id('saveDailyLog').addEventListener('click',()=>{const data=read();data[date.value]={items:[...choices.querySelectorAll('input:checked')].map(x=>x.value),minutes:minutes.value,notes:notes.value};localStorage.setItem(key,JSON.stringify(data));saved.textContent='✓ تۆماری ئەم ڕۆژە پاشەکەوت کرا.';render();});load();render();
+ }
+ const view=document.createElement('div');view.id='sectionView';view.hidden=true;view.innerHTML='<div class="view-bar"><button type="button" class="alt" id="closeSectionView">← گەڕانەوە</button><span class="view-title" id="sectionViewTitle"></span></div><div class="view-content" id="sectionViewContent"></div>';document.body.append(view);
+ const content=$id('sectionViewContent'),title=$id('sectionViewTitle');let active=null,placeholder=null,originalParent=null,originalNext=null,wasHidden=false;
+ function close(){if(!active)return; if(placeholder&&placeholder.parentNode){placeholder.parentNode.insertBefore(active,placeholder);placeholder.remove();}else if(originalParent)originalParent.insertBefore(active,originalNext);active.hidden=wasHidden;view.hidden=true;document.body.style.overflow='';active=null;placeholder=null;}
+ function open(target,label){
+  if(!target)return;
+  if(active)close();
+  active=target;wasHidden=target.hidden;originalParent=target.parentNode;originalNext=target.nextSibling;
+  placeholder=document.createComment('section-placeholder');originalParent.insertBefore(placeholder,target);
+  content.append(target);target.hidden=false;title.textContent=label||target.querySelector('h2,h3')?.textContent||'بەش';
+  view.hidden=false;document.body.style.overflow='hidden';
+  if(target.classList.contains('module-card')){const body=target.querySelector('.module-body');if(body)body.hidden=false;}
+ }
+ $id('closeSectionView').addEventListener('click',close);
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');if(!link)return;
+  const id=decodeURIComponent(link.getAttribute('href').slice(1));const target=$id(id);if(!target)return;
+  e.preventDefault();
+  if(id.startsWith('lesson-')&&target.classList.contains('module-card')){target.hidden=false;const body=target.querySelector('.module-body');if(body)body.hidden=false;}
+  open(target,link.textContent.trim());
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!view.hidden)close();});
+})();
 </script></body></html>
