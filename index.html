@@ -632,6 +632,100 @@ function turkishToSoraniPronunciation(text){
  const map={'a':'ا','A':'ا','b':'ب','B':'ب','c':'ج','C':'ج','ç':'چ','Ç':'چ','d':'د','D':'د','e':'ە','E':'ە','f':'ف','F':'ف','g':'گ','G':'گ','ğ':'','Ğ':'','h':'ه','H':'ه','ı':'ی','I':'ی','i':'ی','İ':'ی','j':'ژ','J':'ژ','k':'ک','K':'ک','l':'ل','L':'ل','m':'م','M':'م','n':'ن','N':'ن','o':'ۆ','O':'ۆ','ö':'ۆ','Ö':'ۆ','p':'پ','P':'پ','r':'ر','R':'ر','s':'س','S':'س','ş':'ش','Ş':'ش','t':'ت','T':'ت','u':'و','U':'و','ü':'و','Ü':'و','v':'ڤ','V':'ڤ','y':'ی','Y':'ی','z':'ز','Z':'ز'};
  return [...text].map(ch=>map[ch]??ch).join('');
 }
+/* Curated, word-specific A1 examples: greetings and everyday expressions. */
+const a1WordExamples = {
+ 'merhaba':[
+  ['Merhaba, nasılsınız?','سڵاو، چۆنن؟'],
+  ['Merhaba, benim adım Deniz.','سڵاو، ناوی من دەنزە.'],
+  ['Her sabah komşuma merhaba derim.','هەموو بەیانییەک بە دراوسێکەم سڵاو دەکەم.'],
+  ['Sınıfa girdim ve herkese merhaba dedim.','چوومە پۆلەکە و بە هەمووانم سڵاو کرد.'],
+  ['Telefonda önce merhaba diyorum.','لە تەلەفۆندا سەرەتا سڵاو دەکەم.']
+ ],
+ 'günaydın':[
+  ['Günaydın anne, nasılsın?','بەیانی باش دایە، چۆنی؟'],
+  ['Öğretmen sınıfa günaydın dedi.','مامۆستا بە پۆلەکەی گوت بەیانی باش.'],
+  ['Her sabah babama günaydın derim.','هەموو بەیانییەک بە باوکم دەڵێم بەیانی باش.'],
+  ['Günaydın, kahvaltı hazır mı?','بەیانی باش، نانی بەیانی ئامادەیە؟'],
+  ['Komşumuz bize gülerek günaydın dedi.','دراوسێکەمان بە پێکەنینەوە پێی گوتین بەیانی باش.']
+ ],
+ 'iyi akşamlar':[
+  ['İyi akşamlar, nasılsınız?','ئێوارە باش، چۆنن؟'],
+  ['Marketten çıkarken görevliye iyi akşamlar dedim.','کاتێک لە بازاڕەکە هاتمە دەرەوە بە کارمەندەکەم گوت ئێوارە باش.'],
+  ['İyi akşamlar, size nasıl yardım edebilirim?','ئێوارە باش، چۆن دەتوانم یارمەتیتان بدەم؟'],
+  ['Komşularımıza iyi akşamlar diledik.','ئێمە ئارەزووی ئێوارەباشمان بۆ دراوسێکانمان کرد.'],
+  ['İyi akşamlar, yarın görüşürüz.','ئێوارە باش، سبەی یەکتر دەبینینەوە.']
+ ],
+ 'hoşça kal':[
+  ['Ben gidiyorum, hoşça kal.','من دەڕۆم، بەخێر بمێنە.'],
+  ['Hoşça kal, yarın okulda görüşürüz.','بەخێر بمێنە، سبەی لە قوتابخانە یەکتر دەبینینەوە.'],
+  ['Arkadaşıma hoşça kal dedim.','بە هاوڕێکەمم گوت بەخێر بمێنە.'],
+  ['Hoşça kal, kendine iyi bak.','بەخێر بمێنە، ئاگات لە خۆت بێت.'],
+  ['Otobüse binmeden önce anneme hoşça kal dedim.','پێش سەرکەوتن بۆ پاسەکە بە دایکمم گوت بەخێر بمێنە.']
+ ],
+ 'teşekkürler':[
+  ['Yardımın için teşekkürler.','سوپاس بۆ یارمەتیت.'],
+  ['Çay için teşekkürler, çok güzeldi.','سوپاس بۆ چا، زۆر خۆش بوو.'],
+  ['Bana kitabı verdiğin için teşekkürler.','سوپاس کە کتێبەکەت دامێ.'],
+  ['Teşekkürler, çok naziksiniz.','سوپاس، زۆر بەڕێز و میهرەبانن.'],
+  ['Hediyen için teşekkürler.','سوپاس بۆ دیارییەکەت.']
+ ],
+ 'lütfen':[
+  ['Bir bardak su verir misiniz, lütfen?','تکایە پەرداخێک ئاو دەدەیتە من؟'],
+  ['Kapıyı kapatır mısın, lütfen?','تکایە دەرگاکە دادەخەیت؟'],
+  ['Lütfen biraz yavaş konuşun.','تکایە کەمێک هێواشتر قسە بکەن.'],
+  ['Hesabı getirir misiniz, lütfen?','تکایە حیسابەکە دەهێنن؟'],
+  ['Lütfen burada bekleyin.','تکایە لێرە چاوەڕێ بکەن.']
+ ],
+ 'evet':[
+  ['Evet, bugün okula gidiyorum.','بەڵێ، ئەمڕۆ دەچمە قوتابخانە.'],
+  ['Evet, Türkçe öğreniyorum.','بەڵێ، زمانی تورکی فێر دەبم.'],
+  ['Yarın bizimle gelir misin? Evet, gelirim.','سبەی لەگەڵمان دێیت؟ بەڵێ، دێم.'],
+  ['Bu kitap senin mi? Evet, benim.','ئەم کتێبە هی تۆیە؟ بەڵێ، هی منە.'],
+  ['Evet, annem evde.','بەڵێ، دایکم لە ماڵەوەیە.']
+ ],
+ 'hayır':[
+  ['Hayır, bugün evde kalıyorum.','نەخێر، ئەمڕۆ لە ماڵەوە دەمێنمەوە.'],
+  ['Kahve ister misin? Hayır, teşekkürler.','قاوەت دەوێت؟ نەخێر، سوپاس.'],
+  ['Hayır, bu benim kitabım değil.','نەخێر، ئەمە کتێبی من نییە.'],
+  ['Bugün çalışıyor musun? Hayır, tatilim.','ئەمڕۆ کار دەکەیت؟ نەخێر، پشوومە.'],
+  ['Hayır, otobüsle gitmiyorum.','نەخێر، بە پاس ناچم.']
+ ],
+ 'özür dilerim':[
+  ['Özür dilerim, geç kaldım.','ببورە، درەنگ گەیشتم.'],
+  ['Özür dilerim, bu yeri bilmiyorum.','ببورە، ئەم شوێنەم نازانم.'],
+  ['Özür dilerim, tekrar eder misiniz?','ببورە، دووبارەی دەکەنەوە؟'],
+  ['Özür dilerim, yanlış kapıyı çaldım.','ببورە، دەرگای هەڵەم لێدا.'],
+  ['Özür dilerim, sizi beklettim.','ببورە، چاوەڕێم خستیت.']
+ ],
+ 'rica ederim':[
+  ['Teşekkür ederim. Rica ederim.','سوپاس دەکەم. شایەنی نییە.'],
+  ['Yardımın için sağ ol. Rica ederim.','سوپاس بۆ یارمەتیت. شایەنی نییە.'],
+  ['Çok teşekkürler. Rica ederim.','زۆر سوپاس. شایەنی نییە.'],
+  ['Kapıyı tuttuğun için teşekkürler. Rica ederim.','سوپاس کە دەرگاکەت بۆ ڕاگرت. شایەنی نییە.'],
+  ['Ne demek, rica ederim.','هیچ نییە، شایەنی نییە.']
+ ],
+ 'memnun oldum':[
+  ['Merhaba, ben Ece. Memnun oldum.','سڵاو، من ئەجەم. خۆشحاڵ بووم.'],
+  ['Sizinle tanıştığıma memnun oldum.','بە ناسینتان خۆشحاڵ بووم.'],
+  ['Ben de memnun oldum.','منیش خۆشحاڵ بووم.'],
+  ['Yeni öğretmenimizle tanıştım, memnun oldum.','مامۆستای نوێمانم ناسیوە، خۆشحاڵ بووم.'],
+  ['Merhaba, memnun oldum. Adım Can.','سڵاو، خۆشحاڵ بووم. ناوم جانە.']
+ ],
+ 'nasılsınız':[
+  ['Merhaba, nasılsınız?','سڵاو، چۆنن؟'],
+  ['Hocam, bugün nasılsınız?','مامۆستا، ئەمڕۆ چۆنن؟'],
+  ['İyi misiniz, nasılsınız?','باشن، چۆنن؟'],
+  ['Uzun zamandır görüşmedik, nasılsınız?','ماوەیەکی زۆرە یەکترمان نەبینیوە، چۆنن؟'],
+  ['Aileniz nasılsınız?','خێزانەکەتان چۆنن؟']
+ ],
+ 'görüşürüz':[
+  ['Yarın okulda görüşürüz.','سبەی لە قوتابخانە یەکتر دەبینینەوە.'],
+  ['Şimdi gitmeliyim, sonra görüşürüz.','ئێستا دەبێت بڕۆم، دواتر یەکتر دەبینینەوە.'],
+  ['Akşam telefonda görüşürüz.','ئێوارە لە تەلەفۆندا قسە دەکەین.'],
+  ['Hafta sonu görüşürüz, hoşça kal.','کۆتایی هەفتە یەکتر دەبینینەوە، بەخێر بمێنە.'],
+  ['Tamam, yarın görüşürüz.','باشە، سبەی یەکتر دەبینینەوە.']
+ ]
+};
 function renderA1Vocab(filter=''){
  const root=$('vocabCategories');if(!root)return;root.replaceChildren();
  const term=filter.trim().toLocaleLowerCase();
@@ -646,16 +740,9 @@ function renderA1Vocab(filter=''){
   items.forEach(w=>{
    const item=el('article',undefined,'vocab-item');
    item.append(el('b',w[0]),el('div',w[1],'pron'),el('div',w[2],'meaning'),btn('▶ گوێگرتنی وشە',()=>speak(w[0]),'lesson-audio'));
-   const wordExamples=[
-    ['Bugün “'+w[0]+'” kelimesini öğreniyorum.','ئەمڕۆ وشەی «'+w[2]+'» فێر دەبم.'],
-    ['“'+w[0]+'” kelimesini defterime yazıyorum.','وشەی «'+w[2]+'» لە دەفتەرەکەمدا دەنووسم.'],
-    ['“'+w[0]+'” kelimesini yüksek sesle söylüyorum.','وشەی «'+w[2]+'» بە دەنگی بەرز دەڵێم.'],
-    ['“'+w[0]+'” kelimesini bir cümlede kullanıyorum.','وشەی «'+w[2]+'» لە ڕستەیەکدا بەکاردەهێنم.'],
-    ['Öğretmen “'+w[0]+'” kelimesini tekrar ediyor.','مامۆستا وشەی «'+w[2]+'» دووبارە دەکاتەوە.'],
-    ['Artık “'+w[0]+'” kelimesini daha iyi anlıyorum.','ئێستا وشەی «'+w[2]+'» باشتر تێدەگەم.']
-   ];
+   const wordExamples=a1WordExamples[w[0]]||[];
    const exWrap=el('div',undefined,'word-example-list');
-   exWrap.append(el('h4','٦ ڕستە بۆ فێربوونی ئەم وشەیە'));
+   exWrap.append(el('h4',(wordExamples.length||0)+' ڕستەی تایبەت بۆ ئەم وشەیە'));
    wordExamples.forEach((ex,i)=>{
     const tr=ex[0].replace(/[“”]/g,'');
     const pron=turkishToSoraniPronunciation(tr);
@@ -663,7 +750,7 @@ function renderA1Vocab(filter=''){
     row.append(el('b',String(i+1)+'.'),el('div',ex[0],'sentence-tr'),el('div',pron,'pron'),el('div',ex[1],'meaning'),btn('▶ گوێگرتنی ڕستە',()=>speak(tr),'lesson-audio'));
     exWrap.append(row);
    });
-   item.append(exWrap);body.append(item);
+   if(wordExamples.length){item.append(exWrap);}else{item.append(el('p','نموونەی تایبەتی ئەم وشەیە لە قۆناغی داهاتوودا زیاد دەکرێت.','vocab-note'));}body.append(item);
   });
   const examples=el('div',undefined,'vocab-examples');
   examples.append(el('h4','🗣️ ڕستەی بەکارهێنان'));
