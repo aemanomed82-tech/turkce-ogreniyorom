@@ -83,7 +83,7 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 #gamePrompt{direction:ltr;text-align:left;font-size:20px;font-weight:750}
 #writingPrompt{direction:ltr;text-align:left}
 @media(max-width:430px){.level-button{flex:1 1 28%}}
-/* Organized learning section launcher */
+.vocab-category{border:1px solid #e1e8e3;border-radius:15px;overflow:hidden;background:#fff}.vocab-category>button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:right;background:#edf5f0;color:#194e4a;border-radius:0;padding:12px 14px}.vocab-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.vocab-item{background:#f7f8fc;border:1px solid #e7eaf1;border-radius:11px;padding:9px;min-width:0}.vocab-item b{display:block;direction:ltr;text-align:left;color:#30246e;font-size:16px}.vocab-item .pron{color:#93639b;font-size:13px}.vocab-item .meaning{color:#40585a;font-size:14px}.vocab-item button{margin-top:5px;padding:5px 9px;font-size:12px}.vocab-empty{padding:12px;color:#71817e}@media(max-width:420px){.vocab-items{grid-template-columns:1fr 1fr}}\n/* Organized learning section launcher */
 .main-nav{position:sticky;top:0;z-index:20;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:rgba(251,250,246,.96);border-bottom:1px solid #e8e5dc;backdrop-filter:blur(12px)}
 .main-nav a{display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:14px;background:#eaf2ee;color:#175d5a;text-decoration:none;font-size:13px;font-weight:800;border:1px solid #dce9e1}
 .section-launcher{margin:18px 0 22px;padding:17px;border-radius:21px;background:linear-gradient(145deg,#f7faf7,#f5f3ff);border:1px solid #e4e7e2}
@@ -105,7 +105,7 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 <p>ئەم بەشە ڕێگای فێربوونت ڕێک دەخات. لە وانەی یەکەمەوە دەست پێ بکە و بە هێواشی بڕۆ بۆ وانەی دواتر.</p>
 <div class="learning-note"><b>چۆن وانە بخوێنیت؟</b><br>١) سەرەتا ڕوونکردنەوەی سۆرانی بخوێنەوە. ٢) نموونەی تورکی بخوێنەوە. ٣) بە دەنگ بیخوێنەوە. ٤) خۆت بەبێ سەیرکردنی وەڵام تاقی بکەرەوە.</div>
 
-<div class="section-launcher"><h3>🧭 بەشەکانی فێربوون</h3><p class="muted">هەر بابەتێک لێرە هەڵبژێرە؛ هەموویان لە یەک شوێنی ڕێکخراودان.</p><div class="section-grid"><a class="section-tile tile-alphabet" href="#lesson-0"><span>🔤</span><b>ئەلفوبێ</b><small>پیت و دەنگەکان</small></a><a class="section-tile tile-greeting" href="#lesson-1"><span>👋</span><b>سڵاو و گفتوگۆ</b><small>قسەکردنی ڕۆژانە</small></a><a class="section-tile tile-pronoun" href="#lesson-2"><span>🧍</span><b>جێناو</b><small>من، تۆ، ئەو...</small></a><a class="section-tile tile-verb" href="#lesson-3"><span>✍️</span><b>کردار</b><small>کردار و ڕستەسازی</small></a><a class="section-tile tile-time" href="#lesson-4"><span>🔢</span><b>ژمارە و کات</b><small>ژمارە و کاتژمێر</small></a><a class="section-tile tile-market" href="#lesson-5"><span>🛒</span><b>بازاڕ</b><small>کڕین و فرۆشتن</small></a><a class="section-tile tile-direction" href="#lesson-6"><span>📍</span><b>ئاراستە</b><small>شوێن و ڕێگا</small></a><a class="section-tile tile-grammar" href="#lesson-7"><span>📖</span><b>ڕێزمان</b><small>یاساکانی زمانی تورکی</small></a><a class="section-tile tile-plan" href="#daily-plan"><span>🗓️</span><b>پلانی ڕۆژانە</b><small>ڕێکخستنی خوێندن</small></a></div><p id="sectionNotice" class="muted" role="status" aria-live="polite"></p></div><h3 id="daily-plan">🗓️ پلانی هەفتانەی پێشنیارکراو</h3>
+<div class="section-launcher"><h3>🧭 بەشەکانی فێربوون</h3><p class="muted">هەر بابەتێک لێرە هەڵبژێرە؛ هەموویان لە یەک شوێنی ڕێکخراودان.</p><div class="section-grid"><a class="section-tile tile-alphabet" href="#lesson-0"><span>🔤</span><b>ئەلفوبێ</b><small>پیت و دەنگەکان</small></a><a class="section-tile tile-greeting" href="#lesson-1"><span>👋</span><b>سڵاو و گفتوگۆ</b><small>قسەکردنی ڕۆژانە</small></a><a class="section-tile tile-pronoun" href="#lesson-2"><span>🧍</span><b>جێناو</b><small>من، تۆ، ئەو...</small></a><a class="section-tile tile-verb" href="#lesson-3"><span>✍️</span><b>کردار</b><small>کردار و ڕستەسازی</small></a><a class="section-tile tile-time" href="#lesson-4"><span>🔢</span><b>ژمارە و کات</b><small>ژمارە و کاتژمێر</small></a><a class="section-tile tile-market" href="#lesson-5"><span>🛒</span><b>بازاڕ</b><small>کڕین و فرۆشتن</small></a><a class="section-tile tile-direction" href="#lesson-6"><span>📍</span><b>ئاراستە</b><small>شوێن و ڕێگا</small></a><a class="section-tile tile-grammar" href="#lesson-7"><span>📖</span><b>ڕێزمان</b><small>یاساکانی زمانی تورکی</small></a><a class="section-tile tile-plan" href="#daily-plan"><span>🗓️</span><b>پلانی ڕۆژانە</b><small>ڕێکخستنی خوێندن</small></a></div><p id="sectionNotice" class="muted" role="status" aria-live="polite"></p></div><a class="section-tile tile-plan" href="#a1-vocabulary"><span>🗂️</span><b>فەرهەنگ بە پۆل</b><small>وشەی A1 بە بابەت</small></a><section class="panel" id="a1-vocabulary"><h3>🗂️ فەرهەنگی A1 بە پۆل</h3><p class="muted">وشەکان بە بابەت دابەش کراون. هەر ڕۆژ ١٥ وشەی نوێ بە هێواشی فێربە؛ وشەکە، خوێندنەوە و واتای سۆرانی ببینە و گوێی لێ بگرە.</p><input id="vocabSearch" type="search" placeholder="گەڕان بە تورکی یان کوردی..." aria-label="گەڕان لە فەرهەنگ"><div id="vocabCategories" class="lesson-modules"></div></section><h3 id="daily-plan">🗓️ پلانی هەفتانەی پێشنیارکراو</h3>
 <div class="lesson-step"><span class="lesson-number">١</span><div><b>ڕۆژی یەکەم:</b> ئەلفوبێ و دەنگەکان + ١٥ وشەی نوێ.</div></div>
 <div class="lesson-step"><span class="lesson-number">٢</span><div><b>ڕۆژی دووەم:</b> سڵاو، ناساندن و گفتوگۆی کورت.</div></div>
 <div class="lesson-step"><span class="lesson-number">٣</span><div><b>ڕۆژی سێیەم:</b> جێناو و کردارە سەرەتاییەکان.</div></div>
@@ -565,6 +565,35 @@ function renderAdvancedLevel(level){
 document.querySelectorAll('.level-button').forEach(b=>b.addEventListener('click',()=>renderAdvancedLevel(b.dataset.level)));
 renderAdvancedLevel('A1');
 
+/* A1 vocabulary organised by everyday topics. */
+const a1VocabGroups=[
+ {name:'سڵاو و ناساندن',icon:'👋',items:[['merhaba','مەرحەبا','سڵاو'],['günaydın','گونایدِن','بەیانی باش'],['iyi akşamlar','ئیی ئاوشاملار','ئێوارە باش'],['hoşça kal','هۆشچا کال','بەخێر بێیت'],['teşekkürler','تەشەککورلەر','سوپاس'],['lütfen','لوتفەن','تکایە'],['evet','ئەڤەت','بەڵێ'],['hayır','هایِر','نەخێر']]},
+ {name:'خێزان و کەسەکان',icon:'👨‍👩‍👧',items:[['aile','آیلە','خێزان'],['anne','ئەننە','دایک'],['baba','بابا','باوک'],['kardeş','قاردەش','برا/خوشک'],['abla','ئابلا','خوشکی گەورە'],['abi','ئابی','برایی گەورە'],['çocuk','چۆجوق','منداڵ'],['arkadaş','ئارکاداش','هاوڕێ']]},
+ {name:'ماڵ و کەلوپەل',icon:'🏠',items:[['ev','ئەڤ','ماڵ'],['oda','ئۆدا','ژوور'],['kapı','کاپی','دەرگا'],['pencere','پەنجەرە','پەنجەرە'],['masa','ماسا','مێز'],['sandalye','ساندالیە','کورسی'],['yatak','یاتاک','جێخەو'],['anahtar','ئاناختار','کلیل']]},
+ {name:'خواردن و خواردنەوە',icon:'🍎',items:[['su','سو','ئاو'],['ekmek','ئەکمەک','نان'],['süt','سوت','شیر'],['çay','چای','چا'],['kahve','کاهڤە','قاوە'],['elma','ئەڵما','سێو'],['peynir','پەینیر','پەنیر'],['yumurta','یومورتا','هێلکە']]},
+ {name:'قوتابخانە و خوێندن',icon:'🎓',items:[['okul','ئۆکول','قوتابخانە'],['öğretmen','ئۆغرەتمەن','مامۆستا'],['öğrenci','ئۆغرەنجی','خوێندکار'],['kitap','کیتاپ','کتێب'],['defter','دەفتەر','دەفتەر'],['kalem','کالەم','قەڵەم'],['ders','دەرس','وانە'],['soru','سۆرو','پرسیار']]},
+ {name:'بازاڕ و کڕین',icon:'🛒',items:[['para','پارە','پارە'],['fiyat','فییات','نرخ'],['ucuz','ئوجوز','هەرزان'],['pahalı','پاهالی','گران'],['alışveriş','ئالیشڤەریش','کڕین و بازاڕکردن'],['ekmek','ئەکمەک','نان'],['ne kadar','نە قەدار','بە چەند'],['istiyorum','ئیستییۆروم','دەمەوێت']]},
+ {name:'ژمارە و کات',icon:'🕒',items:[['bir','بیر','یەک'],['iki','ئیکی','دوو'],['üç','اوچ','سێ'],['dört','دۆرت','چوار'],['beş','بەش','پێنج'],['bugün','بوگون','ئەمڕۆ'],['yarın','یارِن','سبەی'],['şimdi','شیمدی','ئێستا']]},
+ {name:'شوێن و هاتوچۆ',icon:'📍',items:[['ev','ئەڤ','ماڵ'],['okul','ئۆکول','قوتابخانە'],['yol','یۆل','ڕێگا'],['araba','ئارابا','ئۆتۆمبێل'],['otobüs','ئۆتۆبوس','پاس'],['burada','بورادا','لێرە'],['nerede','نەرەدە','لە کوێ'],['gitmek','گیت مەک','چوون']]}
+];
+function renderA1Vocab(filter=''){
+ const root=$('vocabCategories');if(!root)return;root.replaceChildren();
+ const term=filter.trim().toLocaleLowerCase();
+ let count=0;
+ a1VocabGroups.forEach((group,index)=>{
+  const items=group.items.filter(w=>!term||w.some(v=>v.toLocaleLowerCase().includes(term)));
+  if(!items.length)return;count+=items.length;
+  const section=el('section',undefined,'vocab-category');
+  const toggle=btn(group.icon+' '+group.name+' · '+items.length+' وشە',()=>{body.hidden=!body.hidden;toggle.setAttribute('aria-expanded',String(!body.hidden));},'');
+  toggle.setAttribute('aria-expanded','false');
+  const body=el('div',undefined,'vocab-items');body.hidden=true;
+  items.forEach(w=>{const item=el('article',undefined,'vocab-item');item.append(el('b',w[0]),el('div',w[1],'pron'),el('div',w[2],'meaning'),btn('▶ گوێگرتن',()=>speak(w[0]),'lesson-audio'));body.append(item)});
+  section.append(toggle,body);root.append(section);
+ });
+ if(!count)root.append(el('p','هیچ وشەیەک نەدۆزرایەوە.','vocab-empty'));
+}
+$('vocabSearch').addEventListener('input',e=>renderA1Vocab(e.target.value));
+renderA1Vocab();
 /* Daily practice tools: vocabulary game, writing, notes and review. */
 const gameItems=[['merhaba','سڵاو'],['teşekkürler','سوپاس'],['kitap','کتێب'],['su','ئاو'],['bugün','ئەمڕۆ'],['arkadaş','هاوڕێ'],['öğretmen','مامۆستا'],['ev','ماڵ'],['yardım','یارمەتی'],['güzel','جوان']];
 let gameIndex=0;
