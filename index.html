@@ -135,11 +135,12 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
   <article class="learning-card"><h3>⌨️ وشەی تورکی بنووسە</h3><p class="muted">واتای کوردی ببینە و وشەی تورکی بنووسە.</p><div id="typePrompt" class="lesson-line"></div><input id="typeAnswer" dir="ltr" placeholder="Türkçe kelime"><button type="button" id="typeCheck">پشکنین</button><button type="button" class="alt" id="typeNext">وشەی دواتر</button><p id="typeFeedback" class="lesson-feedback"></p></article>
   <article class="learning-card"><h3>🎧 گوێبگرە و بناسە</h3><p class="muted">دەنگەکە ببیستە و واتاکەی بنووسە.</p><button type="button" id="audioQuizPlay">▶ گوێگرتن</button><input id="audioQuizAnswer" placeholder="واتای سۆرانی"><button type="button" id="audioQuizCheck">پشکنین</button><button type="button" class="alt" id="audioQuizNext">دەنگی دواتر</button><p id="audioQuizFeedback" class="lesson-feedback"></p></article>
   <article class="learning-card"><h3>🌍 وەرگێڕانی کوردی بۆ تورکی</h3><p class="muted">ڕستەی کوردی ببینە و بە تورکی بنووسە.</p><div id="translatePrompt" class="lesson-line"></div><textarea id="translateAnswer" dir="ltr" placeholder="Türkçe cümle"></textarea><button type="button" id="translateCheck">پشکنین</button><button type="button" class="alt" id="translateNext">ڕستەی دواتر</button><p id="translateFeedback" class="lesson-feedback"></p></article>
-  <article class="learning-card"><h3>✍️ ڕاهێنانی نووسین</h3><p class="muted">ڕستەیەکی تورکی لە بیرەوە بنووسە.</p><div id="writingPrompt" class="lesson-line">Bugün hava güzel.</div><textarea id="writingAnswer" placeholder="ڕستەکەت لێرە بنووسە" dir="ltr"></textarea><button type="button" id="writingCheck">پشکنینی نووسین</button><p id="writingFeedback" class="lesson-feedback" aria-live="polite"></p></article>
+  <article class="learning-card"><h3>✍️ ڕاهێنانی نووسین</h3><p class="muted">ڕستەیەکی تورکی لە بیرەوە بنووسە.</p><div id="writingPrompt" class="lesson-line">Bugün hava güzel.</div><textarea id="writingAnswer" placeholder="ڕستەکەت لێرە بنووسە" dir="ltr"></textarea><button type="button" id="writingCheck">پشکنینی نووسین</button><button type="button" class="alt" id="writingNext">بابەتی نووسینی دواتر</button><p id="writingFeedback" class="lesson-feedback" aria-live="polite"></p></article>
   <article class="learning-card"><h3>🗒️ تێبینییەکان</h3><p class="muted">وشە و یاساکانی گرنگت پاشەکەوت بکە.</p><textarea id="studyNotes" placeholder="تێبینییەکانت بنووسە..."></textarea><button type="button" id="saveNotes">پاشەکەوتکردنی تێبینی</button><p id="notesFeedback" class="lesson-feedback" aria-live="polite"></p></article>
   <article class="learning-card"><h3>🔁 دووبارەکردنەوە</h3><p class="muted">وشە بنەڕەتییەکان بە دەنگ دووبارە بکەرەوە.</p><div id="reviewWords"></div><button type="button" id="reviewNext">وشەی دواتر</button></article>
 <article class="learning-card" id="speaking-practice"><h3>🗣️ گفتوگۆی ڕاستەقینەی A1</h3><p class="muted">پرسیاری تورکی بخوێنەوە، بە دەنگ یان نووسین وەڵام بدەرەوە. پاشان نموونەی وەڵامی دروست و واتای سۆرانی ببینە.</p><div id="talkProgress" class="module-progress"></div><div id="talkQuestion" class="lesson-line" dir="ltr"></div><p id="talkMeaning" class="lesson-meaning"></p><button type="button" class="alt" id="talkListen">▶ گوێگرتن لە پرسیار</button><input id="talkAnswer" dir="ltr" placeholder="Türkçe cevap"><div class="actions"><button type="button" id="talkSpeak">🎙️ وەڵامدانەوە بە دەنگ</button><button type="button" id="talkCheck">پشکنینی وەڵام</button><button type="button" class="alt" id="talkNext">پرسیاری دواتر</button></div><p id="talkFeedback" class="lesson-feedback" aria-live="polite"></p><p class="muted">ئەگەر ناسینەوەی دەنگ لە وێبگەڕەکەتدا پشتگیری نەکرا، وەڵامەکەت بە نووسین بنووسە.</p></article>
 <article class="learning-card" id="listening-practice"><h3>🎧 تێگەیشتن لە گوێگرتن</h3><p class="muted">ڕستەکە گوێی لێ بگرە و واتاکەی بە سۆرانی بنووسە.</p><div id="listenProgress" class="module-progress"></div><button type="button" id="listenPlay">▶ گوێگرتن لە ڕستە</button><textarea id="listenAnswer" placeholder="واتای ڕستەکە بە سۆرانی بنووسە"></textarea><button type="button" id="listenCheck">پشکنین</button><button type="button" class="alt" id="listenNext">ڕستەی دواتر</button><p id="listenFeedback" class="lesson-feedback" aria-live="polite"></p></article>
+  <article class="learning-card" id="reading-practice"><h3>📖 خوێندنەوە و تێگەیشتنی A1</h3><p class="muted">دەقێکی کورت بخوێنەوە؛ هەر ڕستەیەک خوێندنەوە و واتای سۆرانی هەیە. پاشان پرسیارەکان وەڵام بدەرەوە.</p><div id="readingProgress" class="module-progress"></div><div id="readingLines"></div><div class="actions"><button type="button" class="alt" id="readingPlay">▶ خوێندنەوەی دەق</button><button type="button" id="readingReveal">پیشاندانی واتای دەق</button><button type="button" class="alt" id="readingNext">دەقی دواتر</button></div><div id="readingQuestions"></div><button type="button" id="readingCheck">پشکنینی تێگەیشتن</button><p id="readingFeedback" class="lesson-feedback" aria-live="polite"></p></article>
  </div>
 </section>
 </section>
@@ -685,10 +686,17 @@ function showGame(){ $('gamePrompt').textContent=gameItems[gameIndex][0];$('game
 $('gameNext').onclick=()=>{gameIndex=(gameIndex+1)%gameItems.length;showGame()};
 $('gameCheck').onclick=()=>{$('gameFeedback').textContent=$('gameAnswer').value.trim()===gameItems[gameIndex][1]?'👏 وەڵامەکەت دروستە!':'وەڵامەکە دروست نییە؛ واتاکە: '+gameItems[gameIndex][1]};
 showGame();
-const writingSamples=[['Bugün hava güzel.','ئەمڕۆ کەشەکە جوانە.'],['Ben Türkçe öğreniyorum.','من زمانی تورکی فێر دەبم.'],['Yarın okula gideceğim.','سبەی دەچمە قوتابخانە.']];
+const writingSamples=[
+ ['Bugün hava güzel.','ئەمڕۆ کەشەکە جوانە.'],['Ben Türkçe öğreniyorum.','من زمانی تورکی فێر دەبم.'],['Yarın okula gideceğim.','سبەی دەچمە قوتابخانە.'],
+ ['Annem mutfakta yemek yapıyor.','دایکم لە چێشتخانە خواردن ئامادە دەکات.'],['Kardeşim kitap okuyor.','برا/خوشکم کتێب دەخوێنێتەوە.'],['Saat sekizde evden çıkıyorum.','کاتژمێر هەشت لە ماڵەوە دەچمە دەرەوە.'],
+ ['Bir bardak su istiyorum.','پەرداخێک ئاو دەمەوێت.'],['Bu gömlek ne kadar?','ئەم کراسە بە چەندە؟'],['Otobüs durağı nerede?','وێستگەی پاس لە کوێیە؟'],
+ ['Hafta sonu ailemle parka gidiyorum.','کۆتایی هەفتە لەگەڵ خێزانەکەم دەچمە پارک.'],['Bugün üç dersim var.','ئەمڕۆ سێ وانەم هەیە.'],['Akşam arkadaşımı arıyorum.','ئێوارە پەیوەندی بە هاوڕێکەمەوە دەکەم.']
+];
 let writingIndex=0;
+function showWriting(){ $('writingPrompt').textContent=writingSamples[writingIndex][0];$('writingAnswer').value='';$('writingFeedback').textContent='';}
 $('writingCheck').onclick=()=>{const norm=s=>s.trim().toLocaleLowerCase('tr-TR').replace(/[.!?]/g,'').replace(/\s+/g,' ');$('writingFeedback').textContent=norm($('writingAnswer').value)===norm(writingSamples[writingIndex][0])?'✓ نووسینەکەت دروستە.':'وەڵامی نموونە: '+writingSamples[writingIndex][0]+' · '+writingSamples[writingIndex][1]};
-$('writingPrompt').textContent=writingSamples[writingIndex][0];
+$('writingNext').onclick=()=>{writingIndex=(writingIndex+1)%writingSamples.length;showWriting()};
+showWriting();
 $('studyNotes').value=localStorage.getItem('turkceStudyNotesV1')||'';
 $('saveNotes').onclick=()=>{localStorage.setItem('turkceStudyNotesV1',$('studyNotes').value);$('notesFeedback').textContent='✓ تێبینییەکانت لەسەر ئەم ئامێرە پاشەکەوت کران.'};
 let reviewIndex=0;
@@ -754,6 +762,49 @@ $('listenPlay').onclick=()=>speak(a1Listening[listenIndex][0]);
 $('listenCheck').onclick=()=>{$('listenFeedback').textContent=$('listenAnswer').value.trim().replace(/\s+/g,' ')===a1Listening[listenIndex][1]?'✓ واتاکەت دروستە.':'واتای ڕستە: '+a1Listening[listenIndex][1]};
 $('listenNext').onclick=()=>{listenIndex=(listenIndex+1)%a1Listening.length;showListening()};
 showListening();
+
+/* Graded A1 reading comprehension with original texts and hand-written Sorani support. */
+const a1ReadingTexts=[
+ {title:'Elif’in bir günü',lines:[
+  ['Benim adım Elif.','بەنیم ئادِم ئەلیف.','ناوم ئەلیفە.'],['On yaşındayım.','ئۆن یاشِندایِم.','دە ساڵمە.'],["Erbil'de yaşıyorum.",'ئەربیلدە یاشییۆروم.','لە هەولێر دەژیم.'],
+  ['Her sabah saat yedide kalkıyorum.','هەر ساباح ساعات یەدیدە قالقییۆروم.','هەموو بەیانییەک کاتژمێر حەوت هەڵدەستم.'],['Kahvaltıda peynir ve zeytin yiyorum.','کاهڤالتیدا پەینیر ڤە زەیتین ییۆروم.','لە نانی بەیانی پەنیر و زەیتوون دەخۆم.'],['Saat sekizde okula gidiyorum.','ساعات سەکیزدە ئۆکولا گیدییۆروم.','کاتژمێر هەشت دەچمە قوتابخانە.']
+ ],questions:[['Elif nerede yaşıyor?','ئەلیف لە کوێ دەژیت؟','لە هەولێر'],['Elif saat kaçta kalkıyor?','ئەلیف کاتژمێر چەند هەڵدەستێت؟','حەوت']]},
+ {title:'Hafta sonu',lines:[
+  ['Bugün cumartesi.','بوگون جومارتەسی.','ئەمڕۆ شەممەیە.'],['Ailemle parka gidiyorum.','آیلەمڵە پارکا گیدییۆروم.','لەگەڵ خێزانەکەم دەچمە پارک.'],['Annem kitap okuyor.','ئەننەم کیتاپ ئۆقویۆر.','دایکم کتێب دەخوێنێتەوە.'],['Babam kahve içiyor.','بابام کاهڤە ئیچییۆر.','باوکم قاوە دەخواتەوە.'],['Ben arkadaşlarımla oynuyorum.','بەن ئارکاداشلارِملا ئۆینییۆروم.','من لەگەڵ هاوڕێکانم یاری دەکەم.']
+ ],questions:[['Bugün hangi gün?','ئەمڕۆ چ ڕۆژێکە؟','شەممە'],['Babası ne içiyor?','باوکی چی دەخواتەوە؟','قاوە']]},
+ {title:'Markette',lines:[
+  ['Annemle markete gidiyorum.','ئەننەملە مارکەتە گیدییۆروم.','لەگەڵ دایکم دەچمە مارکێت.'],['Bir kilo elma alıyoruz.','بیر کیلۆ ئەلما آلییۆروز.','یەک کیلۆ سێو دەکڕین.'],['Bir ekmek ve iki süt alıyoruz.','بیر ئەکمەک ڤە ئیکی سوت آلییۆروز.','نانێک و دوو شیر دەکڕین.'],['Kasada para ödüyoruz.','کاسادا پارا ئۆدویۆروز.','لە سندووقی پارەدان پارە دەدەین.'],['Sonra eve dönüyoruz.','سۆنرا ئەڤە دۆنویۆروز.','پاشان دەگەڕێینەوە ماڵەوە.']
+ ],questions:[['Kaç kilo elma alıyorlar?','چەند کیلۆ سێو دەکڕن؟','یەک کیلۆ'],['Nereye dönüyorlar?','بۆ کوێ دەگەڕێنەوە؟','ماڵەوە']]}
+];
+let readingIndex=0;
+function renderReading(){
+ const story=a1ReadingTexts[readingIndex];
+ $('readingProgress').textContent='دەقی '+(readingIndex+1)+' لە '+a1ReadingTexts.length+' · '+story.title;
+ const lines=$('readingLines');lines.replaceChildren();
+ story.lines.forEach(line=>{
+  const card=el('article',undefined,'lesson-example');
+  card.append(el('div',line[0],'lesson-tr'),el('div',line[1],'lesson-pron'));
+  const meaning=el('p',line[2],'lesson-ku');meaning.hidden=true;meaning.dataset.meaning='true';card.append(meaning);
+  card.append(btn('▶ گوێگرتن',()=>speak(line[0]),'lesson-audio'));lines.append(card);
+ });
+ const qs=$('readingQuestions');qs.replaceChildren();
+ story.questions.forEach((q,i)=>{
+  const card=el('div',undefined,'lesson-practice');
+  card.append(el('p',q[0],'lesson-tr'),el('p',q[1],'lesson-ku'));
+  const input=el('input');input.id='readingAnswer'+i;input.placeholder='وەڵام بە سۆرانی';card.append(input);qs.append(card);
+ });
+ $('readingFeedback').textContent='';
+}
+$('readingPlay').onclick=()=>{const story=a1ReadingTexts[readingIndex];let i=0;const playNext=()=>{if(i>=story.lines.length)return;speak(story.lines[i++][0]);if(i<story.lines.length)setTimeout(playNext,1900)};playNext()};
+$('readingReveal').onclick=()=>document.querySelectorAll('#readingLines [data-meaning="true"]').forEach(x=>x.hidden=false);
+$('readingNext').onclick=()=>{readingIndex=(readingIndex+1)%a1ReadingTexts.length;renderReading()};
+$('readingCheck').onclick=()=>{
+ const story=a1ReadingTexts[readingIndex],norm=s=>s.trim().replace(/[.!؟?،,]/g,'').replace(/\s+/g,'').toLocaleLowerCase();
+ let score=0;
+ story.questions.forEach((q,i)=>{if(norm($('readingAnswer'+i).value)===norm(q[2]))score++});
+ $('readingFeedback').textContent='وەڵامی دروست: '+score+' / '+story.questions.length+' · وەڵامەکان: '+story.questions.map(q=>q[2]).join('، ');
+};
+renderReading();
 
 /* End A1 games. */
 /* A shared Turkish audio control for every Turkish learning item, including dynamically rendered story content. */
