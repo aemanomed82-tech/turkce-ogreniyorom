@@ -121,7 +121,7 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
  <div class="level-buttons"><button type="button" class="level-button active" data-level="A1">A1 · ئاستی ئێستا</button></div>
  <p id="levelNotice" class="muted" aria-live="polite">ئاستی A1 هەڵبژێردراوە؛ ئاستەکانی دواتر ئێستا نیشان نادرێن.</p>
 </div>
-<div class="full-course-intro"><h3>📚 وانەی تەواوی A1 ـ لە سفرەوە</h3><p>هەر وانەیەک بکەرەوە. ڕوونکردنەوە، وشە، نموونە، دەنگی تورکی و ڕاهێنان هەمووی لە خودی ئەپەکەدایە. بۆ گوێگرتن دوگمەی ▶ دابگرە.</p><div class="course-tip">هەموو ٨ وانەکە کراوەن؛ پێویست ناکات وانەی پێشوو تەواو بکەیت. لە کارتی هەر بابەتێک کلیک بکە بۆ کردنەوەی ناوەڕۆکەکە. پلانی ڕۆژانەش لە کارتی خۆیدا دەکرێتەوە.</div><div id="courseProgress" class="module-progress" aria-live="polite"></div></div><div id="lessonModules" class="lesson-modules"></div>
+<div class="full-course-intro"><h3>📚 وانەی تەواوی A1 ـ لە سفرەوە</h3><p>هەر وانەیەک بکەرەوە. ڕوونکردنەوە، وشە، نموونە، دەنگی تورکی و ڕاهێنان هەمووی لە خودی ئەپەکەدایە. بۆ گوێگرتن دوگمەی ▶ دابگرە.</p><div class="course-tip">هەموو ١٦ وانەکە کراوەن؛ هەر وانەیەک بە تەنها بکەرەوە و دەتوانیت بە ئازادی هەڵیبژێریت. لە کارتی هەر بابەتێک کلیک بکە بۆ کردنەوەی ناوەڕۆکەکە. پلانی ڕۆژانەش لە کارتی خۆیدا دەکرێتەوە.</div><div id="courseProgress" class="module-progress" aria-live="polite"></div></div><div id="lessonModules" class="lesson-modules"></div>
 <div id="advancedCourse" hidden>
  <div class="full-course-intro"><h3 id="advancedTitle">📚 وانەکان</h3><p id="advancedDescription">وانەکان هەموویان کراوەن؛ نموونە، خوێندنەوە، واتای سۆرانی و ڕاهێنان لە هەر وانەیەکدا هەیە.</p><p id="advancedProgress" class="module-progress"></p></div>
  <div id="advancedModules" class="lesson-modules"></div>
@@ -417,6 +417,24 @@ const beginnerLessons=[
 ];
 const COURSE_PROGRESS_KEY='turkceCourseProgressV1';
 function readCourseProgress(){try{const p=JSON.parse(localStorage.getItem(COURSE_PROGRESS_KEY)||'{}');return p&&Array.isArray(p.completed)?p:{completed:[]}}catch(e){return {completed:[]}}}
+function showBeginnerLesson(index){
+ const root=$('lessonModules');if(!root)return;
+ const cards=[...root.querySelectorAll('.module-card')];
+ cards.forEach((card,i)=>{card.hidden=i!==index;});
+ let back=$('lessonListBack');
+ if(!back){back=btn('← گەڕانەوە بۆ هەموو وانەکان',showBeginnerLessonList,'alt');back.id='lessonListBack';back.style.cssText='width:100%;margin:10px 0';root.parentNode.insertBefore(back,root);}
+ back.hidden=false;
+ const target=cards[index];if(!target)return;
+ const body=target.querySelector('.module-body'),head=target.querySelector('.module-head');
+ if(body&&body.hidden&&head)head.click();
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function showBeginnerLessonList(){
+ const root=$('lessonModules');if(!root)return;
+ root.querySelectorAll('.module-card').forEach(card=>card.hidden=false);
+ const back=$('lessonListBack');if(back)back.hidden=true;
+ $('learning-center')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function renderBeginnerLessons(){
  const root=$('lessonModules');
  if(!root)return;
@@ -488,12 +506,10 @@ function renderBeginnerLessons(){
    body.append(practice);
    const next=el('div',undefined,'lesson-next');
    if(i>0)next.append(btn('← وانەی پێشوو',()=>{
-    root.children[i-1].querySelector('.module-head').click();
-    root.children[i-1].scrollIntoView({behavior:'smooth',block:'start'});
+    showBeginnerLesson(i-1);
    },'alt'));
    if(i<beginnerLessons.length-1)next.append(btn('وانەی دواتر →',()=>{
-    root.children[i+1].querySelector('.module-head').click();
-    root.children[i+1].scrollIntoView({behavior:'smooth',block:'start'});
+    showBeginnerLesson(i+1);
    },''));
    body.append(next);
   });
@@ -513,11 +529,8 @@ document.querySelector('.section-grid')?.addEventListener('click',event=>{
     const target=document.querySelector(href);
     if(!target){if(notice)notice.textContent='ئەم وانەیە هێشتا ناوەڕۆکی نییە.';return;}
     const index=Number(target.id.replace('lesson-',''));
-    const body=target.querySelector('.module-body');
-    const head=target.querySelector('.module-head');
-    if(body&&body.hidden&&head)head.click();
-    if(notice)notice.textContent='✓ وانەی '+(index+1)+' لە ناو ئەپەکە کرایەوە؛ ناوەڕۆک، نموونە، وشە و ڕاهێرانەکەی لێرە دەبینیت.';
-    target.scrollIntoView({behavior:'smooth',block:'start'});
+    showBeginnerLesson(index);
+    if(notice)notice.textContent='✓ وانەی '+(index+1)+' بەشی تایبەتی خۆی کرایەوە؛ تەنها ناوەڕۆکی ئەم وانەیە دەبینیت.';
   }else if(href==='#daily-plan'){
     if(notice)notice.textContent='✓ پلانی ڕۆژانە لە خوارەوەی ئەم بەشەدا هەیە.';
     document.querySelector('#daily-plan')?.scrollIntoView({behavior:'smooth',block:'start'});
