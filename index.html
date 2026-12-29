@@ -95,7 +95,7 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 <p>ئەم بەشە ڕێگای فێربوونت ڕێک دەخات. لە وانەی یەکەمەوە دەست پێ بکە و بە هێواشی بڕۆ بۆ وانەی دواتر.</p>
 <div class="learning-note"><b>چۆن وانە بخوێنیت؟</b><br>١) سەرەتا ڕوونکردنەوەی سۆرانی بخوێنەوە. ٢) نموونەی تورکی بخوێنەوە. ٣) بە دەنگ بیخوێنەوە. ٤) خۆت بەبێ سەیرکردنی وەڵام تاقی بکەرەوە.</div>
 
-<div class="section-launcher"><h3>🧭 بەشەکانی فێربوون</h3><p class="muted">هەر بابەتێک لێرە هەڵبژێرە؛ هەموویان لە یەک شوێنی ڕێکخراودان.</p><div class="section-grid"><a class="section-tile tile-alphabet" href="#lesson-0"><span>🔤</span><b>ئەلفوبێ</b><small>پیت و دەنگەکان</small></a><a class="section-tile tile-greeting" href="#lesson-1"><span>👋</span><b>سڵاو و گفتوگۆ</b><small>قسەکردنی ڕۆژانە</small></a><a class="section-tile tile-pronoun" href="#lesson-2"><span>🧍</span><b>جێناو</b><small>من، تۆ، ئەو...</small></a><a class="section-tile tile-verb" href="#lesson-3"><span>✍️</span><b>کردار</b><small>کردار و ڕستەسازی</small></a><a class="section-tile tile-time" href="#lesson-4"><span>🔢</span><b>ژمارە و کات</b><small>ژمارە و کاتژمێر</small></a><a class="section-tile tile-market" href="#lesson-5"><span>🛒</span><b>بازاڕ</b><small>کڕین و فرۆشتن</small></a><a class="section-tile tile-direction" href="#lesson-6"><span>📍</span><b>ئاراستە</b><small>شوێن و ڕێگا</small></a><a class="section-tile tile-grammar" href="#lesson-7"><span>📖</span><b>ڕێزمان</b><small>یاساکانی زمانی تورکی</small></a><a class="section-tile tile-plan" href="#daily-plan"><span>🗓️</span><b>پلانی ڕۆژانە</b><small>ڕێکخستنی خوێندن</small></a></div></div><h3 id="daily-plan">🗓️ پلانی هەفتانەی پێشنیارکراو</h3>
+<div class="section-launcher"><h3>🧭 بەشەکانی فێربوون</h3><p class="muted">هەر بابەتێک لێرە هەڵبژێرە؛ هەموویان لە یەک شوێنی ڕێکخراودان.</p><div class="section-grid"><a class="section-tile tile-alphabet" href="#lesson-0"><span>🔤</span><b>ئەلفوبێ</b><small>پیت و دەنگەکان</small></a><a class="section-tile tile-greeting" href="#lesson-1"><span>👋</span><b>سڵاو و گفتوگۆ</b><small>قسەکردنی ڕۆژانە</small></a><a class="section-tile tile-pronoun" href="#lesson-2"><span>🧍</span><b>جێناو</b><small>من، تۆ، ئەو...</small></a><a class="section-tile tile-verb" href="#lesson-3"><span>✍️</span><b>کردار</b><small>کردار و ڕستەسازی</small></a><a class="section-tile tile-time" href="#lesson-4"><span>🔢</span><b>ژمارە و کات</b><small>ژمارە و کاتژمێر</small></a><a class="section-tile tile-market" href="#lesson-5"><span>🛒</span><b>بازاڕ</b><small>کڕین و فرۆشتن</small></a><a class="section-tile tile-direction" href="#lesson-6"><span>📍</span><b>ئاراستە</b><small>شوێن و ڕێگا</small></a><a class="section-tile tile-grammar" href="#lesson-7"><span>📖</span><b>ڕێزمان</b><small>یاساکانی زمانی تورکی</small></a><a class="section-tile tile-plan" href="#daily-plan"><span>🗓️</span><b>پلانی ڕۆژانە</b><small>ڕێکخستنی خوێندن</small></a></div><p id="sectionNotice" class="muted" role="status" aria-live="polite"></p></div><h3 id="daily-plan">🗓️ پلانی هەفتانەی پێشنیارکراو</h3>
 <div class="lesson-step"><span class="lesson-number">١</span><div><b>ڕۆژی یەکەم:</b> ئەلفوبێ و دەنگەکان + ١٥ وشەی نوێ.</div></div>
 <div class="lesson-step"><span class="lesson-number">٢</span><div><b>ڕۆژی دووەم:</b> سڵاو، ناساندن و گفتوگۆی کورت.</div></div>
 <div class="lesson-step"><span class="lesson-number">٣</span><div><b>ڕۆژی سێیەم:</b> جێناو و کردارە سەرەتاییەکان.</div></div>
@@ -451,6 +451,18 @@ document.querySelectorAll('.section-tile[href^="#lesson-"]').forEach(tile=>{
     event.preventDefault();
     const target=document.querySelector(tile.getAttribute('href'));
     if(!target)return;
+    const index=Number(target.id.replace('lesson-',''));
+    const done=readCourseProgress().completed;
+    const notice=$('sectionNotice');
+    if(index>0&&!done.includes(index-1)){
+      const previous=beginnerLessons[index-1];
+      if(notice)notice.textContent='🔒 ئەم وانەیە هێشتا قوفڵە. سەرەتا وانەی پێشوو تەواو بکە: '+previous.title;
+      const progress=$('courseProgress');
+      if(progress)progress.textContent='بۆ کردنەوەی ئەم بەشە، وانەی '+index+' تەواو بکە و وەڵامی ڕاهێنانەکەی بە دروستی بدەوە.';
+      if(progress)progress.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    if(notice)notice.textContent='وانەی '+(index+1)+' کراوەتەوە. سەرەتا ڕوونکردنەوە و نموونەکان بخوێنەوە.';
     const body=target.querySelector('.module-body');
     if(body&&body.hidden)target.querySelector('.module-head').click();
     target.scrollIntoView({behavior:'smooth',block:'start'});
