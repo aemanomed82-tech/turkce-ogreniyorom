@@ -128,6 +128,11 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
  <h3>🎮 یاری و ڕاهێنانی زیاتر</h3>
  <div class="learning-grid">
   <article class="learning-card"><h3>🎯 یاریی وشە</h3><p class="muted">واتای وشەی تورکی بناسە.</p><div id="gamePrompt" class="lesson-line">بۆ دەستپێکردن دوگمەکە دابگرە.</div><input id="gameAnswer" placeholder="واتای سۆرانی بنووسە"><button type="button" id="gameCheck">پشکنین</button><button type="button" class="alt" id="gameNext">وشەی دواتر</button><p id="gameFeedback" class="lesson-feedback" aria-live="polite"></p></article>
+  <article class="learning-card"><h3>🧠 وشەکە لەبیر بهێنەوە</h3><p class="muted">واتای وشەکە بەبێ بینینی وەڵام بنووسە.</p><div id="recallPrompt" class="lesson-line"></div><input id="recallAnswer" placeholder="واتای سۆرانی"><button type="button" id="recallCheck">پشکنین</button><button type="button" class="alt" id="recallReveal">پیشاندانی وەڵام</button><p id="recallFeedback" class="lesson-feedback"></p></article>
+  <article class="learning-card"><h3>🧩 بۆشایی ڕستە پڕ بکەرەوە</h3><p class="muted">وشەی ونبوو بدۆزەرەوە.</p><div id="blankPrompt" class="lesson-line"></div><input id="blankAnswer" placeholder="وشەی ونبوو"><button type="button" id="blankCheck">پشکنین</button><button type="button" class="alt" id="blankNext">ڕستەی دواتر</button><p id="blankFeedback" class="lesson-feedback"></p></article>
+  <article class="learning-card"><h3>⌨️ وشەی تورکی بنووسە</h3><p class="muted">واتای کوردی ببینە و وشەی تورکی بنووسە.</p><div id="typePrompt" class="lesson-line"></div><input id="typeAnswer" dir="ltr" placeholder="Türkçe kelime"><button type="button" id="typeCheck">پشکنین</button><button type="button" class="alt" id="typeNext">وشەی دواتر</button><p id="typeFeedback" class="lesson-feedback"></p></article>
+  <article class="learning-card"><h3>🎧 گوێبگرە و بناسە</h3><p class="muted">دەنگەکە ببیستە و واتاکەی بنووسە.</p><button type="button" id="audioQuizPlay">▶ گوێگرتن</button><input id="audioQuizAnswer" placeholder="واتای سۆرانی"><button type="button" id="audioQuizCheck">پشکنین</button><button type="button" class="alt" id="audioQuizNext">دەنگی دواتر</button><p id="audioQuizFeedback" class="lesson-feedback"></p></article>
+  <article class="learning-card"><h3>🌍 وەرگێڕانی کوردی بۆ تورکی</h3><p class="muted">ڕستەی کوردی ببینە و بە تورکی بنووسە.</p><div id="translatePrompt" class="lesson-line"></div><textarea id="translateAnswer" dir="ltr" placeholder="Türkçe cümle"></textarea><button type="button" id="translateCheck">پشکنین</button><button type="button" class="alt" id="translateNext">ڕستەی دواتر</button><p id="translateFeedback" class="lesson-feedback"></p></article>
   <article class="learning-card"><h3>✍️ ڕاهێنانی نووسین</h3><p class="muted">ڕستەیەکی تورکی لە بیرەوە بنووسە.</p><div id="writingPrompt" class="lesson-line">Bugün hava güzel.</div><textarea id="writingAnswer" placeholder="ڕستەکەت لێرە بنووسە" dir="ltr"></textarea><button type="button" id="writingCheck">پشکنینی نووسین</button><p id="writingFeedback" class="lesson-feedback" aria-live="polite"></p></article>
   <article class="learning-card"><h3>🗒️ تێبینییەکان</h3><p class="muted">وشە و یاساکانی گرنگت پاشەکەوت بکە.</p><textarea id="studyNotes" placeholder="تێبینییەکانت بنووسە..."></textarea><button type="button" id="saveNotes">پاشەکەوتکردنی تێبینی</button><p id="notesFeedback" class="lesson-feedback" aria-live="polite"></p></article>
   <article class="learning-card"><h3>🔁 دووبارەکردنەوە</h3><p class="muted">وشە بنەڕەتییەکان بە دەنگ دووبارە بکەرەوە.</p><div id="reviewWords"></div><button type="button" id="reviewNext">وشەی دواتر</button></article>
@@ -574,7 +579,10 @@ const a1VocabGroups=[
  {name:'قوتابخانە و خوێندن',icon:'🎓',items:[['okul','ئۆکول','قوتابخانە'],['öğretmen','ئۆغرەتمەن','مامۆستا'],['öğrenci','ئۆغرەنجی','خوێندکار'],['kitap','کیتاپ','کتێب'],['defter','دەفتەر','دەفتەر'],['kalem','کالەم','قەڵەم'],['ders','دەرس','وانە'],['soru','سۆرو','پرسیار']]},
  {name:'بازاڕ و کڕین',icon:'🛒',items:[['para','پارە','پارە'],['fiyat','فییات','نرخ'],['ucuz','ئوجوز','هەرزان'],['pahalı','پاهالی','گران'],['alışveriş','ئالیشڤەریش','کڕین و بازاڕکردن'],['ekmek','ئەکمەک','نان'],['ne kadar','نە قەدار','بە چەند'],['istiyorum','ئیستییۆروم','دەمەوێت']]},
  {name:'ژمارە و کات',icon:'🕒',items:[['bir','بیر','یەک'],['iki','ئیکی','دوو'],['üç','اوچ','سێ'],['dört','دۆرت','چوار'],['beş','بەش','پێنج'],['bugün','بوگون','ئەمڕۆ'],['yarın','یارِن','سبەی'],['şimdi','شیمدی','ئێستا']]},
- {name:'شوێن و هاتوچۆ',icon:'📍',items:[['ev','ئەڤ','ماڵ'],['okul','ئۆکول','قوتابخانە'],['yol','یۆل','ڕێگا'],['araba','ئارابا','ئۆتۆمبێل'],['otobüs','ئۆتۆبوس','پاس'],['burada','بورادا','لێرە'],['nerede','نەرەدە','لە کوێ'],['gitmek','گیت مەک','چوون']]}
+ {name:'شوێن و هاتوچۆ',icon:'📍',items:[['yol','یۆل','ڕێگا'],['araba','ئارابا','ئۆتۆمبێل'],['otobüs','ئۆتۆبوس','پاس'],['burada','بورادا','لێرە'],['nerede','نەرەدە','لە کوێ'],['gitmek','گیت مەک','چوون']]},
+ {name:'جل و بەرگ',icon:'👕',items:[['gömlek','گۆملەک','کراس'],['pantolon','پانتۆلۆن','پانتۆڵ'],['elbise','ئەلبیسە','جل'],['ayakkabı','ئایاققابی','پێڵاو'],['ceket','جەکەت','چاکەت'],['şapka','شاپکا','کڵاو'],['çorap','چۆراپ','گۆرەوی'],['etek','ئەتیەک','تەنوورە']]},
+ {name:'پیشە و کار',icon:'💼',items:[['doktor','دۆکتۆر','پزیشک'],['mühendis','موهەندیس','ئەندازیار'],['öğretmen','ئۆغرەتمەن','مامۆستا'],['polis','پۆلیس','پۆلیس'],['şoför','شۆفۆر','شۆفێر'],['aşçı','ئاشچی','چێشتلێنەر'],['iş','ئیش','کار'],['ofis','ئۆفیس','نووسینگە']]},
+ {name:'کەشوهەوا و سروشت',icon:'🌦️',items:[['hava','هاڤا','کەشوهەوا'],['güneş','گونەش','خۆر'],['yağmur','یاغمور','باران'],['kar','کار','بەفر'],['rüzgâr','رووزگار','با'],['sıcak','سِجاک','گەرم'],['soğuk','سۆئوک','سارد'],['ağaç','ئاغاچ','دار']]}
 ];
 function renderA1Vocab(filter=''){
  const root=$('vocabCategories');if(!root)return;root.replaceChildren();
@@ -611,6 +619,34 @@ let reviewIndex=0;
 function showReview(){const w=gameItems[reviewIndex];$('reviewWords').replaceChildren(el('div',w[0],'lesson-line'),el('p','واتا: '+w[1],'lesson-ku'),btn('▶ گوێگرتن',()=>speak(w[0]),'lesson-audio'))}
 $('reviewNext').onclick=()=>{reviewIndex=(reviewIndex+1)%gameItems.length;showReview()};
 showReview();
+
+/* Five beginner A1 game modes: recall, fill the blank, Turkish spelling, listening recognition and Kurdish-to-Turkish translation. */
+const a1GameWords=[['merhaba','مەرحەبا','سڵاو'],['kitap','کیتاپ','کتێب'],['su','سو','ئاو'],['ev','ئەڤ','ماڵ'],['elma','ئەڵما','سێو'],['okul','ئۆکول','قوتابخانە'],['anne','ئەننە','دایک'],['araba','ئارابا','ئۆتۆمبێل'],['güneş','گونەش','خۆر'],['doktor','دۆکتۆر','پزیشک']];
+let recallIndex=0,blankIndex=0,typeIndex=0,audioQuizIndex=0,translateIndex=0;
+const a1Blanks=[['Ben ___ içiyorum.','su','من ئاو دەخۆمەوە.'],['Bu bir ___.','kitap','ئەمە کتێبێکە.'],['Annem ___ gidiyor.','okula','دایکم دەچێتە قوتابخانە.'],['___ çok güzel.','hava','کەشوهەوا زۆر جوانە.']];
+const a1Translations=[['من زمانی تورکی فێر دەبم.','Ben Türkçe öğreniyorum.'],['ئەمە کتێبێکە.','Bu bir kitap.'],['ئەمڕۆ دەچمە قوتابخانە.','Bugün okula gidiyorum.'],['ئاو دەمەوێت.','Su istiyorum.']];
+const normTR=v=>v.trim().toLocaleLowerCase('tr-TR').replace(/[.!?]/g,'').replace(/\s+/g,' ');
+const normKU=v=>v.trim().replace(/[.!؟]/g,'').replace(/\s+/g,' ');
+function setGameText(id,value){const n=$(id);if(n)n.textContent=value}
+function showRecall(){setGameText('recallPrompt',a1GameWords[recallIndex][0]);$('recallAnswer').value='';setGameText('recallFeedback','')}
+$('recallCheck').onclick=()=>setGameText('recallFeedback',normKU($('recallAnswer').value)===a1GameWords[recallIndex][2]?'👏 وەڵامەکەت دروستە.':'هەوڵێکی تر بدە.');
+$('recallReveal').onclick=()=>setGameText('recallFeedback',a1GameWords[recallIndex][2]+' · '+a1GameWords[recallIndex][1]);
+$('recallPrompt').onclick=()=>{recallIndex=(recallIndex+1)%a1GameWords.length;showRecall()};
+showRecall();
+function showBlank(){const q=a1Blanks[blankIndex];setGameText('blankPrompt',q[0]+'\n'+q[2]);$('blankAnswer').value='';setGameText('blankFeedback','')}
+$('blankCheck').onclick=()=>setGameText('blankFeedback',normTR($('blankAnswer').value)===normTR(a1Blanks[blankIndex][1])?'✓ دروستە!':'وەڵامی ڕاست: '+a1Blanks[blankIndex][1]);
+$('blankNext').onclick=()=>{blankIndex=(blankIndex+1)%a1Blanks.length;showBlank()};showBlank();
+function showType(){setGameText('typePrompt',a1GameWords[typeIndex][2]);$('typeAnswer').value='';setGameText('typeFeedback','')}
+$('typeCheck').onclick=()=>setGameText('typeFeedback',normTR($('typeAnswer').value)===normTR(a1GameWords[typeIndex][0])?'✓ نووسینەکەت دروستە.':'وەڵامی ڕاست: '+a1GameWords[typeIndex][0]);
+$('typeNext').onclick=()=>{typeIndex=(typeIndex+1)%a1GameWords.length;showType()};showType();
+function showAudioQuiz(){ $('audioQuizAnswer').value='';setGameText('audioQuizFeedback','')}
+$('audioQuizPlay').onclick=()=>speak(a1GameWords[audioQuizIndex][0]);
+$('audioQuizCheck').onclick=()=>setGameText('audioQuizFeedback',normKU($('audioQuizAnswer').value)===a1GameWords[audioQuizIndex][2]?'👏 دەنگەکەت بە دروستی ناسیوە.':'وەڵام: '+a1GameWords[audioQuizIndex][2]);
+$('audioQuizNext').onclick=()=>{audioQuizIndex=(audioQuizIndex+1)%a1GameWords.length;showAudioQuiz()};showAudioQuiz();
+function showTranslate(){setGameText('translatePrompt',a1Translations[translateIndex][0]);$('translateAnswer').value='';setGameText('translateFeedback','')}
+$('translateCheck').onclick=()=>setGameText('translateFeedback',normTR($('translateAnswer').value)===normTR(a1Translations[translateIndex][1])?'✓ وەرگێڕانەکەت دروستە.':'وەڵامی نموونە: '+a1Translations[translateIndex][1]);
+$('translateNext').onclick=()=>{translateIndex=(translateIndex+1)%a1Translations.length;showTranslate()};showTranslate();
+/* End A1 games. */
 /* A shared Turkish audio control for every Turkish learning item, including dynamically rendered story content. */
 function addAudioControls(scope=document){
   const selectors='.lesson-line,.lesson-tr,.lesson-word b,.letter-chip,#tr,.tr[lang="tr"],.tr';
