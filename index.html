@@ -138,6 +138,8 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
   <article class="learning-card"><h3>✍️ ڕاهێنانی نووسین</h3><p class="muted">ڕستەیەکی تورکی لە بیرەوە بنووسە.</p><div id="writingPrompt" class="lesson-line">Bugün hava güzel.</div><textarea id="writingAnswer" placeholder="ڕستەکەت لێرە بنووسە" dir="ltr"></textarea><button type="button" id="writingCheck">پشکنینی نووسین</button><p id="writingFeedback" class="lesson-feedback" aria-live="polite"></p></article>
   <article class="learning-card"><h3>🗒️ تێبینییەکان</h3><p class="muted">وشە و یاساکانی گرنگت پاشەکەوت بکە.</p><textarea id="studyNotes" placeholder="تێبینییەکانت بنووسە..."></textarea><button type="button" id="saveNotes">پاشەکەوتکردنی تێبینی</button><p id="notesFeedback" class="lesson-feedback" aria-live="polite"></p></article>
   <article class="learning-card"><h3>🔁 دووبارەکردنەوە</h3><p class="muted">وشە بنەڕەتییەکان بە دەنگ دووبارە بکەرەوە.</p><div id="reviewWords"></div><button type="button" id="reviewNext">وشەی دواتر</button></article>
+<article class="learning-card" id="speaking-practice"><h3>🗣️ گفتوگۆی ڕاستەقینەی A1</h3><p class="muted">پرسیاری تورکی بخوێنەوە، بە دەنگ یان نووسین وەڵام بدەرەوە. پاشان نموونەی وەڵامی دروست و واتای سۆرانی ببینە.</p><div id="talkProgress" class="module-progress"></div><div id="talkQuestion" class="lesson-line" dir="ltr"></div><p id="talkMeaning" class="lesson-meaning"></p><button type="button" class="alt" id="talkListen">▶ گوێگرتن لە پرسیار</button><input id="talkAnswer" dir="ltr" placeholder="Türkçe cevap"><div class="actions"><button type="button" id="talkSpeak">🎙️ وەڵامدانەوە بە دەنگ</button><button type="button" id="talkCheck">پشکنینی وەڵام</button><button type="button" class="alt" id="talkNext">پرسیاری دواتر</button></div><p id="talkFeedback" class="lesson-feedback" aria-live="polite"></p><p class="muted">ئەگەر ناسینەوەی دەنگ لە وێبگەڕەکەتدا پشتگیری نەکرا، وەڵامەکەت بە نووسین بنووسە.</p></article>
+<article class="learning-card" id="listening-practice"><h3>🎧 تێگەیشتن لە گوێگرتن</h3><p class="muted">ڕستەکە گوێی لێ بگرە و واتاکەی بە سۆرانی بنووسە.</p><div id="listenProgress" class="module-progress"></div><button type="button" id="listenPlay">▶ گوێگرتن لە ڕستە</button><textarea id="listenAnswer" placeholder="واتای ڕستەکە بە سۆرانی بنووسە"></textarea><button type="button" id="listenCheck">پشکنین</button><button type="button" class="alt" id="listenNext">ڕستەی دواتر</button><p id="listenFeedback" class="lesson-feedback" aria-live="polite"></p></article>
  </div>
 </section>
 </section>
@@ -686,6 +688,39 @@ $('audioQuizNext').onclick=()=>{audioQuizIndex=(audioQuizIndex+1)%a1GameWords.le
 function showTranslate(){setGameText('translatePrompt',a1Translations[translateIndex][0]);$('translateAnswer').value='';setGameText('translateFeedback','')}
 $('translateCheck').onclick=()=>setGameText('translateFeedback',normTR($('translateAnswer').value)===normTR(a1Translations[translateIndex][1])?'✓ وەرگێڕانەکەت دروستە.':'وەڵامی نموونە: '+a1Translations[translateIndex][1]);
 $('translateNext').onclick=()=>{translateIndex=(translateIndex+1)%a1Translations.length;showTranslate()};showTranslate();
+
+/* A1 practical speaking and listening practice with typed fallback. */
+const a1Talk=[
+ {q:'Merhaba! Adın ne?',qm:'سڵاو! ناوت چییە؟',a:'Merhaba, benim adım Ali.',am:'سڵاو، ناوم عەلییە.'},
+ {q:'Nerelisin?',qm:'خەڵکی کوێیت؟',a:'Ben Erbilliyim.',am:'من خەڵکی هەولێرم.'},
+ {q:'Nasılsın?',qm:'چۆنی؟',a:'İyiyim, teşekkür ederim.',am:'باشم، سوپاس.'},
+ {q:'Ne yapmak istiyorsun?',qm:'دەتەوێت چی بکەیت؟',a:'Türkçe öğrenmek istiyorum.',am:'دەمەوێت زمانی تورکی فێر ببم.'},
+ {q:'Bir bardak su ister misin?',qm:'پەرداخێک ئاو دەوێت؟',a:'Evet, lütfen.',am:'بەڵێ، تکایە.'},
+ {q:'Saat kaç?',qm:'کاتژمێر چەندە؟',a:'Saat üç.',am:'کاتژمێر سێیە.'},
+ {q:'Yarın okula gidiyor musun?',qm:'سبەی دەچیتە قوتابخانە؟',a:'Evet, okula gidiyorum.',am:'بەڵێ، دەچمە قوتابخانە.'}
+];
+let talkIndex=0;
+function showTalk(){const t=a1Talk[talkIndex];$('talkProgress').textContent='گفتوگۆ '+(talkIndex+1)+' لە '+a1Talk.length;$('talkQuestion').textContent=t.q;$('talkMeaning').textContent=t.qm;$('talkAnswer').value='';$('talkFeedback').textContent='';}
+$('talkListen').onclick=()=>speak(a1Talk[talkIndex].q);
+$('talkCheck').onclick=()=>{const norm=s=>s.trim().toLocaleLowerCase('tr-TR').replace(/[.!?]/g,'').replace(/\s+/g,' ');const given=norm($('talkAnswer').value),expected=norm(a1Talk[talkIndex].a);$('talkFeedback').textContent=(given===expected?'✓ وەڵامەکەت دروستە. ':'هەوڵێکی تر بدە. ')+'نموونە: '+a1Talk[talkIndex].a+' · '+a1Talk[talkIndex].am;};
+$('talkNext').onclick=()=>{talkIndex=(talkIndex+1)%a1Talk.length;showTalk()};
+$('talkSpeak').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('talkFeedback').textContent='ناسینەوەی دەنگ لەم وێبگەڕەدا بەردەست نییە؛ تکایە وەڵامەکەت بنووسە.';return;}const rec=new SR();rec.lang='tr-TR';rec.interimResults=false;rec.maxAlternatives=1;$('talkFeedback').textContent='گوێ دەگرم... بە تورکی قسە بکە.';rec.onresult=e=>{$('talkAnswer').value=e.results[0][0].transcript;$('talkFeedback').textContent='وەڵامی دەنگی تۆ: '+e.results[0][0].transcript};rec.onerror=()=>{$('talkFeedback').textContent='دەنگەکەت نەناسرا؛ دەتوانیت وەڵامەکەت بنووسیت.'};rec.start();};
+showTalk();
+const a1Listening=[
+ ['Ben her sabah çay içiyorum.','من هەموو بەیانییەک چا دەخۆمەوە.'],
+ ['Kardeşim bugün okula gidiyor.','برا/خوشکم ئەمڕۆ دەچێتە قوتابخانە.'],
+ ['Annem mutfakta yemek yapıyor.','دایکم لە چێشتخانە خواردن ئامادە دەکات.'],
+ ['Bu kitap çok güzel.','ئەم کتێبە زۆر جوانە.'],
+ ['Otobüs durağı evimizin yanında.','وێستگەی پاس لە تەنیشت ماڵەکەمانە.'],
+ ['Yarın pazardan elma alacağım.','سبەی لە بازاڕ سێو دەکڕم.']
+];
+let listenIndex=0;
+function showListening(){$('listenProgress').textContent='ڕستە '+(listenIndex+1)+' لە '+a1Listening.length;$('listenAnswer').value='';$('listenFeedback').textContent='';}
+$('listenPlay').onclick=()=>speak(a1Listening[listenIndex][0]);
+$('listenCheck').onclick=()=>{$('listenFeedback').textContent=$('listenAnswer').value.trim().replace(/\s+/g,' ')===a1Listening[listenIndex][1]?'✓ واتاکەت دروستە.':'واتای ڕستە: '+a1Listening[listenIndex][1]};
+$('listenNext').onclick=()=>{listenIndex=(listenIndex+1)%a1Listening.length;showListening()};
+showListening();
+
 /* End A1 games. */
 /* A shared Turkish audio control for every Turkish learning item, including dynamically rendered story content. */
 function addAudioControls(scope=document){
