@@ -365,7 +365,7 @@ function renderBeginnerLessons(){
  if(!root)return;
  root.replaceChildren();
  const progress=readCourseProgress();
- const refreshLocks=()=>{const done=readCourseProgress().completed;root.querySelectorAll('.module-card').forEach((card,index)=>{const locked=index>0&&!done.includes(index-1);const head=card.querySelector('.module-head');if(head){head.disabled=locked;head.style.opacity=locked?'.55':'1';head.title=locked?'سەرەتا وانەی پێشوو تەواو بکە':'';}const state=card.querySelector('.module-state');if(state)state.textContent=done.includes(index)?'✓ تەواو کرا':locked?'🔒 داخراوە':'● ئامادەی خوێندن';});const label=$('courseProgress');if(label){const count=done.length;label.textContent='پێشکەوتن: '+count+' لە '+beginnerLessons.length+' وانە تەواو کراوە. '+(count===beginnerLessons.length?'ئافەرین! کۆرسی ئێستا تەواو بوو.':'وانەکان بە ڕیز دەکرێنەوە.');}};
+ const refreshLocks=()=>{const done=readCourseProgress().completed;root.querySelectorAll('.module-card').forEach((card,index)=>{const head=card.querySelector('.module-head');if(head){head.disabled=false;head.style.opacity='1';head.title='';}const state=card.querySelector('.module-state');if(state)state.textContent=done.includes(index)?'✓ تەواو کرا':'● ئازادە بۆ خوێندن';});const label=$('courseProgress');if(label){const count=done.length;label.textContent='پێشکەوتن: '+count+' لە '+beginnerLessons.length+' وانە تەواو کراوە. هەموو وانەکان کراوەن؛ دەتوانیت بە ڕیز یان بە دڵی خۆت بیانخوێنیت.';}};
  beginnerLessons.forEach((lesson,i)=>{
   const card=el('article',undefined,'module-card');
   card.id='lesson-'+i;
@@ -452,17 +452,8 @@ document.querySelectorAll('.section-tile[href^="#lesson-"]').forEach(tile=>{
     const target=document.querySelector(tile.getAttribute('href'));
     if(!target)return;
     const index=Number(target.id.replace('lesson-',''));
-    const done=readCourseProgress().completed;
     const notice=$('sectionNotice');
-    if(index>0&&!done.includes(index-1)){
-      const previous=beginnerLessons[index-1];
-      if(notice)notice.textContent='🔒 ئەم وانەیە هێشتا قوفڵە. سەرەتا وانەی پێشوو تەواو بکە: '+previous.title;
-      const progress=$('courseProgress');
-      if(progress)progress.textContent='بۆ کردنەوەی ئەم بەشە، وانەی '+index+' تەواو بکە و وەڵامی ڕاهێنانەکەی بە دروستی بدەوە.';
-      if(progress)progress.scrollIntoView({behavior:'smooth',block:'center'});
-      return;
-    }
-    if(notice)notice.textContent='وانەی '+(index+1)+' کراوەتەوە. سەرەتا ڕوونکردنەوە و نموونەکان بخوێنەوە.';
+    if(notice)notice.textContent='وانەی '+(index+1)+' کراوەتەوە. هەموو وانەکان ئازادن؛ دەتوانیت هەر یەکێک هەڵبژێریت.';
     const body=target.querySelector('.module-body');
     if(body&&body.hidden)target.querySelector('.module-head').click();
     target.scrollIntoView({behavior:'smooth',block:'start'});
