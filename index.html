@@ -94,6 +94,8 @@ footer{text-align:center;color:#71817e;font-size:12px;padding:20px 12px}
 .tile-alphabet{background:#eef0ff;border-color:#dcdfff}.tile-greeting{background:#fff0f2;border-color:#f7dce2}.tile-pronoun{background:#eaf5ff;border-color:#d6e9fb}.tile-verb{background:#fff4e7;border-color:#f3e1c4}.tile-time{background:#edf7e9;border-color:#dcebd4}.tile-market{background:#fff0df;border-color:#f1dfc6}.tile-direction{background:#e8f7f5;border-color:#d2ebe6}.tile-grammar{background:#f4edff;border-color:#e5d9fa}.tile-plan{background:#f1f2f4;border-color:#e0e3e8}
 #library,#learning-center,#add-story,#daily-plan{scroll-margin-top:105px}
 @media(max-width:430px){.section-launcher{padding:13px}.section-grid{gap:8px}.section-tile{min-height:104px;padding:10px}.main-nav a{flex:1 1 auto}}
+/* Sentence examples inside each vocabulary topic */
+.vocab-examples{grid-column:1/-1;border-top:1px solid #e3e9e1;padding:12px 4px 4px;margin-top:6px}.vocab-examples h4{color:#176b68;margin:0 0 9px}.vocab-sentence{background:#f1f7f3;border:1px solid #dceae1;border-radius:13px;padding:11px;margin:9px 0}.sentence-tr{direction:ltr;text-align:left;font-size:17px;font-weight:750;color:#174f50}.vocab-sentence .pron{margin:4px 0}.vocab-sentence .meaning{color:#40585a}
 </style>
 <link rel="icon" type="image/png" href="29B9419A-A53B-42D9-B35D-E8B00EA0104A.png">
 <link rel="apple-touch-icon" href="29B9419A-A53B-42D9-B35D-E8B00EA0104A.png">
@@ -584,6 +586,36 @@ const a1VocabGroups=[
  {name:'پیشە و کار',icon:'💼',items:[['doktor','دۆکتۆر','پزیشک'],['mühendis','موهەندیس','ئەندازیار'],['öğretmen','ئۆغرەتمەن','مامۆستا'],['polis','پۆلیس','پۆلیس'],['şoför','شۆفۆر','شۆفێر'],['aşçı','ئاشچی','چێشتلێنەر'],['iş','ئیش','کار'],['ofis','ئۆفیس','نووسینگە']]},
  {name:'کەشوهەوا و سروشت',icon:'🌦️',items:[['hava','هاڤا','کەشوهەوا'],['güneş','گونەش','خۆر'],['yağmur','یاغمور','باران'],['kar','کار','بەفر'],['rüzgâr','رووزگار','با'],['sıcak','سِجاک','گەرم'],['soğuk','سۆئوک','سارد'],['ağaç','ئاغاچ','دار']]}
 ];
+
+/* More useful A1 vocabulary plus complete sentence examples for every topic. */
+const a1ExtraWords={
+ 'خێزان و کەسەکان':[['dede','دەدە','باپیر'],['nine','نینە','داپیر'],['teyze','تەیزە','پوور'],['amca','ئامجە','مام'],['komşu','کۆمشو','دراوسێ']],
+ 'ماڵ و کەلوپەل':[['mutfak','مووتفاک','چێشتخانە'],['banyo','بانیۆ','حەمام'],['koltuk','کۆلتوک','قەنەفە'],['buzdolabı','بووزدۆلابی','ساردکەرەوە'],['lamba','لامبا','چرای کارەبا']],
+ 'خواردن و خواردنەوە':[['portakal','پۆرتاکال','پرتەقاڵ'],['muz','مووز','مۆز'],['pirinç','پیرینچ','برنج'],['çorba','چۆربا','شۆربا'],['peynirli','پەینیرلی','پەنیر تێکراو']],
+ 'قوتابخانە و خوێندن':[['tahta','تاحتە','تەختەی ڕەش'],['silgi','سیلگی','پاککەرەوە'],['çanta','چانتا','جانتا'],['sınıf','سِنِف','پۆل'],['ödev','ئۆدەڤ','ئەرکی ماڵەوە']],
+ 'بازاڕ و کڕین':[['satıcı','ساتِجی','فرۆشیار'],['müşteri','موشتەری','کڕیار'],['mağaza','ماعازا','دووکان'],['bedava','بەداڤا','بەخۆڕایی'],['indirim','ئیندیریم','داشکاندن']],
+ 'ژمارە و کات':[['altı','ئالتِ','شەش'],['yedi','یەدی','حەوت'],['sekiz','سەکیز','هەشت'],['dokuz','دۆکوز','نۆ'],['saat','ساعات','کاتژمێر']],
+ 'شوێن و هاتوچۆ':[['tren','ترێن','شەمەندەفەر'],['uçak','ئوجاک','فڕۆکە'],['durak','دووراک','وێستگە'],['bilet','بیلە ت','بلیتی گەشت'],['istasyon','ئیستاسیۆن','وێستگە']],
+ 'جل و بەرگ':[['kazak','کازاک','بلوزە'],['mont','مۆنت','چاکەتی زستانە'],['kemer','کەمەر','پشتێن'],['bot','بۆت','پێڵاوی زستانە'],['eşofman','ئێشۆفمان','جلە وەرزشییەکان']],
+ 'پیشە و کار':[['hemşire','هەمشیرە','پەرستار'],['öğrenci','ئۆغرەنجی','خوێندکار'],['çiftçi','چیفتچی','جوتیار'],['garson','گارسۆن','گارسۆن'],['sekreter','سەکرەتەر','سکرتێر']],
+ 'کەشوهەوا و سروشت':[['bulut','بوولوت','هەور'],['deniz','دەنیز','دەریا'],['dağ','داع','چیا'],['çiçek','چیچەک','گوڵ'],['orman','ئۆرمان','دارستان']],
+ 'سڵاو و ناساندن':[['özür dilerim','ئۆزوور دیلەرِم','ببورە'],['rica ederim','ریجا ئەدەریم','شایەنی نییە'],['memnun oldum','مەمنوون ئۆڵدووم','خۆشحاڵ بووم'],['nasılsınız','ناسیلسِنِز','چۆنن؟'],['görüşürüz','گۆرووشورووز','دواتر یەکتر دەبینین']]
+};
+Object.entries(a1ExtraWords).forEach(([name,words])=>{const g=a1VocabGroups.find(x=>x.name===name);if(g)g.items.push(...words)});
+const a1SentenceBank={
+ 'سڵاو و ناساندن':[['Merhaba, benim adım Ali.','مەرحەبا، بەنیم ئادِم عەلی.','سڵاو، ناوم عەلییە.'],['Nasılsın? Ben iyiyim, teşekkürler.','ناسیلسِن؟ بەن ئیییم، تەشەککورلەر.','چۆنی؟ من باشم، سوپاس.']],
+ 'خێزان و کەسەکان':[['Annem ve babam evde.','ئەننەم ڤە بابام ئەڤدە.','دایک و باوکم لە ماڵن.'],['Kardeşim okula gidiyor.','قاردەشیم ئۆکولا گیدییۆر.','برا/خوشکم دەچێتە قوتابخانە.']],
+ 'ماڵ و کەلوپەل':[['Odamda bir masa ve iki sandalye var.','ئۆدامدا بیر ماسا ڤە ئیکی ساندالیە ڤار.','لە ژوورەکەمدا مێزێک و دوو کورسی هەیە.'],['Anahtar mutfakta.','ئاناختار مووتفاکتا.','کلیلەکە لە چێشتخانەیە.']],
+ 'خواردن و خواردنەوە':[['Sabah çay ve peynir yiyorum.','ساباح چای ڤە پەینیر ییۆروم.','بەیانی چا و پەنیر دەخۆم.'],['Bir bardak su istiyorum.','بیر بارداق سو ئیستییۆروم.','پەرداخێک ئاو دەمەوێت.']],
+ 'قوتابخانە و خوێندن':[['Bugün Türkçe dersi var.','بوگون تورکچە دەرسی ڤار.','ئەمڕۆ وانەی تورکیم هەیە.'],['Defterimi ve kalemimi çantama koyuyorum.','دەفتەریمِ ڤە کالەمیمی چانتاما قویۆروم.','دەفتەر و قەڵەمەکەم دەخەمە ناو جانتاکەم.']],
+ 'بازاڕ و کڕین':[['Bu gömlek ne kadar?','بو گۆملەک نە قەدار؟','ئەم کراسە بە چەندە؟'],['Bir kilo elma almak istiyorum.','بیر کیلۆ ئەلما ئالماک ئیستییۆروم.','دەمەوێت یەک کیلۆ سێو بکڕم.']],
+ 'ژمارە و کات':[['Saat kaç? Saat üç.','ساعات قاچ؟ ساعات اوچ.','کاتژمێر چەندە؟ کاتژمێر سێیە.'],['Bugün pazartesi, yarın salı.','بوگون پازارتەسی، یارِن سالِ.','ئەمڕۆ دووشەممەیە، سبەی سێشەممەیە.']],
+ 'شوێن و هاتوچۆ':[['Otobüs durağı nerede?','ئۆتۆبوس دووراعِ نەرەدە؟','وێستگەی پاس لە کوێیە؟'],['Okula arabayla gidiyorum.','ئۆکولا ئارابایلا گیدییۆروم.','بە ئۆتۆمبێل دەچمە قوتابخانە.']],
+ 'جل و بەرگ':[['Bugün mavi bir gömlek giyiyorum.','بوگون ماڤی بیر گۆملەک گییۆروم.','ئەمڕۆ کراسێکی شین لەبەر دەکەم.'],['Ayakkabılarım kapının yanında.','ئایاققابیلارِم کاپِنِن یانِندا.','پێڵاوەکانم لە تەنیشت دەرگاکەن.']],
+ 'پیشە و کار':[['Babam doktor, annem öğretmen.','بابام دۆکتۆر، ئەننەم ئۆغرەتمەن.','باوکم پزیشکە، دایکم مامۆستایە.'],['Ablam bir hastanede hemşire.','ئابلەم بیر هاستانەدە هەمشیرە.','خوشکی گەورەم لە نەخۆشخانەیەک پەرستارە.']],
+ 'کەشوهەوا و سروشت':[['Bugün hava güneşli ve sıcak.','بوگون هاڤا گونەشلی ڤە سِجاک.','ئەمڕۆ کەشەکە خۆراوی و گەرمە.'],['Yarın yağmur yağacak.','یارِن یاغمور یاعاجاک.','سبەی باران دەبارێت.']]
+};
+
 function renderA1Vocab(filter=''){
  const root=$('vocabCategories');if(!root)return;root.replaceChildren();
  const term=filter.trim().toLocaleLowerCase();
@@ -596,6 +628,14 @@ function renderA1Vocab(filter=''){
   toggle.setAttribute('aria-expanded','false');
   const body=el('div',undefined,'vocab-items');body.hidden=true;
   items.forEach(w=>{const item=el('article',undefined,'vocab-item');item.append(el('b',w[0]),el('div',w[1],'pron'),el('div',w[2],'meaning'),btn('▶ گوێگرتن',()=>speak(w[0]),'lesson-audio'));body.append(item)});
+  const examples=el('div',undefined,'vocab-examples');
+  examples.append(el('h4','🗣️ ڕستەی بەکارهێنان'));
+  (a1SentenceBank[group.name]||[]).forEach(sentence=>{
+   const ex=el('article',undefined,'vocab-sentence');
+   ex.append(el('div',sentence[0],'sentence-tr'),el('div',sentence[1],'pron'),el('div',sentence[2],'meaning'),btn('▶ گوێگرتنی ڕستە',()=>speak(sentence[0]),'lesson-audio'));
+   examples.append(ex);
+  });
+  body.append(examples);
   section.append(toggle,body);root.append(section);
  });
  if(!count)root.append(el('p','هیچ وشەیەک نەدۆزرایەوە.','vocab-empty'));
