@@ -762,6 +762,42 @@ const a1FamilyHomeExamples={
 ['Evimin anahtarı çantamda.','کلیلی ماڵەکەم لە جانتاکەمە.'],['Anahtarımı masanın üzerinde unuttum.','کلیلەکەم لەسەر مێزەکە لەبیرکرد.'],['Bu anahtar hangi kapıyı açıyor?','ئەم کلیلیە کام دەرگا دەکاتەوە؟'],['Anahtarımı bulamıyorum.','ناتوانم کلیلی خۆم بدۆزمەوە.'],['Kapıyı açmak için anahtarı kullan.','بۆ کردنەوەی دەرگاکە کلیلەکە بەکاربهێنە.']]
 };
 Object.entries(a1FamilyHomeExamples).forEach(([word,examples])=>{a1WordExamples[word]=examples;});
+/* Curated food and school vocabulary examples. */
+const a1FoodSchoolExamples={
+'su':[
+['Her sabah bir bardak su içiyorum.','هەموو بەیانییەک پەرداخێک ئاو دەخۆمەوە.'],['Masada soğuk su var.','لەسەر مێزەکە ئاوێکی سارد هەیە.'],['Lütfen bana biraz su verir misin?','تکایە کەمێک ئاو دەدەیتێ؟'],['Bu su çok temiz.','ئەم ئاوە زۆر پاکە.'],['Yürüyüşten sonra su içiyoruz.','دوای پیاسەکردن ئاو دەخۆینەوە.']],
+'ekmek':[
+['Fırından taze ekmek aldım.','لە نانەواخانە نانی تازەم کڕی.'],['Kahvaltıda ekmek ve peynir yiyorum.','لە نانی بەیانی نان و پەنیر دەخۆم.'],['Bu ekmek çok yumuşak.','ئەم نانە زۆر نەرمە.'],['Masaya ekmek koyar mısın?','نان لەسەر مێزەکە دادەنێیت؟'],['Akşam yemeğinde ekmek yemiyorum.','لە خواردنی ئێوارەدا نان ناخۆم.']],
+'süt':[
+['Çocuk her sabah süt içiyor.','منداڵەکە هەموو بەیانییەک شیر دەخواتەوە.'],['Kahveme biraz süt ekliyorum.','کەمێک شیر زیاد دەکەم بۆ قاوەکەم.'],['Buzdolabında süt var mı?','لە ساردکەرەوەکەدا شیر هەیە؟'],['Bu süt soğuk değil.','ئەم شیرە سارد نییە.'],['Marketten bir litre süt aldık.','لە بازاڕ یەک لیتر شیرمان کڕی.']],
+'çay':[
+['Annem sabah çay demliyor.','دایکم بەیانی چا دەمکات.'],['Bir bardak çay ister misiniz?','پەرداخێک چا دەتەوێت؟'],['Çayım çok sıcak.','چاکەم زۆر گەرمە.'],['Arkadaşımla çay içiyoruz.','لەگەڵ هاوڕێکەم چا دەخۆینەوە.'],['Şekersiz çay içiyorum.','چای بێ شەکر دەخۆمەوە.']],
+'kahve':[
+['Babam sabah kahve içiyor.','باوکم بەیانی قاوە دەخواتەوە.'],['Bu kahve çok güzel kokuyor.','ئەم قاوەیە بۆنی زۆر خۆشە.'],['Bir fincan kahve alabilir miyim?','دەتوانم فنجانێک قاوە وەربگرم؟'],['Kahveme şeker koymuyorum.','شەکر ناخەمە ناو قاوەکەم.'],['Kahve hazır, mutfağa gel.','قاوە ئامادەیە، وەرە چێشتخانە.']],
+'elma':[
+['Her gün bir elma yiyorum.','هەموو ڕۆژێک سێوێک دەخۆم.'],['Kırmızı elmalar çok tatlı.','سێوە سوورەکان زۆر شیرینن.'],['Çantamda bir elma var.','لە جانتاکەمدا سێوێک هەیە.'],['Elmayı yıkayıp yiyorum.','سێوەکە دەشۆم و دەیخۆم.'],['Pazardan elma aldık.','لە بازاڕ سێومان کڕی.']],
+'peynir':[
+['Kahvaltıda peynir yiyorum.','لە نانی بەیانی پەنیر دەخۆم.'],['Bu peynir tuzlu.','ئەم پەنیرە خوێی زۆرە.'],['Buzdolabında beyaz peynir var.','لە ساردکەرەوەکەدا پەنیری سپی هەیە.'],['Ekmek ve peynir ister misin?','نان و پەنیرت دەوێت؟'],['Annem pazardan peynir aldı.','دایکم لە بازاڕ پەنیری کڕی.']],
+'yumurta':[
+['Kahvaltı için iki yumurta pişiriyorum.','بۆ نانی بەیانی دوو هێلکە لێدەکەم.'],['Bu yumurta taze mi?','ئەم هێلکەیە تازەیە؟'],['Çocuk yumurta yemeyi seviyor.','منداڵەکە حەزی لە خواردنی هێلکەیە.'],['Sepette altı yumurta var.','لە سەبەتەکەدا شەش هێلکە هەیە.'],['Yumurtayı biraz tuzla yiyorum.','هێلکەکە لەگەڵ کەمێک خوێ دەخۆم.']],
+'okul':[
+['Okulum evimize yakın.','قوتابخانەکەم لە ماڵەوەمان نزیکە.'],['Her sabah saat sekizde okula gidiyorum.','هەموو بەیانییەک کاتژمێر هەشت دەچمە قوتابخانە.'],['Bugün okulda Türkçe dersimiz var.','ئەمڕۆ لە قوتابخانە وانەی تورکیمان هەیە.'],['Okul bahçesinde arkadaşlarımla konuşuyorum.','لە باخچەی قوتابخانە لەگەڵ هاوڕێکانم قسە دەکەم.'],['Okul saat üçte bitiyor.','قوتابخانە کاتژمێر سێ کۆتایی دێت.']],
+'öğretmen':[
+['Öğretmen tahtaya yeni bir kelime yazıyor.','مامۆستا وشەیەکی نوێ لەسەر تەختە دەنووسێت.'],['Öğretmenimiz çok sabırlı.','مامۆستاکەمان زۆر ئارامگرە.'],['Ders bitince öğretmene soru soruyorum.','کاتێک وانەکە تەواو دەبێت پرسیار لە مامۆستا دەکەم.'],['Öğretmen bugün sınıfa erken geldi.','مامۆستا ئەمڕۆ زوو هاتە پۆلەکە.'],['Türkçe öğretmenim yavaş konuşuyor.','مامۆستای تورکیم بە هێواشی قسە دەکات.']],
+'öğrenci':[
+['Ben bir üniversite öğrencisiyim.','من خوێندکاری زانکۆم.'],['Öğrenciler sınıfta kitap okuyor.','خوێندکاران لە پۆلدا کتێب دەخوێننەوە.'],['Her öğrenci defterini getirdi.','هەر خوێندکارێک دەفتەرەکەی هێنا.'],['Yeni öğrenci öğretmeni dinliyor.','خوێندکاری نوێ گوێ لە مامۆستا دەگرێت.'],['Öğrenciler sınav için çalışıyor.','خوێندکاران بۆ تاقیکردنەوە دەخوێنن.']],
+'kitap':[
+['Akşam bir kitap okuyorum.','ئێوارە کتێبێک دەخوێنمەوە.'],['Bu kitap Türkçe öğrenmeme yardım ediyor.','ئەم کتێبە یارمەتیم دەدات زمانی تورکی فێر ببم.'],['Kitabım masanın üzerinde.','کتێبەکەم لەسەر مێزەکەیە.'],['Kütüphaneden iki kitap aldım.','لە کتێبخانە دوو کتێبم وەرگرت.'],['Bu kitabın kapağı mavi.','بەرگی ئەم کتێبە شینە.']],
+'defter':[
+['Yeni defterime adımı yazıyorum.','ناوەکەم لە دەفتەری نوێم دەنووسم.'],['Defterim çantamın içinde.','دەفتەرەکەم لەناو جانتاکەمە.'],['Öğretmen defterlerimizi kontrol ediyor.','مامۆستا دەفتەرەکانمان پشکنین دەکات.'],['Bu defter çok kalın.','ئەم دەفتەرە زۆر ئەستوورە.'],['Her ders için ayrı bir defter kullanıyorum.','بۆ هەر وانەیەک دەفتەرێکی جیاواز بەکاردەهێنم.']],
+'kalem':[
+['Mavi kalemle yazı yazıyorum.','بە قەڵەمی شین دەنووسم.'],['Kalemim masanın altında.','قەڵەمەکەم لەژێر مێزەکەیە.'],['Bir kalem ödünç alabilir miyim?','دەتوانم قەڵەمێک بە خواستن وەربگرم؟'],['Bu kalem güzel yazıyor.','ئەم قەڵەمە باش دەنووسێت.'],['Kalemimi çantama koydum.','قەڵەمەکەم خستە ناو جانتاکەم.']],
+'ders':[
+['İlk ders saat dokuzda başlıyor.','یەکەم وانە کاتژمێر نۆ دەست پێدەکات.'],['Bugün üç dersimiz var.','ئەمڕۆ سێ وانەمان هەیە.'],['Ders sırasında dikkatle dinliyorum.','لە کاتی وانەدا بە وردی گوێ دەگرم.'],['Türkçe dersi çok ilginç.','وانەی تورکی زۆر سەرنجڕاکێشە.'],['Ders bitince eve gidiyorum.','کاتێک وانە تەواو دەبێت دەچمەوە ماڵەوە.']],
+'soru':[
+['Öğretmene bir soru sordum.','پرسیارێکم لە مامۆستا کرد.'],['Bu sorunun cevabını biliyor musun?','وەڵامی ئەم پرسیارە دەزانیت؟'],['Lütfen soruyu tekrar okuyun.','تکایە پرسیارەکە دووبارە بخوێننەوە.'],['Sınavda beş soru var.','لە تاقیکردنەوەکەدا پێنج پرسیار هەیە.'],['Anlamadığım zaman soru soruyorum.','کاتێک تێناگەم پرسیار دەکەم.']]
+};
+Object.entries(a1FoodSchoolExamples).forEach(([word,examples])=>{a1WordExamples[word]=examples;});
 function renderA1Vocab(filter=''){
  const root=$('vocabCategories');if(!root)return;root.replaceChildren();
  const term=filter.trim().toLocaleLowerCase();
